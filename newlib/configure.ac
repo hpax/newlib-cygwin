@@ -476,6 +476,19 @@ fi
 
 if test "${newlib_reent_thread_local}" = "yes"; then
   AC_DEFINE(_WANT_REENT_THREAD_LOCAL, 1, [Define to enable thread-local storage objects as a replacment for struct _reent members.])
+  AC_CACHE_CHECK([for zero-sized empty structures], [newlib_cv_empty_struct],
+    [AC_COMPILE_IFELSE([AC_LANG_SOURCE([[
+__extension__ struct __null_reent_ptr {};
+typedef char __empty_struct_size[(sizeof (struct __null_reent_ptr) == 0) ? 1 : -1];
+void __empty_struct_arg (struct __null_reent_ptr);
+void __empty_struct_call (void)
+{
+  __empty_struct_arg (__extension__ (struct __null_reent_ptr) {});
+}
+]])], [newlib_cv_empty_struct=yes], [newlib_cv_empty_struct=no])])
+  if test "${newlib_cv_empty_struct}" = "yes"; then
+    AC_DEFINE(_HAVE_EMPTY_STRUCT, 1, [Define if the compiler supports zero-sized empty structures.])
+  fi
 fi
 
 _mb_len_max=1

@@ -47,6 +47,9 @@
 /* Define if compiler supports -fno-tree-loop-distribute-patterns. */
 #undef _HAVE_CC_INHIBIT_LOOP_TO_LIBCALL
 
+/* Define if the compiler supports zero-sized empty structures. */
+#undef _HAVE_EMPTY_STRUCT
+
 /* Define if hardware has little to no penalty for misaligned memory access.
    */
 #undef _HAVE_HW_MISALIGNED_ACCESS
