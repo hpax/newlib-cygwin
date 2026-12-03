@@ -43,7 +43,15 @@ typedef __uint32_t __ULong;
 
 struct _reent;
 
+#if defined (_REENT_THREAD_LOCAL) && defined (_HAVE_EMPTY_STRUCT)
+#ifdef __cplusplus
+#define __NULL_REENT_PTR (__reent_ptr_t ())
+#else
+#define __NULL_REENT_PTR (__extension__ (__reent_ptr_t) {})
+#endif
+#else
 #define __NULL_REENT_PTR NULL
+#endif
 
 struct __locale_t;
 

@@ -27,7 +27,27 @@
 #include <machine/_types.h>
 
 struct _reent;
+
+#if !defined (_REENT_THREAD_LOCAL) || !defined (_HAVE_EMPTY_STRUCT)
+/* Need an actual reent pointer. */
 typedef struct _reent *__reent_ptr_t;
+#else
+/* Create a completely empty data type using gcc/clang extensions */
+#ifdef __cplusplus
+/* Empty C++ class: this representation is ABI-compatible, but is not C. */
+extern "C++"			/* Suppress any C-compatibility warning */
+{
+  __extension__ struct __reent_ptr_t
+  {
+  private:
+    char __empty[0];
+  };
+}
+#else
+/* Empty C structure */
+__extension__ typedef struct __reent_ptr_t { } __reent_ptr_t;
+#endif
+#endif
 
 #ifndef __machine_blkcnt_t_defined
 typedef long __blkcnt_t;
