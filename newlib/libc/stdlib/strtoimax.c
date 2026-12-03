@@ -57,7 +57,7 @@ __FBSDID("$FreeBSD: head/lib/libc/stdlib/strtoimax.c 251672 2013-06-13 00:19:30Z
  *Reentrant version of strtoimax.
  */
 static intmax_t
-_strtoimax_l(struct _reent *rptr, const char * __restrict nptr,
+_strtoimax_l(__reent_ptr_t rptr, const char * __restrict nptr,
 	     char ** __restrict endptr, int base, locale_t loc)
 {
 	const char *s = nptr;
@@ -149,7 +149,7 @@ noconv:
 }
 
 intmax_t
-_strtoimax_r(struct _reent *rptr, const char *__restrict nptr,
+_strtoimax_r(__reent_ptr_t rptr, const char *__restrict nptr,
 	     char **__restrict endptr, int base)
 {
 	return _strtoimax_l(rptr, nptr, endptr, base, __get_current_locale());

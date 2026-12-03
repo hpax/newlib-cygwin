@@ -31,7 +31,7 @@
 #include <stdlib.h>
 
 void *
-_reallocf_r (struct _reent *reentptr,
+_reallocf_r (__reent_ptr_t reentptr,
 	void *ptr,
 	size_t size)
 {

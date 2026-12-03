@@ -28,7 +28,7 @@ SYNOPSIS
 	#include <stdio.h>
 	int getchar(void);
 
-	int _getchar_r(struct _reent *<[reent]>);
+	int _getchar_r(__reent_ptr_t <[reent]>);
 
 DESCRIPTION
 <<getchar>> is a macro, defined in <<stdio.h>>.  You can use <<getchar>>
@@ -72,7 +72,7 @@ static char sccsid[] = "%W% (Berkeley) %G%";
 #undef getchar
 
 int
-_getchar_r (struct _reent *reent)
+_getchar_r (__reent_ptr_t reent)
 {
   _REENT_SMALL_CHECK_INIT (reent);
   return _getc_r (reent, _stdin_r (reent));
@@ -83,7 +83,7 @@ _getchar_r (struct _reent *reent)
 int
 getchar (void)
 {
-  struct _reent *reent = _REENT;
+  __reent_ptr_t reent = _REENT;
 
   /* CHECK_INIT is called (eventually) by __srefill_r.  */
   _REENT_SMALL_CHECK_INIT (reent);

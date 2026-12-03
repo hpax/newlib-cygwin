@@ -22,7 +22,7 @@
 #include <stdarg.h>
 
 int
-_fprintf_r (struct _reent *ptr,
+_fprintf_r (__reent_ptr_t ptr,
        FILE *__restrict fp,
        const char *__restrict fmt, ...)
 {
@@ -37,7 +37,7 @@ _fprintf_r (struct _reent *ptr,
 
 #ifdef _NANO_FORMATTED_IO
 int
-_fiprintf_r (struct _reent *, FILE *, const char *, ...)
+_fiprintf_r (__reent_ptr_t, FILE *, const char *, ...)
        _ATTRIBUTE ((__alias__("_fprintf_r")));
 #endif
 

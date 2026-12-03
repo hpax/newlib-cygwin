@@ -104,7 +104,7 @@ typedef struct funcookie {
 } funcookie;
 
 static _READ_WRITE_RETURN_TYPE
-funreader (struct _reent *ptr,
+funreader (__reent_ptr_t ptr,
        void *cookie,
        char *buf,
        _READ_WRITE_BUFSIZE_TYPE n)
@@ -118,7 +118,7 @@ funreader (struct _reent *ptr,
 }
 
 static _READ_WRITE_RETURN_TYPE
-funwriter (struct _reent *ptr,
+funwriter (__reent_ptr_t ptr,
        void *cookie,
        const char *buf,
        _READ_WRITE_BUFSIZE_TYPE n)
@@ -132,7 +132,7 @@ funwriter (struct _reent *ptr,
 }
 
 static _fpos_t
-funseeker (struct _reent *ptr,
+funseeker (__reent_ptr_t ptr,
        void *cookie,
        _fpos_t off,
        int whence)
@@ -159,7 +159,7 @@ funseeker (struct _reent *ptr,
 
 #ifdef __LARGE64_FILES
 static _fpos64_t
-funseeker64 (struct _reent *ptr,
+funseeker64 (__reent_ptr_t ptr,
        void *cookie,
        _fpos64_t off,
        int whence)
@@ -174,7 +174,7 @@ funseeker64 (struct _reent *ptr,
 #endif /* __LARGE64_FILES */
 
 static int
-funcloser (struct _reent *ptr,
+funcloser (__reent_ptr_t ptr,
        void *cookie)
 {
   int result = 0;
@@ -190,7 +190,7 @@ funcloser (struct _reent *ptr,
 }
 
 FILE *
-_funopen_r (struct _reent *ptr,
+_funopen_r (__reent_ptr_t ptr,
        const void *cookie,
        funread readfn,
        funwrite writefn,

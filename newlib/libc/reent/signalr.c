@@ -34,7 +34,7 @@ INDEX
 
 SYNOPSIS
 	#include <reent.h>
-	int _kill_r(struct _reent *<[ptr]>, int <[pid]>, int <[sig]>);
+	int _kill_r(__reent_ptr_t <[ptr]>, int <[pid]>, int <[sig]>);
 
 DESCRIPTION
 	This is a reentrant version of <<kill>>.  It
@@ -43,7 +43,7 @@ DESCRIPTION
 */
 
 int
-_kill_r (struct _reent *ptr,
+_kill_r (__reent_ptr_t ptr,
      int pid,
      int sig)
 {
@@ -65,7 +65,7 @@ INDEX
 
 SYNOPSIS
 	#include <reent.h>
-	int _getpid_r(struct _reent *<[ptr]>);
+	int _getpid_r(__reent_ptr_t <[ptr]>);
 
 DESCRIPTION
 	This is a reentrant version of <<getpid>>.  It
@@ -77,7 +77,7 @@ DESCRIPTION
 */
 
 int
-_getpid_r (struct _reent *ptr)
+_getpid_r (__reent_ptr_t ptr)
 {
   int ret;
   ret = _getpid ();

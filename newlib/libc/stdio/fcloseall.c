@@ -27,7 +27,7 @@ INDEX
 SYNOPSIS
 	#include <stdio.h>
 	int fcloseall(void);
-	int _fcloseall_r (struct _reent *<[ptr]>);
+	int _fcloseall_r (__reent_ptr_t <[ptr]>);
 
 DESCRIPTION
 <<fcloseall>> closes all files in the current reentrancy struct's domain.
@@ -57,7 +57,7 @@ Required OS subroutines: <<close>>, <<fstat>>, <<isatty>>, <<lseek>>,
 #include "local.h"
 
 int
-_fcloseall_r (struct _reent *ptr)
+_fcloseall_r (__reent_ptr_t ptr)
 {
   /* There are no thread-specific FILE objects */
   return 0;

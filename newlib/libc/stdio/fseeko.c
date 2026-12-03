@@ -32,9 +32,9 @@ SYNOPSIS
 	#include <stdio.h>
 	int fseek(FILE *<[fp]>, long <[offset]>, int <[whence]>)
 	int fseeko(FILE *<[fp]>, off_t <[offset]>, int <[whence]>)
-	int _fseek_r(struct _reent *<[ptr]>, FILE *<[fp]>,
+	int _fseek_r(__reent_ptr_t <[ptr]>, FILE *<[fp]>,
 	             long <[offset]>, int <[whence]>)
-	int _fseeko_r(struct _reent *<[ptr]>, FILE *<[fp]>,
+	int _fseeko_r(__reent_ptr_t <[ptr]>, FILE *<[fp]>,
 	             off_t <[offset]>, int <[whence]>)
 
 DESCRIPTION
@@ -93,12 +93,12 @@ Supporting OS subroutines required: <<close>>, <<fstat>>, <<isatty>>,
  */
 
 int
-_fseeko_r (struct _reent *ptr,
+_fseeko_r (__reent_ptr_t ptr,
        register FILE *fp,
        _off_t offset,
        int whence)
 {
-  _fpos_t (*seekfn) (struct _reent *, void *, _fpos_t, int);
+  _fpos_t (*seekfn) (__reent_ptr_t, void *, _fpos_t, int);
   _fpos_t target;
   _fpos_t curoff = 0;
   size_t n;

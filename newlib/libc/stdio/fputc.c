@@ -87,7 +87,7 @@ Supporting OS subroutines required: <<close>>, <<fstat>>, <<isatty>>,
 #include "local.h"
 
 int
-_fputc_r (struct _reent *ptr,
+_fputc_r (__reent_ptr_t ptr,
        int ch,
        FILE * file)
 {
@@ -106,7 +106,7 @@ fputc (int ch,
 {
 #if !defined(__OPTIMIZE_SIZE__) && !defined(PREFER_SIZE_OVER_SPEED)
   int result;
-  struct _reent *reent = _REENT;
+  __reent_ptr_t reent = _REENT;
 
   CHECK_INIT(reent, file);
    _newlib_flockfile_start (file);

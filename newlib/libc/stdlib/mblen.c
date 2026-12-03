@@ -52,7 +52,7 @@ mblen (const char *s,
 {
 #ifdef _MB_CAPABLE
   int retval = 0;
-  struct _reent *reent = _REENT;
+  __reent_ptr_t reent = _REENT;
   mbstate_t *state;
   
   _REENT_CHECK_MISC(reent);

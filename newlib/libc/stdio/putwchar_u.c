@@ -34,7 +34,7 @@
 #undef putwchar_unlocked
 
 wint_t
-_putwchar_unlocked_r (struct _reent *ptr,
+_putwchar_unlocked_r (__reent_ptr_t ptr,
 	wchar_t wc)
 {
   return _fputwc_unlocked_r (ptr, wc, stdout);

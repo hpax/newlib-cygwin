@@ -12,7 +12,7 @@ _Thread_local _mbstate_t _tls_mbrtowc_state;
 #endif
 
 size_t
-_mbrtowc_r (struct _reent *ptr,
+_mbrtowc_r (__reent_ptr_t ptr,
 	wchar_t *pwc,
 	const char *s,
 	size_t n,
@@ -54,7 +54,7 @@ mbrtowc (wchar_t *__restrict pwc,
   return _mbrtowc_r (_REENT, pwc, s, n, ps);
 #else
   int retval = 0;
-  struct _reent *reent = _REENT;
+  __reent_ptr_t reent = _REENT;
 
 #ifdef _MB_CAPABLE
   if (ps == NULL)

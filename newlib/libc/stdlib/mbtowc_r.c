@@ -8,7 +8,7 @@
 #include "local.h"
 
 int
-_mbtowc_r (struct _reent *r,
+_mbtowc_r (__reent_ptr_t r,
         wchar_t       *__restrict pwc,
         const char    *__restrict s,
         size_t         n,
@@ -18,7 +18,7 @@ _mbtowc_r (struct _reent *r,
 }
 
 int
-__ascii_mbtowc (struct _reent *r,
+__ascii_mbtowc (__reent_ptr_t r,
         wchar_t       *pwc,
         const char    *s,
         size_t         n,
@@ -87,7 +87,7 @@ static JIS_ACTION JIS_action_table[JIS_S_NUM][JIS_C_NUM] = {
 
 #ifdef _MB_EXTENDED_CHARSETS_ISO
 static int
-___iso_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
+___iso_mbtowc (__reent_ptr_t r, wchar_t *pwc, const char *s, size_t n,
 	       int iso_idx, mbstate_t *state)
 {
   wchar_t dummy;
@@ -125,105 +125,105 @@ ___iso_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
 }
 
 static int
-__iso_8859_1_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
+__iso_8859_1_mbtowc (__reent_ptr_t r, wchar_t *pwc, const char *s, size_t n,
 		     mbstate_t *state)
 {
   return ___iso_mbtowc (r, pwc, s, n, -1, state);
 }
 
 static int
-__iso_8859_2_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
+__iso_8859_2_mbtowc (__reent_ptr_t r, wchar_t *pwc, const char *s, size_t n,
 		     mbstate_t *state)
 {
   return ___iso_mbtowc (r, pwc, s, n, 0, state);
 }
 
 static int
-__iso_8859_3_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
+__iso_8859_3_mbtowc (__reent_ptr_t r, wchar_t *pwc, const char *s, size_t n,
 		     mbstate_t *state)
 {
   return ___iso_mbtowc (r, pwc, s, n, 1, state);
 }
 
 static int
-__iso_8859_4_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
+__iso_8859_4_mbtowc (__reent_ptr_t r, wchar_t *pwc, const char *s, size_t n,
 		     mbstate_t *state)
 {
   return ___iso_mbtowc (r, pwc, s, n, 2, state);
 }
 
 static int
-__iso_8859_5_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
+__iso_8859_5_mbtowc (__reent_ptr_t r, wchar_t *pwc, const char *s, size_t n,
 		     mbstate_t *state)
 {
   return ___iso_mbtowc (r, pwc, s, n, 3, state);
 }
 
 static int
-__iso_8859_6_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
+__iso_8859_6_mbtowc (__reent_ptr_t r, wchar_t *pwc, const char *s, size_t n,
 		     mbstate_t *state)
 {
   return ___iso_mbtowc (r, pwc, s, n, 4, state);
 }
 
 static int
-__iso_8859_7_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
+__iso_8859_7_mbtowc (__reent_ptr_t r, wchar_t *pwc, const char *s, size_t n,
 		     mbstate_t *state)
 {
   return ___iso_mbtowc (r, pwc, s, n, 5, state);
 }
 
 static int
-__iso_8859_8_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
+__iso_8859_8_mbtowc (__reent_ptr_t r, wchar_t *pwc, const char *s, size_t n,
 		     mbstate_t *state)
 {
   return ___iso_mbtowc (r, pwc, s, n, 6, state);
 }
 
 static int
-__iso_8859_9_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
+__iso_8859_9_mbtowc (__reent_ptr_t r, wchar_t *pwc, const char *s, size_t n,
 		     mbstate_t *state)
 {
   return ___iso_mbtowc (r, pwc, s, n, 7, state);
 }
 
 static int
-__iso_8859_10_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
+__iso_8859_10_mbtowc (__reent_ptr_t r, wchar_t *pwc, const char *s, size_t n,
 		      mbstate_t *state)
 {
   return ___iso_mbtowc (r, pwc, s, n, 8, state);
 }
 
 static int
-__iso_8859_11_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
+__iso_8859_11_mbtowc (__reent_ptr_t r, wchar_t *pwc, const char *s, size_t n,
 		      mbstate_t *state)
 {
   return ___iso_mbtowc (r, pwc, s, n, 9, state);
 }
 
 static int
-__iso_8859_13_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
+__iso_8859_13_mbtowc (__reent_ptr_t r, wchar_t *pwc, const char *s, size_t n,
 		      mbstate_t *state)
 {
   return ___iso_mbtowc (r, pwc, s, n, 10, state);
 }
 
 static int
-__iso_8859_14_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
+__iso_8859_14_mbtowc (__reent_ptr_t r, wchar_t *pwc, const char *s, size_t n,
 		      mbstate_t *state)
 {
   return ___iso_mbtowc (r, pwc, s, n, 11, state);
 }
 
 static int
-__iso_8859_15_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
+__iso_8859_15_mbtowc (__reent_ptr_t r, wchar_t *pwc, const char *s, size_t n,
 		      mbstate_t *state)
 {
   return ___iso_mbtowc (r, pwc, s, n, 12, state);
 }
 
 static int
-__iso_8859_16_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
+__iso_8859_16_mbtowc (__reent_ptr_t r, wchar_t *pwc, const char *s, size_t n,
 		      mbstate_t *state)
 {
   return ___iso_mbtowc (r, pwc, s, n, 13, state);
@@ -260,7 +260,7 @@ __iso_mbtowc (int val)
 
 #ifdef _MB_EXTENDED_CHARSETS_WINDOWS
 static int
-___cp_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
+___cp_mbtowc (__reent_ptr_t r, wchar_t *pwc, const char *s, size_t n,
 	      int cp_idx, mbstate_t *state)
 {
   wchar_t dummy;
@@ -298,189 +298,189 @@ ___cp_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
 }
 
 static int
-__cp_437_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
+__cp_437_mbtowc (__reent_ptr_t r, wchar_t *pwc, const char *s, size_t n,
 		 mbstate_t *state)
 {
   return ___cp_mbtowc (r, pwc, s, n, 0, state);
 }
 
 static int
-__cp_720_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
+__cp_720_mbtowc (__reent_ptr_t r, wchar_t *pwc, const char *s, size_t n,
 		 mbstate_t *state)
 {
   return ___cp_mbtowc (r, pwc, s, n, 1, state);
 }
 
 static int
-__cp_737_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
+__cp_737_mbtowc (__reent_ptr_t r, wchar_t *pwc, const char *s, size_t n,
 		 mbstate_t *state)
 {
   return ___cp_mbtowc (r, pwc, s, n, 2, state);
 }
 
 static int
-__cp_775_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
+__cp_775_mbtowc (__reent_ptr_t r, wchar_t *pwc, const char *s, size_t n,
 		 mbstate_t *state)
 {
   return ___cp_mbtowc (r, pwc, s, n, 3, state);
 }
 
 static int
-__cp_850_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
+__cp_850_mbtowc (__reent_ptr_t r, wchar_t *pwc, const char *s, size_t n,
 		 mbstate_t *state)
 {
   return ___cp_mbtowc (r, pwc, s, n, 4, state);
 }
 
 static int
-__cp_852_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
+__cp_852_mbtowc (__reent_ptr_t r, wchar_t *pwc, const char *s, size_t n,
 		 mbstate_t *state)
 {
   return ___cp_mbtowc (r, pwc, s, n, 5, state);
 }
 
 static int
-__cp_855_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
+__cp_855_mbtowc (__reent_ptr_t r, wchar_t *pwc, const char *s, size_t n,
 		 mbstate_t *state)
 {
   return ___cp_mbtowc (r, pwc, s, n, 6, state);
 }
 
 static int
-__cp_857_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
+__cp_857_mbtowc (__reent_ptr_t r, wchar_t *pwc, const char *s, size_t n,
 		 mbstate_t *state)
 {
   return ___cp_mbtowc (r, pwc, s, n, 7, state);
 }
 
 static int
-__cp_858_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
+__cp_858_mbtowc (__reent_ptr_t r, wchar_t *pwc, const char *s, size_t n,
 		 mbstate_t *state)
 {
   return ___cp_mbtowc (r, pwc, s, n, 8, state);
 }
 
 static int
-__cp_862_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
+__cp_862_mbtowc (__reent_ptr_t r, wchar_t *pwc, const char *s, size_t n,
 		 mbstate_t *state)
 {
   return ___cp_mbtowc (r, pwc, s, n, 9, state);
 }
 
 static int
-__cp_866_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
+__cp_866_mbtowc (__reent_ptr_t r, wchar_t *pwc, const char *s, size_t n,
 		 mbstate_t *state)
 {
   return ___cp_mbtowc (r, pwc, s, n, 10, state);
 }
 
 static int
-__cp_874_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
+__cp_874_mbtowc (__reent_ptr_t r, wchar_t *pwc, const char *s, size_t n,
 		 mbstate_t *state)
 {
   return ___cp_mbtowc (r, pwc, s, n, 11, state);
 }
 
 static int
-__cp_1125_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
+__cp_1125_mbtowc (__reent_ptr_t r, wchar_t *pwc, const char *s, size_t n,
 		  mbstate_t *state)
 {
   return ___cp_mbtowc (r, pwc, s, n, 12, state);
 }
 
 static int
-__cp_1250_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
+__cp_1250_mbtowc (__reent_ptr_t r, wchar_t *pwc, const char *s, size_t n,
 		  mbstate_t *state)
 {
   return ___cp_mbtowc (r, pwc, s, n, 13, state);
 }
 
 static int
-__cp_1251_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
+__cp_1251_mbtowc (__reent_ptr_t r, wchar_t *pwc, const char *s, size_t n,
 		  mbstate_t *state)
 {
   return ___cp_mbtowc (r, pwc, s, n, 14, state);
 }
 
 static int
-__cp_1252_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
+__cp_1252_mbtowc (__reent_ptr_t r, wchar_t *pwc, const char *s, size_t n,
 		  mbstate_t *state)
 {
   return ___cp_mbtowc (r, pwc, s, n, 15, state);
 }
 
 static int
-__cp_1253_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
+__cp_1253_mbtowc (__reent_ptr_t r, wchar_t *pwc, const char *s, size_t n,
 		  mbstate_t *state)
 {
   return ___cp_mbtowc (r, pwc, s, n, 16, state);
 }
 
 static int
-__cp_1254_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
+__cp_1254_mbtowc (__reent_ptr_t r, wchar_t *pwc, const char *s, size_t n,
 		  mbstate_t *state)
 {
   return ___cp_mbtowc (r, pwc, s, n, 17, state);
 }
 
 static int
-__cp_1255_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
+__cp_1255_mbtowc (__reent_ptr_t r, wchar_t *pwc, const char *s, size_t n,
 		  mbstate_t *state)
 {
   return ___cp_mbtowc (r, pwc, s, n, 18, state);
 }
 
 static int
-__cp_1256_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
+__cp_1256_mbtowc (__reent_ptr_t r, wchar_t *pwc, const char *s, size_t n,
 		  mbstate_t *state)
 {
   return ___cp_mbtowc (r, pwc, s, n, 19, state);
 }
 
 static int
-__cp_1257_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
+__cp_1257_mbtowc (__reent_ptr_t r, wchar_t *pwc, const char *s, size_t n,
 		  mbstate_t *state)
 {
   return ___cp_mbtowc (r, pwc, s, n, 20, state);
 }
 
 static int
-__cp_1258_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
+__cp_1258_mbtowc (__reent_ptr_t r, wchar_t *pwc, const char *s, size_t n,
 		  mbstate_t *state)
 {
   return ___cp_mbtowc (r, pwc, s, n, 21, state);
 }
 
 static int
-__cp_20866_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
+__cp_20866_mbtowc (__reent_ptr_t r, wchar_t *pwc, const char *s, size_t n,
 		   mbstate_t *state)
 {
   return ___cp_mbtowc (r, pwc, s, n, 22, state);
 }
 
 static int
-__cp_21866_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
+__cp_21866_mbtowc (__reent_ptr_t r, wchar_t *pwc, const char *s, size_t n,
 		   mbstate_t *state)
 {
   return ___cp_mbtowc (r, pwc, s, n, 23, state);
 }
 
 static int
-__cp_101_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
+__cp_101_mbtowc (__reent_ptr_t r, wchar_t *pwc, const char *s, size_t n,
 		 mbstate_t *state)
 {
   return ___cp_mbtowc (r, pwc, s, n, 24, state);
 }
 
 static int
-__cp_102_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
+__cp_102_mbtowc (__reent_ptr_t r, wchar_t *pwc, const char *s, size_t n,
 		 mbstate_t *state)
 {
   return ___cp_mbtowc (r, pwc, s, n, 25, state);
 }
 
 static int
-__cp_103_mbtowc (struct _reent *r, wchar_t *pwc, const char *s, size_t n,
+__cp_103_mbtowc (__reent_ptr_t r, wchar_t *pwc, const char *s, size_t n,
 		 mbstate_t *state)
 {
   return ___cp_mbtowc (r, pwc, s, n, 26, state);
@@ -526,7 +526,7 @@ __cp_mbtowc (int val)
 #endif /* _MB_EXTENDED_CHARSETS_WINDOWS */
 
 int
-__utf8_mbtowc (struct _reent *r,
+__utf8_mbtowc (__reent_ptr_t r,
         wchar_t       *pwc,
         const char    *s,
         size_t         n,
@@ -727,7 +727,7 @@ __utf8_mbtowc (struct _reent *r,
    because the underlying OS requires wchar_t == UTF-16. */
 #ifndef  __CYGWIN__
 int
-__sjis_mbtowc (struct _reent *r,
+__sjis_mbtowc (__reent_ptr_t r,
         wchar_t       *pwc,
         const char    *s,
         size_t         n,
@@ -783,7 +783,7 @@ __sjis_mbtowc (struct _reent *r,
 }
 
 int
-__eucjp_mbtowc (struct _reent *r,
+__eucjp_mbtowc (__reent_ptr_t r,
         wchar_t       *pwc,
         const char    *s,
         size_t         n,
@@ -865,7 +865,7 @@ __eucjp_mbtowc (struct _reent *r,
 }
 
 int
-__jis_mbtowc (struct _reent *r,
+__jis_mbtowc (__reent_ptr_t r,
         wchar_t       *pwc,
         const char    *s,
         size_t         n,

@@ -29,7 +29,7 @@ SYNOPSIS
 	int getc(FILE *<[fp]>);
 
 	#include <stdio.h>
-	int _getc_r(struct _reent *<[ptr]>, FILE *<[fp]>);
+	int _getc_r(__reent_ptr_t <[ptr]>, FILE *<[fp]>);
 
 DESCRIPTION
 <<getc>> is a macro, defined in <<stdio.h>>.  You can use <<getc>>
@@ -76,7 +76,7 @@ static char sccsid[] = "%W% (Berkeley) %G%";
 #undef getc
 
 int
-_getc_r (struct _reent *ptr,
+_getc_r (__reent_ptr_t ptr,
        register FILE *fp)
 {
   int result;
@@ -93,7 +93,7 @@ int
 getc (register FILE *fp)
 {
   int result;
-  struct _reent *reent = _REENT;
+  __reent_ptr_t reent = _REENT;
 
   CHECK_INIT (reent, fp);
   _newlib_flockfile_start (fp);

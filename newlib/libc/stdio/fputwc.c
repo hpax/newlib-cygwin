@@ -57,11 +57,11 @@ SYNOPSIS
 
 	#include <stdio.h>
 	#include <wchar.h>
-	wint_t _fputwc_r(struct _reent *<[ptr]>, wchar_t <[wc]>, FILE *<[fp]>);
+	wint_t _fputwc_r(__reent_ptr_t <[ptr]>, wchar_t <[wc]>, FILE *<[fp]>);
 
 	#include <stdio.h>
 	#include <wchar.h>
-	wint_t _fputwc_unlocked_r(struct _reent *<[ptr]>, wchar_t <[wc]>, FILE *<[fp]>);
+	wint_t _fputwc_unlocked_r(__reent_ptr_t <[ptr]>, wchar_t <[wc]>, FILE *<[fp]>);
 
 	#include <stdio.h>
 	#include <wchar.h>
@@ -74,11 +74,11 @@ SYNOPSIS
 
 	#include <stdio.h>
 	#include <wchar.h>
-	wint_t _putwc_r(struct _reent *<[ptr]>, wchar_t <[wc]>, FILE *<[fp]>);
+	wint_t _putwc_r(__reent_ptr_t <[ptr]>, wchar_t <[wc]>, FILE *<[fp]>);
 
 	#include <stdio.h>
 	#include <wchar.h>
-	wint_t _putwc_unlocked_r(struct _reent *<[ptr]>, wchar_t <[wc]>, FILE *<[fp]>);
+	wint_t _putwc_unlocked_r(__reent_ptr_t <[ptr]>, wchar_t <[wc]>, FILE *<[fp]>);
 
 DESCRIPTION
 <<fputwc>> writes the wide character argument <[wc]> to the file or
@@ -128,7 +128,7 @@ PORTABILITY
 #include "local.h"
 
 wint_t
-__fputwc (struct _reent *ptr,
+__fputwc (__reent_ptr_t ptr,
 	wchar_t wc,
 	FILE *fp)
 {
@@ -162,7 +162,7 @@ __fputwc (struct _reent *ptr,
 }
 
 wint_t
-_fputwc_r (struct _reent *ptr,
+_fputwc_r (__reent_ptr_t ptr,
 	wchar_t wc,
 	FILE *fp)
 {
@@ -178,7 +178,7 @@ wint_t
 fputwc (wchar_t wc,
 	FILE *fp)
 {
-  struct _reent *reent = _REENT;
+  __reent_ptr_t reent = _REENT;
 
   CHECK_INIT(reent, fp);
   wint_t r;

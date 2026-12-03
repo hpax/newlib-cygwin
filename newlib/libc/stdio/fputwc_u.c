@@ -30,7 +30,7 @@
 #include "local.h"
 
 wint_t
-_fputwc_unlocked_r (struct _reent *ptr,
+_fputwc_unlocked_r (__reent_ptr_t ptr,
 	wchar_t wc,
 	FILE *fp)
 {
@@ -41,7 +41,7 @@ wint_t
 fputwc_unlocked (wchar_t wc,
 	FILE *fp)
 {
-  struct _reent *reent = _REENT;
+  __reent_ptr_t reent = _REENT;
 
   CHECK_INIT(reent, fp);
   return __fputwc(reent, wc, fp);

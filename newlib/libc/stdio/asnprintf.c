@@ -14,7 +14,7 @@
 #include "local.h"
 
 char *
-_asnprintf_r (struct _reent *__restrict ptr,
+_asnprintf_r (__reent_ptr_t __restrict ptr,
        char *buf,
        size_t *lenp,
        const char *__restrict fmt, ...)
@@ -60,7 +60,7 @@ _asnprintf_r (struct _reent *__restrict ptr,
 
 #ifdef _NANO_FORMATTED_IO
 char *
-_asniprintf_r (struct _reent *, char *, size_t *, const char *, ...)
+_asniprintf_r (__reent_ptr_t, char *, size_t *, const char *, ...)
        _ATTRIBUTE ((__alias__("_asnprintf_r")));
 #endif
 
@@ -75,7 +75,7 @@ asnprintf (char *__restrict buf,
   va_list ap;
   FILE f;
   size_t len = *lenp;
-  struct _reent *ptr = _REENT;
+  __reent_ptr_t ptr = _REENT;
 
   if (buf && len)
     {

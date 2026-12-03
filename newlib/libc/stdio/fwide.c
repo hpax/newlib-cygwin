@@ -11,7 +11,7 @@ SYNOPSIS
 	#include <wchar.h>
 	int fwide(FILE *<[fp]>, int <[mode]>);
 
-	int _fwide_r(struct _reent *<[ptr]>, FILE *<[fp]>, int <[mode]>);
+	int _fwide_r(__reent_ptr_t <[ptr]>, FILE *<[fp]>, int <[mode]>);
 
 DESCRIPTION
 When <[mode]> is zero, the <<fwide>> function determines the current
@@ -48,7 +48,7 @@ C99, POSIX.1-2001.
 #include "local.h"
 
 int
-_fwide_r (struct _reent *ptr,
+_fwide_r (__reent_ptr_t ptr,
 	FILE *fp,
 	int mode)
 {

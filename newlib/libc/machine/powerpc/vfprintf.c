@@ -153,7 +153,7 @@ typedef union
  */
 static int
 __sprint_r(rptr, fp, uio)
-	struct _reent *rptr;
+	__reent_ptr_t rptr;
 	FILE *fp;
 	register struct __suio *uio;
 {
@@ -176,7 +176,7 @@ __sprint_r(rptr, fp, uio)
  */
 static int
 __sbprintf_r(rptr, fp, fmt, ap)
-	struct _reent *rptr;
+	__reent_ptr_t rptr;
 	register FILE *fp;
 	const char *fmt;
 	va_list ap;
@@ -215,16 +215,16 @@ __sbprintf_r(rptr, fp, fmt, ap)
 #define	DEFPREC		6
 
 #ifdef _NO_LONGDBL
-static char *cvt (struct _reent *, double, int, int, char *, int *, int, int *);
+static char *cvt (__reent_ptr_t, double, int, int, char *, int *, int, int *);
 #else
-static char *cvt (struct _reent *, _LONG_DOUBLE, int, int, char *, int *, int, int *);
+static char *cvt (__reent_ptr_t, _LONG_DOUBLE, int, int, char *, int *, int, int *);
 extern int  _ldcheck (_LONG_DOUBLE *);
 #endif
 
 static int exponent (char *, int, int);
 
 #ifdef __SPE__
-static char *cvt_ufix64 (struct _reent *, unsigned long long, int,  int *, int *);
+static char *cvt_ufix64 (__reent_ptr_t, unsigned long long, int,  int *, int *);
 #endif /* __SPE__ */
 
 #else /* no FLOATING_POINT */
@@ -272,7 +272,7 @@ VFPRINTF (FILE * fp,
 }
 
 int 
-_VFPRINTF_R (struct _reent *data,
+_VFPRINTF_R (__reent_ptr_t data,
 	FILE * fp,
 	const char *fmt0,
 	va_list ap)
@@ -1237,10 +1237,10 @@ error:
 #ifdef FLOATING_POINT
 
 #ifdef _NO_LONGDBL
-extern char *_dtoa_r (struct _reent *, double, int,
+extern char *_dtoa_r (__reent_ptr_t, double, int,
 			      int, int *, int *, char **);
 #else
-extern char *_ldtoa_r (struct _reent *, _LONG_DOUBLE, int,
+extern char *_ldtoa_r (__reent_ptr_t, _LONG_DOUBLE, int,
 			      int, int *, int *, char **);
 #undef word0
 #define word0(x) ldword0(x)
@@ -1248,7 +1248,7 @@ extern char *_ldtoa_r (struct _reent *, _LONG_DOUBLE, int,
 
 static char *
 cvt(data, value, ndigits, flags, sign, decpt, ch, length)
-	struct _reent *data;
+	__reent_ptr_t data;
 #ifdef _NO_LONGDBL
 	double value;
 #else
@@ -1348,11 +1348,11 @@ exponent(p0, exp, fmtch)
 #endif /* FLOATING_POINT */
 
 #ifdef __SPE__
-extern char *_ufix64toa_r (struct _reent *, unsigned long long, int,
+extern char *_ufix64toa_r (__reent_ptr_t, unsigned long long, int,
 			           int, int *, int *, char **);
 static char *
 cvt_ufix64 (data, value, ndigits, decpt, length)
-	struct _reent *data;
+	__reent_ptr_t data;
 	unsigned long long value;
 	int ndigits, *decpt, *length;
 {

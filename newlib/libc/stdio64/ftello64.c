@@ -27,7 +27,7 @@ INDEX
 SYNOPSIS
 	#include <stdio.h>
 	_off64_t ftello64(FILE *<[fp]>);
-	_off64_t _ftello64_r(struct _reent *<[ptr]>, FILE *<[fp]>);
+	_off64_t _ftello64_r(__reent_ptr_t <[ptr]>, FILE *<[fp]>);
 
 DESCRIPTION
 Objects of type <<FILE>> can have a ``position'' that records how much
@@ -76,7 +76,7 @@ static char sccsid[] = "%W% (Berkeley) %G%";
 #ifdef __LARGE64_FILES
 
 _off64_t
-_ftello64_r (struct _reent *ptr,
+_ftello64_r (__reent_ptr_t ptr,
 	register FILE * fp)
 {
   _fpos64_t pos;

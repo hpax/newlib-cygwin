@@ -18,7 +18,7 @@ SYNOPSIS
 			 mbstate_t *__restrict <[ps]>);
 
 	#include <wchar.h>
-	size_t _wcsrtombs_r(struct _reent *<[ptr]>, char *<[dst]>,
+	size_t _wcsrtombs_r(__reent_ptr_t <[ptr]>, char *<[dst]>,
 			    const wchar_t **<[src]>, size_t <[len]>,
 			    mbstate_t *<[ps]>);
 
@@ -29,7 +29,7 @@ SYNOPSIS
 			  mbstate_t *__restrict <[ps]>);
 
 	#include <wchar.h>
-	size_t _wcsnrtombs_r(struct _reent *<[ptr]>, char *<[dst]>,
+	size_t _wcsnrtombs_r(__reent_ptr_t <[ptr]>, char *<[dst]>,
 			     const wchar_t **<[src]>, size_t <[nwc]>,
 			     size_t <[len]>, mbstate_t *<[ps]>);
 
@@ -77,7 +77,7 @@ _Thread_local _mbstate_t _tls_wcsrtombs_state;
 #endif
 
 size_t
-_wcsnrtombs_l (struct _reent *r, char *dst, const wchar_t **src, size_t nwc,
+_wcsnrtombs_l (__reent_ptr_t r, char *dst, const wchar_t **src, size_t nwc,
 	       size_t len, mbstate_t *ps, struct __locale_t *loc)
 {
   char *ptr = dst;
@@ -142,7 +142,7 @@ _wcsnrtombs_l (struct _reent *r, char *dst, const wchar_t **src, size_t nwc,
 } 
 
 size_t
-_wcsnrtombs_r (struct _reent *r,
+_wcsnrtombs_r (__reent_ptr_t r,
 	char *dst,
 	const wchar_t **src,
 	size_t nwc,

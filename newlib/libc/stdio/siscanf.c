@@ -39,10 +39,10 @@ SYNOPSIS
         int fiscanf(FILE *<[fd]>, const char *<[format]>, ...);
         int siscanf(const char *<[str]>, const char *<[format]>, ...);
 
-        int _iscanf_r(struct _reent *<[ptr]>, const char *<[format]>, ...);
-        int _fiscanf_r(struct _reent *<[ptr]>, FILE *<[fd]>, 
+        int _iscanf_r(__reent_ptr_t <[ptr]>, const char *<[format]>, ...);
+        int _fiscanf_r(__reent_ptr_t <[ptr]>, FILE *<[fd]>,
                        const char *<[format]>, ...);
-        int _siscanf_r(struct _reent *<[ptr]>, const char *<[str]>,
+        int _siscanf_r(__reent_ptr_t <[ptr]>, const char *<[str]>,
                    const char *<[format]>, ...);
 
 DESCRIPTION
@@ -106,7 +106,7 @@ siscanf (const char *str,
 #endif /* !_REENT_ONLY */
 
 int 
-_siscanf_r (struct _reent *ptr,
+_siscanf_r (__reent_ptr_t ptr,
        const char *str,
        const char *fmt, ...)
 {

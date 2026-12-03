@@ -100,7 +100,7 @@
   while (0)
 
 void *
-_malloc_r (struct _reent *r, size_t n)
+_malloc_r (__reent_ptr_t r, size_t n)
 {
   void *ret = NULL;
   ONE_LANE_AT_A_TIME (ret = __simt_dl_malloc_r (r, n));
@@ -108,13 +108,13 @@ _malloc_r (struct _reent *r, size_t n)
 }
 
 void
-_free_r (struct _reent *r, void *p)
+_free_r (__reent_ptr_t r, void *p)
 {
   ONE_LANE_AT_A_TIME (__simt_dl_free_r (r, p));
 }
 
 void *
-_realloc_r (struct _reent *r, void *p, size_t n)
+_realloc_r (__reent_ptr_t r, void *p, size_t n)
 {
   void *ret = NULL;
   ONE_LANE_AT_A_TIME (ret = __simt_dl_realloc_r (r, p, n));
@@ -122,7 +122,7 @@ _realloc_r (struct _reent *r, void *p, size_t n)
 }
 
 void *
-_calloc_r (struct _reent *r, size_t n, size_t s)
+_calloc_r (__reent_ptr_t r, size_t n, size_t s)
 {
   void *ret = NULL;
   ONE_LANE_AT_A_TIME (ret = __simt_dl_calloc_r (r, n, s));
@@ -130,7 +130,7 @@ _calloc_r (struct _reent *r, size_t n, size_t s)
 }
 
 void *
-_memalign_r (struct _reent *r, size_t a, size_t n)
+_memalign_r (__reent_ptr_t r, size_t a, size_t n)
 {
   void *ret = NULL;
   ONE_LANE_AT_A_TIME (ret = __simt_dl_memalign_r (r, a, n));
@@ -138,7 +138,7 @@ _memalign_r (struct _reent *r, size_t a, size_t n)
 }
 
 void *
-_valloc_r (struct _reent *r, size_t n)
+_valloc_r (__reent_ptr_t r, size_t n)
 {
   void *ret = NULL;
   ONE_LANE_AT_A_TIME (ret = __simt_dl_valloc_r (r, n));
@@ -146,7 +146,7 @@ _valloc_r (struct _reent *r, size_t n)
 }
 
 void *
-_pvalloc_r (struct _reent *r, size_t n)
+_pvalloc_r (__reent_ptr_t r, size_t n)
 {
   void *ret = NULL;
   ONE_LANE_AT_A_TIME (ret = __simt_dl_pvalloc_r (r, n));
@@ -154,7 +154,7 @@ _pvalloc_r (struct _reent *r, size_t n)
 }
 
 struct mallinfo
-_mallinfo_r (struct _reent *r)
+_mallinfo_r (__reent_ptr_t r)
 {
   struct mallinfo ret = { 0 };
   ONE_LANE_AT_A_TIME (ret = __simt_dl_mallinfo_r (r));
@@ -162,7 +162,7 @@ _mallinfo_r (struct _reent *r)
 }
 
 int
-_mallopt_r (struct _reent *r, int p, int v)
+_mallopt_r (__reent_ptr_t r, int p, int v)
 {
   int ret = 0;
   ONE_LANE_AT_A_TIME (ret = __simt_dl_mallopt_r (r, p, v));
@@ -170,13 +170,13 @@ _mallopt_r (struct _reent *r, int p, int v)
 }
 
 void
-_malloc_stats_r (struct _reent *r)
+_malloc_stats_r (__reent_ptr_t r)
 {
   ONE_LANE_AT_A_TIME (__simt_dl_malloc_stats_r (r));
 }
 
 int
-_malloc_trim_r (struct _reent *r, size_t pad)
+_malloc_trim_r (__reent_ptr_t r, size_t pad)
 {
   int ret = 0;
   ONE_LANE_AT_A_TIME (ret = __simt_dl_malloc_trim_r (r, pad));
@@ -184,7 +184,7 @@ _malloc_trim_r (struct _reent *r, size_t pad)
 }
 
 size_t
-_malloc_usable_size_r (struct _reent *r, void *p)
+_malloc_usable_size_r (__reent_ptr_t r, void *p)
 {
   size_t ret = 0;
   ONE_LANE_AT_A_TIME (ret = __simt_dl_malloc_usable_size_r (r, p));

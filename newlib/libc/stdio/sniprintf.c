@@ -27,7 +27,7 @@
 #include "local.h"
 
 int
-_sniprintf_r (struct _reent *ptr,
+_sniprintf_r (__reent_ptr_t ptr,
 	char *str,
 	size_t size,
 	const char *fmt, ...)
@@ -66,7 +66,7 @@ sniprintf (char *str,
   int ret;
   va_list ap;
   FILE f;
-  struct _reent *ptr = _REENT;
+  __reent_ptr_t ptr = _REENT;
 
   if (size > INT_MAX)
     {

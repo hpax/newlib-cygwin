@@ -28,7 +28,7 @@ INDEX
 
 SYNOPSIS
 	#include <reent.h>
-	int _mkdir_r(struct _reent *<[ptr]>,
+	int _mkdir_r(__reent_ptr_t <[ptr]>,
 		     const char *<[path]>, int <[mode]>);
 
 DESCRIPTION
@@ -40,7 +40,7 @@ DESCRIPTION
 #include <sys/stat.h>
 
 int
-_mkdir_r (struct _reent *ptr,
+_mkdir_r (__reent_ptr_t ptr,
      const char *path,
      int mode)
 {

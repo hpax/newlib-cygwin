@@ -38,7 +38,7 @@ SYNOPSIS
         #include <wchar.h>
         wint_t ungetwc(wint_t <[wc]>, FILE *<[stream]>);
 
-        wint_t _ungetwc_r(struct _reent *<[reent]>, wint_t <[wc]>, FILE *<[stream]>);
+        wint_t _ungetwc_r(__reent_ptr_t <[reent]>, wint_t <[wc]>, FILE *<[stream]>);
 
 DESCRIPTION
 <<ungetwc>> is used to return wide characters back to <[stream]> to be
@@ -74,7 +74,7 @@ C99
 #include "local.h"
 
 wint_t
-_ungetwc_r (struct _reent *ptr,
+_ungetwc_r (__reent_ptr_t ptr,
 	wint_t wc,
 	register FILE *fp)
 {
@@ -108,7 +108,7 @@ wint_t
 ungetwc (wint_t wc,
 	FILE *fp)
 {
-  struct _reent *reent = _REENT;
+  __reent_ptr_t reent = _REENT;
 
   CHECK_INIT (reent, fp);
   return _ungetwc_r (reent, wc, fp);

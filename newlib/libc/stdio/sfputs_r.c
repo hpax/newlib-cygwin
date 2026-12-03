@@ -6,7 +6,7 @@
 #include <stdio.h>
 
 int
-__sfputs_r (struct _reent *ptr,
+__sfputs_r (__reent_ptr_t ptr,
        FILE *fp,
        const char *buf,
        size_t len)

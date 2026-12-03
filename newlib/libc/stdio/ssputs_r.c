@@ -7,7 +7,7 @@
 #include <errno.h>
 
 int
-__ssputs_r (struct _reent *ptr,
+__ssputs_r (__reent_ptr_t ptr,
 	FILE *fp,
 	const char *buf,
 	size_t len)

@@ -10,7 +10,7 @@ INDEX
 SYNOPSIS
 	#include <stdio.h>
 	int fgetpos64(FILE *<[fp]>, _fpos64_t *<[pos]>);
-	int _fgetpos64_r(struct _reent *<[ptr]>, FILE *<[fp]>, 
+	int _fgetpos64_r(__reent_ptr_t <[ptr]>, FILE *<[fp]>,
 	                 _fpos64_t *<[pos]>);
 
 DESCRIPTION
@@ -45,7 +45,7 @@ No supporting OS subroutines are required.
 #ifdef __LARGE64_FILES
 
 int
-_fgetpos64_r (struct _reent * ptr,
+_fgetpos64_r (__reent_ptr_t ptr,
 	FILE * fp,
 	_fpos64_t * pos)
 {

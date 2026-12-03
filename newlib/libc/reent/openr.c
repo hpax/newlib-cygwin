@@ -29,7 +29,7 @@ INDEX
 
 SYNOPSIS
 	#include <reent.h>
-	int _open_r(struct _reent *<[ptr]>,
+	int _open_r(__reent_ptr_t <[ptr]>,
 		    const char *<[file]>, int <[flags]>, int <[mode]>);
 
 DESCRIPTION
@@ -39,7 +39,7 @@ DESCRIPTION
 */
 
 int
-_open_r (struct _reent *ptr,
+_open_r (__reent_ptr_t ptr,
      const char *file,
      int flags,
      int mode)

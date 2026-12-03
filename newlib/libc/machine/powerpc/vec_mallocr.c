@@ -56,20 +56,20 @@ extern "C" {
 #endif
 
 #if __STD_C
-extern void __malloc_lock(struct _reent *);
-extern void __malloc_unlock(struct _reent *);
+extern void __malloc_lock(__reent_ptr_t);
+extern void __malloc_unlock(__reent_ptr_t);
 #else
 extern void __malloc_lock();
 extern void __malloc_unlock();
 #endif
 
 #if __STD_C
-#define RARG struct _reent *reent_ptr,
-#define RONEARG struct _reent *reent_ptr
+#define RARG __reent_ptr_t reent_ptr,
+#define RONEARG __reent_ptr_t reent_ptr
 #else
 #define RARG reent_ptr
 #define RONEARG reent_ptr
-#define RDECL struct _reent *reent_ptr;
+#define RDECL __reent_ptr_t reent_ptr;
 #endif
 
 #define RCALL reent_ptr,

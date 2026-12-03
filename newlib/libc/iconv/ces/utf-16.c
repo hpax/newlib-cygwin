@@ -58,7 +58,7 @@
 #define UTF_16LE "utf_16le"
 
 static size_t
-utf_16_close (struct _reent *rptr,
+utf_16_close (__reent_ptr_t rptr,
                      void *data)
 {
   _free_r(rptr, data);
@@ -67,7 +67,7 @@ utf_16_close (struct _reent *rptr,
 
 #if defined (ICONV_FROM_UCS_CES_UTF_16)
 static void *
-utf_16_init_from_ucs (struct _reent *rptr,
+utf_16_init_from_ucs (__reent_ptr_t rptr,
                              const char *encoding)
 {
   int *data;
@@ -167,7 +167,7 @@ utf_16_convert_from_ucs (void *data,
 
 #if defined (ICONV_TO_UCS_CES_UTF_16)
 static void *
-utf_16_init_to_ucs (struct _reent *rptr,
+utf_16_init_to_ucs (__reent_ptr_t rptr,
                            const char *encoding)
 {
   int *data;

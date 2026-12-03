@@ -41,7 +41,7 @@ vsiprintf (char *str,
 #endif /* !_REENT_ONLY */
 
 int
-_vsiprintf_r (struct _reent *ptr,
+_vsiprintf_r (__reent_ptr_t ptr,
        char *str,
        const char *fmt,
        va_list ap)

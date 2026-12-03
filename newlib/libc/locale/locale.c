@@ -297,7 +297,7 @@ struct __locale_t __global_locale =
 };
 
 char *
-_setlocale_r (struct _reent *p,
+_setlocale_r (__reent_ptr_t p,
        int category,
        const char *locale)
 {
@@ -974,7 +974,7 @@ restart:
 }
 
 const char *
-__get_locale_env (struct _reent *p, int category)
+__get_locale_env (__reent_ptr_t p, int category)
 {
   const char *env;
 

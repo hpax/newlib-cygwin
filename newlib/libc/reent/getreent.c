@@ -15,7 +15,7 @@ int _dummy_getreent;
 #undef __getreent
 #endif
 
-struct _reent *
+__reent_ptr_t
 __getreent (void)
 {
   return _impure_ptr;

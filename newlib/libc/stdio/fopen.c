@@ -28,7 +28,7 @@ SYNOPSIS
 	#include <stdio.h>
 	FILE *fopen(const char *<[file]>, const char *<[mode]>);
 
-	FILE *_fopen_r(struct _reent *<[reent]>, 
+	FILE *_fopen_r(__reent_ptr_t <[reent]>,
                        const char *<[file]>, const char *<[mode]>);
 
 DESCRIPTION
@@ -111,7 +111,7 @@ static char sccsid[] = "%W% (Berkeley) %G%";
 #include "local.h"
 
 FILE *
-_fopen_r (struct _reent *ptr,
+_fopen_r (__reent_ptr_t ptr,
        const char *__restrict file,
        const char *__restrict mode)
 {

@@ -30,7 +30,7 @@ wscanf(const wchar_t *__restrict fmt, ...)
 {
   int ret;
   va_list ap;
-  struct _reent *reent = _REENT;
+  __reent_ptr_t reent = _REENT;
 
   _REENT_SMALL_CHECK_INIT (reent);
   va_start (ap, fmt);
@@ -42,7 +42,7 @@ wscanf(const wchar_t *__restrict fmt, ...)
 #endif /* !_REENT_ONLY */
 
 int
-_wscanf_r(struct _reent *ptr, const wchar_t *fmt, ...)
+_wscanf_r(__reent_ptr_t ptr, const wchar_t *fmt, ...)
 {
   int ret;
   va_list ap;

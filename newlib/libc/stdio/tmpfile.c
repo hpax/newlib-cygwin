@@ -11,7 +11,7 @@ SYNOPSIS
 	#include <stdio.h>
 	FILE *tmpfile(void);
 
-	FILE *_tmpfile_r(struct _reent *<[reent]>);
+	FILE *_tmpfile_r(__reent_ptr_t <[reent]>);
 
 DESCRIPTION
 Create a temporary file (a file which will be deleted automatically),
@@ -50,7 +50,7 @@ Supporting OS subroutines required: <<close>>, <<fstat>>, <<getpid>>,
 #endif
 
 FILE *
-_tmpfile_r (struct _reent *ptr)
+_tmpfile_r (__reent_ptr_t ptr)
 {
   FILE *fp;
   int e;

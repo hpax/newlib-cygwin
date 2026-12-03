@@ -30,7 +30,7 @@
                or replaces the environment variable "name"
                with "value" which is specified by str as "name=value". */
 int
-_putenv_r (struct _reent *reent_ptr,
+_putenv_r (__reent_ptr_t reent_ptr,
 	char   *str)
 {
   register char *p, *equal;

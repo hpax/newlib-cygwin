@@ -34,7 +34,7 @@ INDEX
 
 SYNOPSIS
 	#include <reent.h>
-	int _fstat_r(struct _reent *<[ptr]>,
+	int _fstat_r(__reent_ptr_t <[ptr]>,
 		     int <[fd]>, struct stat *<[pstat]>);
 
 DESCRIPTION
@@ -44,7 +44,7 @@ DESCRIPTION
 */
 
 int
-_fstat_r (struct _reent *ptr, int fd, struct stat *pstat)
+_fstat_r (__reent_ptr_t ptr, int fd, struct stat *pstat)
 {
   int ret;
 

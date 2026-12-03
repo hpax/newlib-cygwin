@@ -34,7 +34,7 @@
 #undef getwchar_unlocked
 
 wint_t
-_getwchar_unlocked_r (struct _reent *ptr)
+_getwchar_unlocked_r (__reent_ptr_t ptr)
 {
   return _fgetwc_unlocked_r (ptr, stdin);
 }

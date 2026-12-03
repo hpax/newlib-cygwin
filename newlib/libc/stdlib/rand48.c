@@ -130,7 +130,7 @@ No supporting OS subroutines are required.
 #include "rand48.h"
 
 void
-__dorand48 (struct _reent *r,
+__dorand48 (__reent_ptr_t r,
        unsigned short xseed[3])
 {
   unsigned long accu;

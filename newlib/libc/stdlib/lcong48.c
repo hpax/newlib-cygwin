@@ -22,7 +22,7 @@ _Thread_local unsigned short _tls_rand48_add = _RAND48_ADD;
 #endif
 
 void
-_lcong48_r (struct _reent *r,
+_lcong48_r (__reent_ptr_t r,
        unsigned short p[7])
 {
   _REENT_CHECK_RAND48(r);

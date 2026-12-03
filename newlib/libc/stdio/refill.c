@@ -23,7 +23,7 @@
 #include "local.h"
 
 static int
-lflush (struct _reent * ptr __unused, FILE *fp)
+lflush (__reent_ptr_t ptr __unused, FILE *fp)
 {
   if ((fp->_flags & (__SLBF | __SWR)) == (__SLBF | __SWR))
     return _fflush_r (_REENT, fp);
@@ -36,7 +36,7 @@ lflush (struct _reent * ptr __unused, FILE *fp)
  */
 
 int
-__srefill_r (struct _reent * ptr,
+__srefill_r (__reent_ptr_t ptr,
        register FILE * fp)
 {
   /* make sure stdio is set up */

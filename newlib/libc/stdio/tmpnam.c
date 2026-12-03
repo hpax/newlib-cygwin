@@ -19,8 +19,8 @@ SYNOPSIS
 	#include <stdio.h>
 	char *tmpnam(char *<[s]>);
 	char *tempnam(char *<[dir]>, char *<[pfx]>);
-	char *_tmpnam_r(struct _reent *<[reent]>, char *<[s]>);
-	char *_tempnam_r(struct _reent *<[reent]>, char *<[dir]>, char *<[pfx]>);
+	char *_tmpnam_r(__reent_ptr_t <[reent]>, char *<[s]>);
+	char *_tempnam_r(__reent_ptr_t <[reent]>, char *<[dir]>, char *<[pfx]>);
 
 DESCRIPTION
 Use either of these functions to generate a name for a temporary file.
@@ -91,7 +91,7 @@ _Thread_local char _tls_emergency[_REENT_EMERGENCY_SIZE];
    another one.  Return nonzero if successful, otherwise zero.  */
 
 static int
-worker (struct _reent *ptr,
+worker (__reent_ptr_t ptr,
        char *result,
        const char *part1,
        const char *part2,
@@ -122,7 +122,7 @@ worker (struct _reent *ptr,
 }
 
 char *
-_tmpnam_r (struct _reent *p,
+_tmpnam_r (__reent_ptr_t p,
        char *s)
 {
   char *result;
@@ -150,7 +150,7 @@ _tmpnam_r (struct _reent *p,
 }
 
 char *
-_tempnam_r (struct _reent *p,
+_tempnam_r (__reent_ptr_t p,
        const char *dir,
        const char *pfx)
 {

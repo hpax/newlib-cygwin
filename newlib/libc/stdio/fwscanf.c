@@ -40,7 +40,7 @@ fwscanf (FILE *__restrict fp, const wchar_t *__restrict fmt, ...)
 #endif /* !_REENT_ONLY */
 
 int
-_fwscanf_r (struct _reent *ptr, FILE *fp, const wchar_t *fmt, ...)
+_fwscanf_r (__reent_ptr_t ptr, FILE *fp, const wchar_t *fmt, ...)
 {
   int ret;
   va_list ap;

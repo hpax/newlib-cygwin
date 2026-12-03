@@ -34,7 +34,7 @@
 
 #ifdef FLOATING_POINT
 int
-_scanf_float (struct _reent *rptr,
+_scanf_float (__reent_ptr_t rptr,
 	      struct _scan_data_t *pdata,
 	      FILE *fp, va_list *ap)
 {

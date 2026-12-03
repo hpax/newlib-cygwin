@@ -3,7 +3,7 @@
 #ifndef _LOCAL_H_
 #define _LOCAL_H_
 
-char *	_gcvt (struct _reent *, double , int , char *, char, int);
+char *	_gcvt (__reent_ptr_t, double , int , char *, char, int);
 
 #include "../locale/setlocale.h"
 
@@ -11,7 +11,7 @@ char *	_gcvt (struct _reent *, double , int , char *, char, int);
 #include <wchar.h>
 #endif
 
-typedef int wctomb_f (struct _reent *, char *, wchar_t, mbstate_t *);
+typedef int wctomb_f (__reent_ptr_t, char *, wchar_t, mbstate_t *);
 typedef wctomb_f *wctomb_p;
 
 wctomb_f __ascii_wctomb;
@@ -32,7 +32,7 @@ wctomb_f __big5_wctomb;
 
 #define __WCTOMB (__get_current_locale ()->wctomb)
 
-typedef int mbtowc_f (struct _reent *, wchar_t *, const char *, size_t,
+typedef int mbtowc_f (__reent_ptr_t, wchar_t *, const char *, size_t,
 		      mbstate_t *);
 typedef mbtowc_f *mbtowc_p;
 

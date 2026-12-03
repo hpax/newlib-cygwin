@@ -41,7 +41,7 @@ vsiscanf (const char *str,
 #endif /* !_REENT_ONLY */
 
 int
-_vsiscanf_r (struct _reent *ptr,
+_vsiscanf_r (__reent_ptr_t ptr,
        const char *str,
        const char *fmt,
        va_list ap)

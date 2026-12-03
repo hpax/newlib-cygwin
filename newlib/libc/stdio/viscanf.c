@@ -41,11 +41,11 @@ SYNOPSIS
 	int vfiscanf(FILE *<[fp]>, const char *<[fmt]>, va_list <[list]>);
 	int vsiscanf(const char *<[str]>, const char *<[fmt]>, va_list <[list]>);
 
-	int _viscanf_r(struct _reent *<[reent]>, const char *<[fmt]>, 
+	int _viscanf_r(__reent_ptr_t <[reent]>, const char *<[fmt]>,
                        va_list <[list]>);
-	int _vfiscanf_r(struct _reent *<[reent]>, FILE *<[fp]>, const char *<[fmt]>, 
+	int _vfiscanf_r(__reent_ptr_t <[reent]>, FILE *<[fp]>, const char *<[fmt]>,
                        va_list <[list]>);
-	int _vsiscanf_r(struct _reent *<[reent]>, const char *<[str]>,
+	int _vsiscanf_r(__reent_ptr_t <[reent]>, const char *<[str]>,
                        const char *<[fmt]>, va_list <[list]>);
 
 DESCRIPTION
@@ -88,7 +88,7 @@ int
 viscanf (const char *fmt,
        va_list ap)
 {
-  struct _reent *reent = _REENT;
+  __reent_ptr_t reent = _REENT;
 
   _REENT_SMALL_CHECK_INIT (reent);
   return __svfiscanf_r (reent, _stdin_r (reent), fmt, ap);
@@ -97,7 +97,7 @@ viscanf (const char *fmt,
 #endif /* !_REENT_ONLY */
 
 int
-_viscanf_r (struct _reent *ptr,
+_viscanf_r (__reent_ptr_t ptr,
        const char *fmt,
        va_list ap)
 {

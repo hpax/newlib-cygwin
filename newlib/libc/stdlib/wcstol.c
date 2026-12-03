@@ -128,7 +128,7 @@ No supporting OS subroutines are required.
  * Convert a wide string to a long integer.
  */
 static long
-_wcstol_l (struct _reent *rptr, const wchar_t *nptr, wchar_t **endptr,
+_wcstol_l (__reent_ptr_t rptr, const wchar_t *nptr, wchar_t **endptr,
 	   int base, locale_t loc)
 {
 	register const wchar_t *s = nptr;
@@ -210,7 +210,7 @@ _wcstol_l (struct _reent *rptr, const wchar_t *nptr, wchar_t **endptr,
 }
 
 long
-_wcstol_r (struct _reent *rptr,
+_wcstol_r (__reent_ptr_t rptr,
 	const wchar_t *nptr,
 	wchar_t **endptr,
 	int base)

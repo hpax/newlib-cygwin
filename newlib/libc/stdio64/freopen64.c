@@ -28,7 +28,7 @@ SYNOPSIS
 	#include <stdio.h>
 	FILE *freopen64(const char *<[file]>, const char *<[mode]>,
 		        FILE *<[fp]>);
-	FILE *_freopen64_r(struct _reent *<[ptr]>, const char *<[file]>,
+	FILE *_freopen64_r(__reent_ptr_t <[ptr]>, const char *<[file]>,
 		        const char *<[mode]>, FILE *<[fp]>);
 
 DESCRIPTION
@@ -75,7 +75,7 @@ Supporting OS subroutines required: <<close>>, <<fstat>>, <<isatty>>,
 #ifdef __LARGE64_FILES
 
 FILE *
-_freopen64_r (struct _reent *ptr,
+_freopen64_r (__reent_ptr_t ptr,
 	const char *file,
 	const char *mode,
 	register FILE *fp)

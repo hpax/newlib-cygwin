@@ -48,7 +48,7 @@
  */
 
 int
-__sfvwrite_r (struct _reent *ptr,
+__sfvwrite_r (__reent_ptr_t ptr,
        register FILE *fp,
        register struct __suio *uio)
 {

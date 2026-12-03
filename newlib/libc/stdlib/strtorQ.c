@@ -102,10 +102,10 @@ ULtoQ(ULong *L, ULong *bits, Long exp, int k)
 
  int
 #ifdef KR_headers
-_strtorQ_l(p, s, sp, rounding, L, locale) struct _reent *p; CONST char *s;
+_strtorQ_l(p, s, sp, rounding, L, locale) __reent_ptr_t p; CONST char *s;
 char **sp; int rounding; void *L; locale_t locale;
 #else
-_strtorQ_l(struct _reent *p, CONST char *s, char **sp,
+_strtorQ_l(__reent_ptr_t p, CONST char *s, char **sp,
            int rounding, void *L, locale_t locale)
 #endif
 {

@@ -69,7 +69,7 @@ static char sccsid[] = "%W% (Berkeley) %G%";
 #undef getc_unlocked
 
 int
-_getc_unlocked_r (struct _reent *ptr,
+_getc_unlocked_r (__reent_ptr_t ptr,
        register FILE *fp)
 {
   /* CHECK_INIT is called (eventually) by __srefill_r.  */

@@ -58,7 +58,7 @@ __FBSDID("$FreeBSD: head/lib/libc/locale/wcstoumax.c 314436 2017-02-28 23:42:47Z
  *Reentrant version of wcstoumax.
  */
 static uintmax_t
-_wcstoumax_l(struct _reent *rptr,const wchar_t * __restrict nptr,
+_wcstoumax_l(__reent_ptr_t rptr,const wchar_t * __restrict nptr,
 	     wchar_t ** __restrict endptr, int base, locale_t loc)
 {
 	const wchar_t *s = nptr;
@@ -134,7 +134,7 @@ noconv:
 }
 
 uintmax_t
-_wcstoumax_r(struct _reent *rptr, const wchar_t *__restrict nptr,
+_wcstoumax_r(__reent_ptr_t rptr, const wchar_t *__restrict nptr,
 	     wchar_t **__restrict endptr, int base)
 {
 	return _wcstoumax_l(rptr, nptr, endptr, base, __get_current_locale());

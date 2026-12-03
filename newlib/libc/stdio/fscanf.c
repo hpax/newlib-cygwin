@@ -44,7 +44,7 @@ fiscanf (FILE *, const char *, ...)
 #endif /* !_REENT_ONLY */
 
 int
-_fscanf_r(struct _reent *ptr, FILE *__restrict fp, const char *__restrict fmt, ...)
+_fscanf_r(__reent_ptr_t ptr, FILE *__restrict fp, const char *__restrict fmt, ...)
 {
   int ret;
   va_list ap;
@@ -57,6 +57,6 @@ _fscanf_r(struct _reent *ptr, FILE *__restrict fp, const char *__restrict fmt, .
 
 #ifdef _NANO_FORMATTED_IO
 int
-_fiscanf_r (struct _reent *, FILE *, const char *, ...)
+_fiscanf_r (__reent_ptr_t, FILE *, const char *, ...)
        _ATTRIBUTE ((__alias__("_fscanf_r")));
 #endif

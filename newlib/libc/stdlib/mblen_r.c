@@ -7,7 +7,7 @@ INDEX
 
 SYNOPSIS
 	#include <stdlib.h>
-	int _mblen_r(struct _reent *<[r]>, const char *<[s]>, size_t <[n]>, int *<[state]>);
+	int _mblen_r(__reent_ptr_t <[r]>, const char *<[s]>, size_t <[n]>, int *<[state]>);
 
 DESCRIPTION
 When _MB_CAPABLE is not defined, this is a minimal ANSI-conforming 
@@ -41,7 +41,7 @@ effects vary with the locale.
 #include "local.h"
 
 int
-_mblen_r (struct _reent *r,
+_mblen_r (__reent_ptr_t r,
         const char *s,
         size_t n,
         mbstate_t *state)

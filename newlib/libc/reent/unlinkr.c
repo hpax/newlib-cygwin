@@ -29,7 +29,7 @@ INDEX
 
 SYNOPSIS
 	#include <reent.h>
-	int _unlink_r(struct _reent *<[ptr]>, const char *<[file]>);
+	int _unlink_r(__reent_ptr_t <[ptr]>, const char *<[file]>);
 
 DESCRIPTION
 	This is a reentrant version of <<unlink>>.  It
@@ -38,7 +38,7 @@ DESCRIPTION
 */
 
 int
-_unlink_r (struct _reent *ptr,
+_unlink_r (__reent_ptr_t ptr,
      const char *file)
 {
   int ret;

@@ -60,7 +60,7 @@ mbtowc (wchar_t *__restrict pwc,
 {
 #ifdef _MB_CAPABLE
   int retval = 0;
-  struct _reent *reent = _REENT;
+  __reent_ptr_t reent = _REENT;
   mbstate_t *ps;
 
   _REENT_CHECK_MISC(reent);

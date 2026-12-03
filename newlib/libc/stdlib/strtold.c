@@ -63,7 +63,7 @@ __flt_rounds(void)
  * different long double formats.
  */
 static long double
-_strtold_impl(struct _reent *ptr, const char *__restrict s00,
+_strtold_impl(__reent_ptr_t ptr, const char *__restrict s00,
               char **__restrict se, locale_t loc) {
 #if defined(_LDBL_EQ_DBL)
   /* On platforms where long double is as wide as double. */
@@ -83,7 +83,7 @@ _strtold_impl(struct _reent *ptr, const char *__restrict s00,
 }
 
 long double
-_strtold_r(struct _reent *ptr, const char *__restrict s00,
+_strtold_r(__reent_ptr_t ptr, const char *__restrict s00,
            char **__restrict se) {
   return _strtold_impl(ptr, s00, se, __get_current_locale());
 }

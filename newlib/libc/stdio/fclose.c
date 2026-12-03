@@ -27,7 +27,7 @@ INDEX
 SYNOPSIS
 	#include <stdio.h>
 	int fclose(FILE *<[fp]>);
-	int _fclose_r(struct _reent *<[reent]>, FILE *<[fp]>);
+	int _fclose_r(__reent_ptr_t <[reent]>, FILE *<[fp]>);
 
 DESCRIPTION
 If the file or stream identified by <[fp]> is open, <<fclose>> closes
@@ -56,7 +56,7 @@ Required OS subroutines: <<close>>, <<fstat>>, <<isatty>>, <<lseek>>,
 #include "local.h"
 
 int
-_fclose_r (struct _reent *rptr,
+_fclose_r (__reent_ptr_t rptr,
       register FILE * fp)
 {
   int r;

@@ -98,7 +98,7 @@ rshift (_Bigint *b,
 }
 
 static _Bigint *
-increment (struct _reent *ptr,
+increment (__reent_ptr_t ptr,
 	_Bigint *b)
 {
 	__ULong *x, *xe;
@@ -141,7 +141,7 @@ increment (struct _reent *ptr,
 
 
 int
-gethex (struct _reent *ptr, const char **sp, const FPI *fpi,
+gethex (__reent_ptr_t ptr, const char **sp, const FPI *fpi,
 	Long *exp, _Bigint **bp, int sign, locale_t loc)
 {
 	_Bigint *b;

@@ -28,7 +28,7 @@ SYNOPSIS
 	#include <stdio.h>
 	int puts(const char *<[s]>);
 
-	int _puts_r(struct _reent *<[reent]>, const char *<[s]>);
+	int _puts_r(__reent_ptr_t <[reent]>, const char *<[s]>);
 
 DESCRIPTION
 <<puts>> writes the string at <[s]> (followed by a newline, instead of
@@ -65,7 +65,7 @@ static char sccsid[] = "%W% (Berkeley) %G%";
  */
 
 int
-_puts_r (struct _reent *ptr,
+_puts_r (__reent_ptr_t ptr,
        const char * s)
 {
 #ifdef _FVWRITE_IN_STREAMIO

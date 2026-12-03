@@ -30,7 +30,7 @@ INDEX
 
 SYNOPSIS
 	#include <reent.h>
-	off64_t _lseek64_r(struct _reent *<[ptr]>,
+	off64_t _lseek64_r(__reent_ptr_t <[ptr]>,
 		           int <[fd]>, off64_t <[pos]>, int <[whence]>);
 
 DESCRIPTION
@@ -41,7 +41,7 @@ DESCRIPTION
 */
 
 _off64_t
-_lseek64_r (struct _reent *ptr,
+_lseek64_r (__reent_ptr_t ptr,
      int fd,
      _off64_t pos,
      int whence)

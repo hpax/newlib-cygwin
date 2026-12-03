@@ -39,11 +39,11 @@ SYNOPSIS
 		      size_t <[count]>, FILE *restrict <[fp]>);
 
 	#include <stdio.h>
-	size_t _fwrite_r(struct _reent *<[ptr]>, const void *restrict <[buf]>, size_t <[size]>,
+	size_t _fwrite_r(__reent_ptr_t <[ptr]>, const void *restrict <[buf]>, size_t <[size]>,
 		      size_t <[count]>, FILE *restrict <[fp]>);
 
 	#include <stdio.h>
-	size_t _fwrite_unlocked_r(struct _reent *<[ptr]>, const void *restrict <[buf]>, size_t <[size]>,
+	size_t _fwrite_unlocked_r(__reent_ptr_t <[ptr]>, const void *restrict <[buf]>, size_t <[size]>,
 		      size_t <[count]>, FILE *restrict <[fp]>);
 
 DESCRIPTION
@@ -108,7 +108,7 @@ static char sccsid[] = "%W% (Berkeley) %G%";
  */
 
 size_t
-_fwrite_r (struct _reent * ptr,
+_fwrite_r (__reent_ptr_t ptr,
        const void *__restrict buf,
        size_t size,
        size_t count,

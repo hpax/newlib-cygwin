@@ -28,7 +28,7 @@
 extern void _or1k_outbyte(char c);
 
 _ssize_t
-_write_r(struct _reent * reent, int fd, const void *buf, size_t nbytes)
+_write_r(__reent_ptr_t reent, int fd, const void *buf, size_t nbytes)
 {
 	int i;
 	char* b = (char*) buf;
@@ -50,14 +50,14 @@ _exit(int rc)
 }
 
 int
-_close_r(struct _reent *reent, int fildes)
+_close_r(__reent_ptr_t reent, int fildes)
 {
 	reent->_errno = ENOSYS;
 	return -1;
 }
 
 int
-_execve_r(struct _reent *reent, const char *name, char * const *argv,
+_execve_r(__reent_ptr_t reent, const char *name, char * const *argv,
 		char * const *env)
 {
 	reent->_errno = ENOSYS;
@@ -65,91 +65,91 @@ _execve_r(struct _reent *reent, const char *name, char * const *argv,
 }
 
 int
-_fork_r(struct _reent *reent)
+_fork_r(__reent_ptr_t reent)
 {
 	errno = ENOSYS;
 	return -1;
 }
 
 int
-_fstat_r(struct _reent *reent, int fildes, struct stat *st)
+_fstat_r(__reent_ptr_t reent, int fildes, struct stat *st)
 {
 	reent->_errno = ENOSYS;
 	return -1;
 }
 
 int
-_getpid_r(struct _reent *reent)
+_getpid_r(__reent_ptr_t reent)
 {
 	reent->_errno = ENOSYS;
 	return -1;
 }
 
 int
-_gettimeofday(struct _reent *reent, struct timeval  *ptimeval, void *ptimezone)
+_gettimeofday(__reent_ptr_t reent, struct timeval  *ptimeval, void *ptimezone)
 {
 	reent->_errno = ENOSYS;
 	return -1;
 }
 
 int
-_isatty_r(struct _reent *reent, int file)
+_isatty_r(__reent_ptr_t reent, int file)
 {
 	reent->_errno = ENOSYS;
 	return 0;
 }
 
 int
-_kill_r(struct _reent *reent, int pid, int sig)
+_kill_r(__reent_ptr_t reent, int pid, int sig)
 {
 	reent->_errno = ENOSYS;
 	return -1;
 }
 
 int
-_link_r(struct _reent *reent, const char *existing, const char *new)
+_link_r(__reent_ptr_t reent, const char *existing, const char *new)
 {
 	reent->_errno = ENOSYS;
 	return -1;
 }
 
 _off_t
-_lseek_r(struct _reent *reent, int file, _off_t ptr, int dir)
+_lseek_r(__reent_ptr_t reent, int file, _off_t ptr, int dir)
 {
 	errno = ENOSYS;
 	return -1;
 }
 
 int
-_open_r(struct _reent *reent, const char *file, int flags, int mode)
+_open_r(__reent_ptr_t reent, const char *file, int flags, int mode)
 {
 	reent->_errno = ENOSYS;
 	return -1;
 }
 
 _ssize_t
-_read_r(struct _reent *reent, int file, void *ptr, size_t len)
+_read_r(__reent_ptr_t reent, int file, void *ptr, size_t len)
 {
 	reent->_errno = ENOSYS;
 	return -1;
 }
 
 int
-_readlink_r(struct _reent *reent, const char *path, char *buf, size_t bufsize)
+_readlink_r(__reent_ptr_t reent, const char *path, char *buf, size_t bufsize)
 {
 	reent->_errno = ENOSYS;
 	return -1;
 }
 
 int
-_stat_r(struct _reent *reent, const char *path, struct stat *buf)
+_stat_r(__reent_ptr_t reent, const char *path, struct stat *buf)
 {
 	reent->_errno = EIO;
 	return -1;
 }
 
 int
-_unlink_r(struct _reent *reent, const char * path)
+_unlink_r(__reent_ptr_t reent, const char * path)
 {
 	reent->_errno = EIO;
 	return (-1);

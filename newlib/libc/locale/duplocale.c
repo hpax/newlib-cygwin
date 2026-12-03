@@ -40,7 +40,7 @@ PORTABILITY
 #include "setlocale.h"
 
 struct __locale_t *
-_duplocale_r (struct _reent *p, struct __locale_t *locobj)
+_duplocale_r (__reent_ptr_t p, struct __locale_t *locobj)
 {
   struct __locale_t tmp_locale, *new_locale;
   int i;

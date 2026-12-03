@@ -27,7 +27,7 @@ SYNOPSIS
 	#include <stdio.h>
 	int ungetc(int <[c]>, FILE *<[stream]>);
 
-	int _ungetc_r(struct _reent *<[reent]>, int <[c]>, FILE *<[stream]>);
+	int _ungetc_r(__reent_ptr_t <[reent]>, int <[c]>, FILE *<[stream]>);
 
 DESCRIPTION
 <<ungetc>> is used to return bytes back to <[stream]> to be read again.
@@ -77,7 +77,7 @@ static char sccsid[] = "%W% (Berkeley) %G%";
 
 /*static*/
 int
-__submore (struct _reent *rptr,
+__submore (__reent_ptr_t rptr,
        register FILE *fp)
 {
   register int i;
@@ -110,7 +110,7 @@ __submore (struct _reent *rptr,
 }
 
 int
-_ungetc_r (struct _reent *rptr,
+_ungetc_r (__reent_ptr_t rptr,
        int c,
        register FILE *fp)
 {

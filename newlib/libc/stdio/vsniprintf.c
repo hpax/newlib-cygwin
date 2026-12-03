@@ -43,7 +43,7 @@ vsniprintf (char *str,
 #endif /* !_REENT_ONLY */
 
 int
-_vsniprintf_r (struct _reent *ptr,
+_vsniprintf_r (__reent_ptr_t ptr,
        char *str,
        size_t size,
        const char *fmt,

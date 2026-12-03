@@ -56,7 +56,7 @@ typedef struct
    * init - initialize CES converter.
    *
    * PARAMETERS:
-   *   struct _reent *rptr   - reent structure of current thread/process;
+   *   __reent_ptr_t rptr   - reent structure of current thread/process;
    *   const char *encoding - encoding name.
    *
    * DESCRIPTION:
@@ -68,14 +68,14 @@ typedef struct
    *   Returns CES-specific data pointer if success. In case of error returns
    *   NULL and sets current thread's/process's errno.
    */
-  void *(*init) (struct _reent *rptr,
+  void *(*init) (__reent_ptr_t rptr,
                           const char *encoding);
 
   /*
    * close - close CES converter.
    *
    * PARAMETERS:
-   *   struct _reent *rptr - reent structure of current thread/process;
+   *   __reent_ptr_t rptr - reent structure of current thread/process;
    *   void *data      - CES converter-specific data.
    *
    * DESCRIPTION:
@@ -84,7 +84,7 @@ typedef struct
    *   Returns (size_t)0 if success. In case of error returns (size_t)-1 and
    *   sets current thread's/process's errno.
    */
-  size_t (*close) (struct _reent *rptr,
+  size_t (*close) (__reent_ptr_t rptr,
                         void *data);
 
   /*
@@ -172,11 +172,11 @@ typedef struct
 typedef struct
 {
   /* Same as in iconv_to_ucs_ces_handlers_t */
-  void *(*init) (struct _reent *rptr,
+  void *(*init) (__reent_ptr_t rptr,
                           const char *encoding);
 
   /* Same as in iconv_to_ucs_ces_handlers_t */
-  size_t (*close) (struct _reent *rptr,
+  size_t (*close) (__reent_ptr_t rptr,
                         void *data);
 
   /* Same as in iconv_to_ucs_ces_handlers_t */

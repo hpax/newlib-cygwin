@@ -67,11 +67,11 @@ SYNOPSIS
 	int vfscanf(FILE *<[fp]>, const char *<[fmt]>, va_list <[list]>);
 	int vsscanf(const char *<[str]>, const char *<[fmt]>, va_list <[list]>);
 
-	int _vscanf_r(struct _reent *<[reent]>, const char *<[fmt]>,
+	int _vscanf_r(__reent_ptr_t <[reent]>, const char *<[fmt]>,
                        va_list <[list]>);
-	int _vfscanf_r(struct _reent *<[reent]>, FILE *<[fp]>, const char *<[fmt]>,
+	int _vfscanf_r(__reent_ptr_t <[reent]>, FILE *<[fp]>, const char *<[fmt]>,
                        va_list <[list]>);
-	int _vsscanf_r(struct _reent *<[reent]>, const char *<[str]>,
+	int _vsscanf_r(__reent_ptr_t <[reent]>, const char *<[str]>,
                        const char *<[fmt]>, va_list <[list]>);
 
 DESCRIPTION
@@ -158,7 +158,7 @@ __SVFSCANF (register FILE *fp,
 #endif
 
 int
-_VFSCANF_R (struct _reent *data,
+_VFSCANF_R (__reent_ptr_t data,
        register FILE *fp,
        const char *fmt,
        va_list ap)
@@ -168,7 +168,7 @@ _VFSCANF_R (struct _reent *data,
 }
 
 int
-_vfiscanf_r (struct _reent *, FILE *, const char *, __VALIST)
+_vfiscanf_r (__reent_ptr_t, FILE *, const char *, __VALIST)
        _ATTRIBUTE ((__alias__("_vfscanf_r")));
 #endif /* !STRING_ONLY.  */
 
@@ -177,7 +177,7 @@ _vfiscanf_r (struct _reent *, FILE *, const char *, __VALIST)
    regular ungetc which will drag in file I/O items we don't need.
    So, we create our own trimmed-down version.  */
 int
-_sungetc_r (struct _reent *data,
+_sungetc_r (__reent_ptr_t data,
 	int c,
 	register FILE *fp)
 {
@@ -225,7 +225,7 @@ _sungetc_r (struct _reent *data,
 
 /* String only version of __srefill_r for sscanf family.  */
 int
-__ssrefill_r (struct _reent * ptr,
+__ssrefill_r (__reent_ptr_t ptr,
        register FILE * fp)
 {
   /* Our only hope of further input is the ungetc buffer.
@@ -248,13 +248,13 @@ __ssrefill_r (struct _reent * ptr,
 }
 
 #else
-int _sungetc_r (struct _reent *, int, register FILE *);
-int __ssrefill_r (struct _reent *, register FILE *);
-size_t _sfread_r (struct _reent *, void *buf, size_t, size_t, FILE *);
+int _sungetc_r (__reent_ptr_t, int, register FILE *);
+int __ssrefill_r (__reent_ptr_t, register FILE *);
+size_t _sfread_r (__reent_ptr_t, void *buf, size_t, size_t, FILE *);
 #endif /* !STRING_ONLY.  */
 
 int
-__SVFSCANF_R (struct _reent *rptr,
+__SVFSCANF_R (__reent_ptr_t rptr,
        register FILE *fp,
        char const *fmt0,
        va_list ap)
@@ -269,7 +269,7 @@ __SVFSCANF_R (struct _reent *rptr,
   char *cp;
 
   struct _scan_data_t scan_data;
-  int (*scan_func)(struct _reent*, struct _scan_data_t*, FILE *, va_list *);
+  int (*scan_func)(__reent_ptr_t, struct _scan_data_t*, FILE *, va_list *);
 
   _newlib_flockfile_start (fp);
 
@@ -455,11 +455,11 @@ all_done:
 
 #ifdef STRING_ONLY
 int
-__ssvfiscanf_r (struct _reent *, FILE *, const char *, __VALIST)
+__ssvfiscanf_r (__reent_ptr_t, FILE *, const char *, __VALIST)
        _ATTRIBUTE ((__alias__("__ssvfscanf_r")));
 #else
 int
-__svfiscanf_r (struct _reent *, FILE *, const char *, __VALIST)
+__svfiscanf_r (__reent_ptr_t, FILE *, const char *, __VALIST)
        _ATTRIBUTE ((__alias__("__svfscanf_r")));
 #endif
 

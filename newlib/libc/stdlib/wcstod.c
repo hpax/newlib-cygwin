@@ -142,7 +142,7 @@ Supporting OS subroutines required: <<close>>, <<fstat>>, <<isatty>>,
 #include "mprec.h"
 
 double
-_wcstod_l (struct _reent *ptr, const wchar_t *nptr, wchar_t **endptr,
+_wcstod_l (__reent_ptr_t ptr, const wchar_t *nptr, wchar_t **endptr,
 	   locale_t loc)
 {
         static const mbstate_t initial;
@@ -214,7 +214,7 @@ _wcstod_l (struct _reent *ptr, const wchar_t *nptr, wchar_t **endptr,
 }
 
 double
-_wcstod_r (struct _reent *ptr,
+_wcstod_r (__reent_ptr_t ptr,
 	const wchar_t *nptr,
 	wchar_t **endptr)
 {
@@ -222,7 +222,7 @@ _wcstod_r (struct _reent *ptr,
 }
 
 float
-_wcstof_r (struct _reent *ptr,
+_wcstof_r (__reent_ptr_t ptr,
 	const wchar_t *nptr,
 	wchar_t **endptr)
 {

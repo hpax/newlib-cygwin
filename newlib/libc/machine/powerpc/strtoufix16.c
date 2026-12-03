@@ -91,7 +91,7 @@ PORTABILITY
  * Ignores `locale' stuff.
  */
 __uint16_t
-_strtoufix16_r (struct _reent *rptr,
+_strtoufix16_r (__reent_ptr_t rptr,
 	const char *nptr,
 	char **endptr)
 {

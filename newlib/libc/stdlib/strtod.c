@@ -240,7 +240,7 @@ ULtod (__ULong *L,
 #endif /* !NO_HEX_FP */
 
 double
-_strtod_l (struct _reent *ptr, const char *__restrict s00, char **__restrict se,
+_strtod_l (__reent_ptr_t ptr, const char *__restrict s00, char **__restrict se,
 	   locale_t loc)
 {
 #ifdef Avoid_Underflow
@@ -1273,7 +1273,7 @@ _strtod_l (struct _reent *ptr, const char *__restrict s00, char **__restrict se,
 }
 
 double
-_strtod_r (struct _reent *ptr,
+_strtod_r (__reent_ptr_t ptr,
 	const char *__restrict s00,
 	char **__restrict se)
 {

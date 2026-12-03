@@ -93,7 +93,7 @@ typedef struct memstream {
 /* Write up to non-zero N bytes of BUF into the stream described by COOKIE,
    returning the number of bytes written or EOF on failure.  */
 static _READ_WRITE_RETURN_TYPE
-memwriter (struct _reent *ptr,
+memwriter (__reent_ptr_t ptr,
        void *cookie,
        const char *buf,
        _READ_WRITE_BUFSIZE_TYPE n)
@@ -146,7 +146,7 @@ memwriter (struct _reent *ptr,
 /* Seek to position POS relative to WHENCE within stream described by
    COOKIE; return resulting position or fail with EOF.  */
 static _fpos_t
-memseeker (struct _reent *ptr,
+memseeker (__reent_ptr_t ptr,
        void *cookie,
        _fpos_t pos,
        int whence)
@@ -213,7 +213,7 @@ memseeker (struct _reent *ptr,
    COOKIE; return resulting position or fail with EOF.  */
 #ifdef __LARGE64_FILES
 static _fpos64_t
-memseeker64 (struct _reent *ptr,
+memseeker64 (__reent_ptr_t ptr,
        void *cookie,
        _fpos64_t pos,
        int whence)
@@ -272,7 +272,7 @@ memseeker64 (struct _reent *ptr,
 
 /* Reclaim resources used by stream described by COOKIE.  */
 static int
-memcloser (struct _reent *ptr,
+memcloser (__reent_ptr_t ptr,
        void *cookie)
 {
   memstream *c = (memstream *) cookie;
@@ -291,7 +291,7 @@ memcloser (struct _reent *ptr,
 /* Open a memstream that tracks a dynamic buffer in BUF and SIZE.
    Return the new stream, or fail with NULL.  */
 static FILE *
-internal_open_memstream_r (struct _reent *ptr,
+internal_open_memstream_r (__reent_ptr_t ptr,
        char **buf,
        size_t *size,
        int wide)
@@ -373,7 +373,7 @@ internal_open_memstream_r (struct _reent *ptr,
 }
 
 FILE *
-_open_memstream_r (struct _reent *ptr,
+_open_memstream_r (__reent_ptr_t ptr,
        char **buf,
        size_t *size)
 {
@@ -381,7 +381,7 @@ _open_memstream_r (struct _reent *ptr,
 }
 
 FILE *
-_open_wmemstream_r (struct _reent *ptr,
+_open_wmemstream_r (__reent_ptr_t ptr,
        wchar_t **buf,
        size_t *size)
 {

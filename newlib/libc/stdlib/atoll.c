@@ -10,7 +10,7 @@ INDEX
 SYNOPSIS
         #include <stdlib.h>
         long long atoll(const char *<[str]>);
-        long long _atoll_r(struct _reent *<[ptr]>, const char *<[str]>);
+        long long _atoll_r(__reent_ptr_t <[ptr]>, const char *<[str]>);
 
 DESCRIPTION
 The function <<atoll>> converts the initial portion of the string 
@@ -72,7 +72,7 @@ atoll (const char *str)
 #endif /* !_REENT_ONLY */
 
 long long
-_atoll_r (struct _reent *ptr,
+_atoll_r (__reent_ptr_t ptr,
        const char *str)
 {
 	return _strtoll_r(ptr, str, (char **)NULL, 10);

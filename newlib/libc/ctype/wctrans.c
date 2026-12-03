@@ -75,7 +75,7 @@ No supporting OS subroutines are required.
 #include "local.h"
 
 wctrans_t
-_wctrans_r (struct _reent *r,
+_wctrans_r (__reent_ptr_t r,
 	const char *c)
 {
   if (!strcmp (c, "tolower"))

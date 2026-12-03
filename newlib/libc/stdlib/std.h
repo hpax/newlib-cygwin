@@ -23,5 +23,5 @@
 #define DECP	0x04
 
 int    		__ten_mul(double *acc, int digit);
-double		__adjust(struct _reent *ptr, double *acc, int dexp, int sign);
+double		__adjust(__reent_ptr_t ptr, double *acc, int dexp, int sign);
 double		__exp10(unsigned x);

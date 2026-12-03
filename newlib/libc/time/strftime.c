@@ -1859,7 +1859,7 @@ const struct list  List[] = {
 
 #if defined(STUB_getenv_r)
 char *
-_getenv_r(struct _reent *p, const char *cp) { return getenv(cp); }
+_getenv_r(__reent_ptr_t p, const char *cp) { return getenv(cp); }
 #endif
 
 int

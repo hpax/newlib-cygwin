@@ -93,7 +93,7 @@ _Thread_local void (**_tls_sig_func)(int);
 #endif
 
 int
-_init_signal_r (struct _reent *ptr)
+_init_signal_r (__reent_ptr_t ptr)
 {
   int i;
 
@@ -111,7 +111,7 @@ _init_signal_r (struct _reent *ptr)
 }
 
 _sig_func_ptr
-_signal_r (struct _reent *ptr,
+_signal_r (__reent_ptr_t ptr,
 	int sig,
 	_sig_func_ptr func)
 {
@@ -133,7 +133,7 @@ _signal_r (struct _reent *ptr,
 }
 
 int 
-_raise_r (struct _reent *ptr,
+_raise_r (__reent_ptr_t ptr,
      int sig)
 {
   _sig_func_ptr func;
@@ -167,7 +167,7 @@ _raise_r (struct _reent *ptr,
 }
 
 int
-__sigtramp_r (struct _reent *ptr,
+__sigtramp_r (__reent_ptr_t ptr,
      int sig)
 {
   _sig_func_ptr func;

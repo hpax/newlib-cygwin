@@ -41,7 +41,7 @@ vasiprintf (char **strp,
 #endif /* !_REENT_ONLY */
 
 int
-_vasiprintf_r (struct _reent *ptr,
+_vasiprintf_r (__reent_ptr_t ptr,
        char **strp,
        const char *fmt,
        va_list ap)

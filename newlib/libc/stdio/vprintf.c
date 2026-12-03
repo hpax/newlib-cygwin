@@ -28,7 +28,7 @@ int
 vprintf (const char *fmt,
        va_list ap)
 {
-  struct _reent *reent = _REENT;
+  __reent_ptr_t reent = _REENT;
 
   _REENT_SMALL_CHECK_INIT (reent);
   return _vfprintf_r (reent, _stdout_r (reent), fmt, ap);
@@ -42,7 +42,7 @@ viprintf (const char *, __VALIST) _ATTRIBUTE ((__alias__("vprintf")));
 #endif /* !_REENT_ONLY */
 
 int
-_vprintf_r (struct _reent *ptr,
+_vprintf_r (__reent_ptr_t ptr,
        const char *__restrict fmt,
        va_list ap)
 {
@@ -52,6 +52,6 @@ _vprintf_r (struct _reent *ptr,
 
 #ifdef _NANO_FORMATTED_IO
 int
-_viprintf_r (struct _reent *, const char *, __VALIST)
+_viprintf_r (__reent_ptr_t, const char *, __VALIST)
        _ATTRIBUTE ((__alias__("_vprintf_r")));
 #endif

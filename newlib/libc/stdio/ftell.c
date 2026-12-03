@@ -32,8 +32,8 @@ SYNOPSIS
 	#include <stdio.h>
 	long ftell(FILE *<[fp]>);
 	off_t ftello(FILE *<[fp]>);
-	long _ftell_r(struct _reent *<[ptr]>, FILE *<[fp]>);
-	off_t _ftello_r(struct _reent *<[ptr]>, FILE *<[fp]>);
+	long _ftell_r(__reent_ptr_t <[ptr]>, FILE *<[fp]>);
+	off_t _ftello_r(__reent_ptr_t <[ptr]>, FILE *<[fp]>);
 
 DESCRIPTION
 Objects of type <<FILE>> can have a ``position'' that records how much
@@ -83,7 +83,7 @@ static char sccsid[] = "%W% (Berkeley) %G%";
 #include "local.h"
 
 long
-_ftell_r (struct _reent *ptr,
+_ftell_r (__reent_ptr_t ptr,
        register FILE * fp)
 {
   _fpos_t pos;

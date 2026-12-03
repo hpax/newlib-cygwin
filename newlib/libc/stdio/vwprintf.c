@@ -29,7 +29,7 @@ int
 vwprintf (const wchar_t *__restrict fmt,
        va_list ap)
 {
-  struct _reent *reent = _REENT;
+  __reent_ptr_t reent = _REENT;
 
   _REENT_SMALL_CHECK_INIT (reent);
   return _vfwprintf_r (reent, _stdout_r (reent), fmt, ap);
@@ -38,7 +38,7 @@ vwprintf (const wchar_t *__restrict fmt,
 #endif /* !_REENT_ONLY */
 
 int
-_vwprintf_r (struct _reent *ptr,
+_vwprintf_r (__reent_ptr_t ptr,
        const wchar_t *fmt,
        va_list ap)
 {

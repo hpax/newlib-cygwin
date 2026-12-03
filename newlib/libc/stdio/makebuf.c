@@ -35,7 +35,7 @@
  */
 
 void
-__smakebuf_r (struct _reent *ptr,
+__smakebuf_r (__reent_ptr_t ptr,
        register FILE *fp)
 {
   register void *p;
@@ -74,7 +74,7 @@ __smakebuf_r (struct _reent *ptr,
  * Internal routine to determine `proper' buffering for a file.
  */
 int
-__swhatbuf_r (struct _reent *ptr,
+__swhatbuf_r (__reent_ptr_t ptr,
 	FILE *fp,
 	size_t *bufsize,
 	int *couldbetty)

@@ -86,7 +86,7 @@ char *
 strtok (register char *__restrict s,
 	register const char *__restrict delim)
 {
-	struct _reent *reent = _REENT;
+	__reent_ptr_t reent = _REENT;
 
 	_REENT_CHECK_MISC(reent);
 	return __strtok_r (s, delim, &(_REENT_STRTOK_LAST(reent)), 1);

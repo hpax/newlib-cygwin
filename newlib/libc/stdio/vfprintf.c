@@ -71,17 +71,17 @@ SYNOPSIS
 	char *vasnprintf(char *<[str]>, size_t *<[size]>, const char *<[fmt]>,
                          va_list <[list]>);
 
-	int _vprintf_r(struct _reent *<[reent]>, const char *<[fmt]>,
+	int _vprintf_r(__reent_ptr_t <[reent]>, const char *<[fmt]>,
                         va_list <[list]>);
-	int _vfprintf_r(struct _reent *<[reent]>, FILE *<[fp]>,
+	int _vfprintf_r(__reent_ptr_t <[reent]>, FILE *<[fp]>,
                         const char *<[fmt]>, va_list <[list]>);
-	int _vsprintf_r(struct _reent *<[reent]>, char *<[str]>,
+	int _vsprintf_r(__reent_ptr_t <[reent]>, char *<[str]>,
                         const char *<[fmt]>, va_list <[list]>);
-	int _vasprintf_r(struct _reent *<[reent]>, char **<[str]>,
+	int _vasprintf_r(__reent_ptr_t <[reent]>, char **<[str]>,
                          const char *<[fmt]>, va_list <[list]>);
-	int _vsnprintf_r(struct _reent *<[reent]>, char *<[str]>,
+	int _vsnprintf_r(__reent_ptr_t <[reent]>, char *<[str]>,
                          size_t <[size]>, const char *<[fmt]>, va_list <[list]>);
-	char *_vasnprintf_r(struct _reent *<[reent]>, char *<[str]>,
+	char *_vasnprintf_r(__reent_ptr_t <[reent]>, char *<[str]>,
                             size_t *<[size]>, const char *<[fmt]>, va_list <[list]>);
 
 DESCRIPTION
@@ -177,20 +177,20 @@ static char *rcsid = "$Id$";
 
 # ifdef _FVWRITE_IN_STREAMIO
 #  define __SPRINT __ssprint_r
-   int __ssprint_r (struct _reent *, FILE *, register struct __suio *);
+   int __ssprint_r (__reent_ptr_t, FILE *, register struct __suio *);
 # else
 #  define __SPRINT __ssputs_r
-   int __ssputs_r (struct _reent *, FILE *, const char *, size_t);
+   int __ssputs_r (__reent_ptr_t, FILE *, const char *, size_t);
 # endif
 
 #else /* !STRING_ONLY */
 
 # ifdef _FVWRITE_IN_STREAMIO
 #  define __SPRINT __sprint_r
-   int __sprint_r (struct _reent *, FILE *, register struct __suio *);
+   int __sprint_r (__reent_ptr_t, FILE *, register struct __suio *);
 # else
 #  define __SPRINT __sfputs_r
-   int __sfputs_r (struct _reent *, FILE *, const char *buf, size_t);
+   int __sfputs_r (__reent_ptr_t, FILE *, const char *buf, size_t);
 # endif
 
 #ifdef _UNBUF_STREAM_OPT
@@ -202,7 +202,7 @@ static char *rcsid = "$Id$";
  * Make sure to avoid inlining.
  */
 _NOINLINE_STATIC int
-__sbprintf (struct _reent *rptr,
+__sbprintf (__reent_ptr_t rptr,
        register FILE *fp,
        const char *fmt,
        va_list ap)
@@ -255,7 +255,7 @@ __sbprintf (struct _reent *rptr,
 
 # ifdef _NO_LONGDBL
 
-extern char *_dtoa_r (struct _reent *, double, int,
+extern char *_dtoa_r (__reent_ptr_t, double, int,
 			      int, int *, int *, char **);
 
 #  define _PRINTF_FLOAT_TYPE double
@@ -264,7 +264,7 @@ extern char *_dtoa_r (struct _reent *, double, int,
 
 # else /* !_NO_LONGDBL */
 
-extern char *_ldtoa_r (struct _reent *, _LONG_DOUBLE, int,
+extern char *_ldtoa_r (__reent_ptr_t, _LONG_DOUBLE, int,
 			      int, int *, int *, char **);
 
 extern int _ldcheck (_LONG_DOUBLE *);
@@ -274,7 +274,7 @@ extern int _ldcheck (_LONG_DOUBLE *);
 #  define FREXP frexpl
 # endif /* !_NO_LONGDBL */
 
-static char *cvt(struct _reent *, _PRINTF_FLOAT_TYPE, int, int, char *, int *,
+static char *cvt(__reent_ptr_t, _PRINTF_FLOAT_TYPE, int, int, char *, int *,
                  int, int *, char *);
 
 static int exponent(char *, int, int);
@@ -347,7 +347,7 @@ union arg_val
 };
 
 static union arg_val *
-get_arg (struct _reent *data, int n, char *fmt,
+get_arg (__reent_ptr_t data, int n, char *fmt,
                  va_list *ap, int *numargs, union arg_val *args,
                  int *arg_type, char **last_fmt);
 #endif /* !_NO_POS_ARGS */
@@ -386,7 +386,7 @@ get_arg (struct _reent *data, int n, char *fmt,
 # define GROUPING	0x400		/* use grouping ("'" flag) */
 #endif
 
-int _VFPRINTF_R (struct _reent *, FILE *, const char *, va_list);
+int _VFPRINTF_R (__reent_ptr_t, FILE *, const char *, va_list);
 
 #ifndef STRING_ONLY
 int
@@ -401,7 +401,7 @@ VFPRINTF (FILE * fp,
 #endif /* STRING_ONLY */
 
 int
-_VFPRINTF_R (struct _reent *data,
+_VFPRINTF_R (__reent_ptr_t data,
        FILE * fp,
        const char *fmt0,
        va_list ap)
@@ -1549,7 +1549,7 @@ error:
    [aAeEfFgG]; if it is [aA], then the return string lives in BUF,
    otherwise the return value shares the mprec reentrant storage.  */
 static char *
-cvt(struct _reent *data, _PRINTF_FLOAT_TYPE value, int ndigits, int flags,
+cvt(__reent_ptr_t data, _PRINTF_FLOAT_TYPE value, int ndigits, int flags,
     char *sign, int *decpt, int ch, int *length, char *buf)
 {
 	int mode, dsgn;
@@ -1786,7 +1786,7 @@ const __ACTION __action_table[MAX_STATE][MAX_CH_CLASS] = {
 
 /* function to get positional parameter N where n = N - 1 */
 static union arg_val *
-get_arg (struct _reent *data,
+get_arg (__reent_ptr_t data,
        int n,
        char *fmt,
        va_list *ap,

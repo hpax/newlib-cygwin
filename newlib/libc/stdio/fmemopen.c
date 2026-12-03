@@ -83,7 +83,7 @@ typedef struct fmemcookie {
 /* Read up to non-zero N bytes into BUF from stream described by
    COOKIE; return number of bytes read (0 on EOF).  */
 static _READ_WRITE_RETURN_TYPE
-fmemreader (struct _reent *ptr,
+fmemreader (__reent_ptr_t ptr,
        void *cookie,
        char *buf,
        _READ_WRITE_BUFSIZE_TYPE n)
@@ -102,7 +102,7 @@ fmemreader (struct _reent *ptr,
 /* Write up to non-zero N bytes of BUF into the stream described by COOKIE,
    returning the number of bytes written or EOF on failure.  */
 static _READ_WRITE_RETURN_TYPE
-fmemwriter (struct _reent *ptr,
+fmemwriter (__reent_ptr_t ptr,
        void *cookie,
        const char *buf,
        _READ_WRITE_BUFSIZE_TYPE n)
@@ -157,7 +157,7 @@ fmemwriter (struct _reent *ptr,
 /* Seek to position POS relative to WHENCE within stream described by
    COOKIE; return resulting position or fail with EOF.  */
 static _fpos_t
-fmemseeker (struct _reent *ptr,
+fmemseeker (__reent_ptr_t ptr,
        void *cookie,
        _fpos_t pos,
        int whence)
@@ -211,7 +211,7 @@ fmemseeker (struct _reent *ptr,
    COOKIE; return resulting position or fail with EOF.  */
 #ifdef __LARGE64_FILES
 static _fpos64_t
-fmemseeker64 (struct _reent *ptr,
+fmemseeker64 (__reent_ptr_t ptr,
        void *cookie,
        _fpos64_t pos,
        int whence)
@@ -252,7 +252,7 @@ fmemseeker64 (struct _reent *ptr,
 
 /* Reclaim resources used by stream described by COOKIE.  */
 static int
-fmemcloser (struct _reent *ptr,
+fmemcloser (__reent_ptr_t ptr,
        void *cookie)
 {
   fmemcookie *c = (fmemcookie *) cookie;
@@ -263,7 +263,7 @@ fmemcloser (struct _reent *ptr,
 /* Open a memstream around buffer BUF of SIZE bytes, using MODE.
    Return the new stream, or fail with NULL.  */
 FILE *
-_fmemopen_r (struct _reent *ptr,
+_fmemopen_r (__reent_ptr_t ptr,
        void *__restrict buf,
        size_t size,
        const char *__restrict mode)

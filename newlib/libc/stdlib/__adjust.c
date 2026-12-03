@@ -9,7 +9,7 @@
 #define abs(x) (((x) < 0) ? -(x) : (x))
 
 double
-__adjust (struct _reent *ptr,
+__adjust (__reent_ptr_t ptr,
 	double *acc,
 	int dexp,
 	int sign)

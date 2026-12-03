@@ -30,7 +30,7 @@
  */
 
 _READ_WRITE_RETURN_TYPE
-__sread (struct _reent *ptr,
+__sread (__reent_ptr_t ptr,
        void *cookie,
        char *buf,
        _READ_WRITE_BUFSIZE_TYPE n)
@@ -62,7 +62,7 @@ __sread (struct _reent *ptr,
 
 /* Dummy function used in sscanf/swscanf. */
 _READ_WRITE_RETURN_TYPE
-__seofread (struct _reent *_ptr,
+__seofread (__reent_ptr_t _ptr,
        void *cookie,
        char *buf,
        _READ_WRITE_BUFSIZE_TYPE len)
@@ -71,7 +71,7 @@ __seofread (struct _reent *_ptr,
 }
 
 _READ_WRITE_RETURN_TYPE
-__swrite (struct _reent *ptr,
+__swrite (__reent_ptr_t ptr,
        void *cookie,
        char const *buf,
        _READ_WRITE_BUFSIZE_TYPE n)
@@ -102,7 +102,7 @@ __swrite (struct _reent *ptr,
 }
 
 _fpos_t
-__sseek (struct _reent *ptr,
+__sseek (__reent_ptr_t ptr,
        void *cookie,
        _fpos_t offset,
        int whence)
@@ -122,7 +122,7 @@ __sseek (struct _reent *ptr,
 }
 
 int
-__sclose (struct _reent *ptr,
+__sclose (__reent_ptr_t ptr,
        void *cookie)
 {
   FILE *fp = (FILE *) cookie;

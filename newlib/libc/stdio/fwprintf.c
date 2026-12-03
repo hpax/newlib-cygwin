@@ -23,7 +23,7 @@
 #include <stdarg.h>
 
 int
-_fwprintf_r (struct _reent *ptr,
+_fwprintf_r (__reent_ptr_t ptr,
        FILE *fp,
        const wchar_t *fmt, ...)
 {

@@ -56,7 +56,7 @@ PORTABILITY
 #include "setlocale.h"
 
 struct __locale_t *
-_uselocale_r (struct _reent *p, struct __locale_t *newloc)
+_uselocale_r (__reent_ptr_t p, struct __locale_t *newloc)
 {
   struct __locale_t *current_locale;
 

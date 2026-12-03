@@ -22,7 +22,7 @@
 #include <stdarg.h>
 
 int
-_fiprintf_r (struct _reent *ptr,
+_fiprintf_r (__reent_ptr_t ptr,
        FILE * fp,
        const char *fmt, ...)
 {

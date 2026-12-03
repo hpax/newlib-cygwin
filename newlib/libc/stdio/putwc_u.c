@@ -34,7 +34,7 @@
 #undef putwc_unlocked
 
 wint_t
-_putwc_unlocked_r (struct _reent *ptr,
+_putwc_unlocked_r (__reent_ptr_t ptr,
 	wchar_t wc,
 	FILE *fp)
 {

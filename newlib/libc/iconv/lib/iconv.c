@@ -50,10 +50,10 @@ SYNOPSIS
 		      char **restrict <[outbuf]>, 
                       size_t *restrict <[outbytesleft]>);
 
-	iconv_t _iconv_open_r (struct _reent *<[rptr]>, 
+	iconv_t _iconv_open_r (__reent_ptr_t <[rptr]>,
 			       const char *<[to]>, const char *<[from]>);
-	int _iconv_close_r (struct _reent *<[rptr]>, iconv_t <[cd]>);
-        size_t _iconv_r (struct _reent *<[rptr]>,
+	int _iconv_close_r (__reent_ptr_t <[rptr]>, iconv_t <[cd]>);
+        size_t _iconv_r (__reent_ptr_t <[rptr]>,
 			 iconv_t <[cd]>, const char **<[inbuf]>, 
 	                 size_t *<[inbytesleft]>, 
 		         char **<[outbuf]>, size_t *<[outbytesleft]>);
@@ -148,7 +148,7 @@ iconv_close (iconv_t cd)
 
 #ifndef _REENT_ONLY
 iconv_t
-_iconv_open_r (struct _reent *rptr,
+_iconv_open_r (__reent_ptr_t rptr,
                       const char *to,
                       const char *from)
 {
@@ -198,7 +198,7 @@ _iconv_open_r (struct _reent *rptr,
 
 
 size_t
-_iconv_r (struct _reent *rptr,
+_iconv_r (__reent_ptr_t rptr,
                  iconv_t cd,
                  const char **inbuf,
                  size_t *inbytesleft,
@@ -284,7 +284,7 @@ _iconv_r (struct _reent *rptr,
 
 
 int
-_iconv_close_r (struct _reent *rptr,
+_iconv_close_r (__reent_ptr_t rptr,
                        iconv_t cd)
 {
   int res;

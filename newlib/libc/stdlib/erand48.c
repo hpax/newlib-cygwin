@@ -14,7 +14,7 @@
 #include "rand48.h"
 
 double
-_erand48_r (struct _reent *r,
+_erand48_r (__reent_ptr_t r,
        unsigned short xseed[3])
 {
   __dorand48(r, xseed);

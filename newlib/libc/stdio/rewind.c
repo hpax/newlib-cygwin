@@ -27,7 +27,7 @@ INDEX
 SYNOPSIS
 	#include <stdio.h>
 	void rewind(FILE *<[fp]>);
-	void _rewind_r(struct _reent *<[ptr]>, FILE *<[fp]>);
+	void _rewind_r(__reent_ptr_t <[ptr]>, FILE *<[fp]>);
 
 DESCRIPTION
 <<rewind>> returns the file position indicator (if any) for the file
@@ -52,7 +52,7 @@ static char sccsid[] = "%W% (Berkeley) %G%";
 #include <stdio.h>
 
 void
-_rewind_r (struct _reent * ptr,
+_rewind_r (__reent_ptr_t ptr,
        register FILE * fp)
 {
   (void) _fseek_r (ptr, fp, 0L, SEEK_SET);

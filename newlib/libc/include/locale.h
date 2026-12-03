@@ -9,6 +9,7 @@
 
 #include "_ansi.h"
 #include <sys/cdefs.h>
+#include <sys/_types.h>
 
 #define __need_NULL
 #include <stddef.h>
@@ -67,16 +68,15 @@ struct lconv
   char int_p_sign_posn;
 };
 
-struct _reent;
-char *_setlocale_r (struct _reent *, int, const char *);
-struct lconv *_localeconv_r (struct _reent *);
+char *_setlocale_r (__reent_ptr_t, int, const char *);
+struct lconv *_localeconv_r (__reent_ptr_t);
 
-struct __locale_t *_newlocale_r (struct _reent *, int, const char *,
+struct __locale_t *_newlocale_r (__reent_ptr_t, int, const char *,
 				 struct __locale_t *);
-void _freelocale_r (struct _reent *, struct __locale_t *);
-struct __locale_t *_duplocale_r (struct _reent *, struct __locale_t *);
-struct __locale_t *_uselocale_r (struct _reent *, struct __locale_t *);
-const char *_getlocalename_l_r (struct _reent *, int, struct __locale_t *);
+void _freelocale_r (__reent_ptr_t, struct __locale_t *);
+struct __locale_t *_duplocale_r (__reent_ptr_t, struct __locale_t *);
+struct __locale_t *_uselocale_r (__reent_ptr_t, struct __locale_t *);
+const char *_getlocalename_l_r (__reent_ptr_t, int, struct __locale_t *);
 
 #ifndef _REENT_ONLY
 

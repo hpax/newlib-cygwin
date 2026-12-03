@@ -129,7 +129,7 @@ No supporting OS subroutines are required.
  * Convert a string to a long long integer.
  */
 static long long
-_strtoll_l (struct _reent *rptr, const char *__restrict nptr,
+_strtoll_l (__reent_ptr_t rptr, const char *__restrict nptr,
 	    char **__restrict endptr, int base, locale_t loc)
 {
 	register const unsigned char *s = (const unsigned char *)nptr;
@@ -211,7 +211,7 @@ _strtoll_l (struct _reent *rptr, const char *__restrict nptr,
 }
 
 long long
-_strtoll_r (struct _reent *rptr,
+_strtoll_r (__reent_ptr_t rptr,
 	const char *__restrict nptr,
 	char **__restrict endptr,
 	int base)

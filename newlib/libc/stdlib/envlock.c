@@ -9,8 +9,8 @@ INDEX
 
 SYNOPSIS
 	#include <envlock.h>
-	void __env_lock (struct _reent *<[reent]>);
-	void __env_unlock (struct _reent *<[reent]>);
+	void __env_lock (__reent_ptr_t <[reent]>);
+	void __env_unlock (__reent_ptr_t <[reent]>);
 
 DESCRIPTION
 The <<setenv>> family of routines call these functions when they need to
@@ -36,7 +36,7 @@ __LOCK_INIT_RECURSIVE(static, __env_recursive_mutex);
 #endif
 
 void
-__env_lock (struct _reent *ptr)
+__env_lock (__reent_ptr_t ptr)
 {
 #ifndef __SINGLE_THREAD__
   __lock_acquire_recursive (__env_recursive_mutex);
@@ -44,7 +44,7 @@ __env_lock (struct _reent *ptr)
 }
 
 void
-__env_unlock (struct _reent *ptr)
+__env_unlock (__reent_ptr_t ptr)
 {
 #ifndef __SINGLE_THREAD__
   __lock_release_recursive (__env_recursive_mutex);

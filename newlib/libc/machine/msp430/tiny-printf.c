@@ -85,7 +85,7 @@ static char *rcsid = "$Id$";
    it is sent to <<write>>, but <<write>> does its own buffering so we won't
    lose chars when buf is larger than sizeof(CIOBUF).  */
 int
-__tiny__sfputs_r (struct _reent *ptr,
+__tiny__sfputs_r (__reent_ptr_t ptr,
        FILE *fp,
        const char *buf,
        size_t len)
@@ -101,7 +101,7 @@ __tiny__sfputs_r (struct _reent *ptr,
      being sent to <<write>> via <<__tiny__sfputs_r>>.
    Basically, format the string as normal, and send it to write.  */
 int
-__tiny_vfprintf_r (struct _reent *data,
+__tiny_vfprintf_r (__reent_ptr_t data,
        FILE * fp,
        const char *fmt0,
        va_list ap)
@@ -114,7 +114,7 @@ __tiny_vfprintf_r (struct _reent *data,
   va_list ap_copy;
 
   /* Output function pointer.  */
-  int (*pfunc)(struct _reent *, FILE *, const char *, size_t len);
+  int (*pfunc)(__reent_ptr_t, FILE *, const char *, size_t len);
 
   pfunc = __tiny__sfputs_r;
 
@@ -262,7 +262,7 @@ __wrap_printf (const char *__restrict fmt, ...)
 {
   int ret;
   va_list ap;
-  struct _reent *ptr = _REENT;
+  __reent_ptr_t ptr = _REENT;
 
   va_start (ap, fmt);
   ret = __tiny_vfprintf_r (ptr, _stdout_r (ptr), fmt, ap);

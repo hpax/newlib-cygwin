@@ -98,7 +98,7 @@ typedef struct fccookie {
 } fccookie;
 
 static _READ_WRITE_RETURN_TYPE
-fcreader (struct _reent *ptr,
+fcreader (__reent_ptr_t ptr,
        void *cookie,
        char *buf,
        _READ_WRITE_BUFSIZE_TYPE n)
@@ -112,7 +112,7 @@ fcreader (struct _reent *ptr,
 }
 
 static _READ_WRITE_RETURN_TYPE
-fcwriter (struct _reent *ptr,
+fcwriter (__reent_ptr_t ptr,
        void *cookie,
        const char *buf,
        _READ_WRITE_BUFSIZE_TYPE n)
@@ -134,7 +134,7 @@ fcwriter (struct _reent *ptr,
 }
 
 static _fpos_t
-fcseeker (struct _reent *ptr,
+fcseeker (__reent_ptr_t ptr,
        void *cookie,
        _fpos_t pos,
        int whence)
@@ -161,7 +161,7 @@ fcseeker (struct _reent *ptr,
 
 #ifdef __LARGE64_FILES
 static _fpos64_t
-fcseeker64 (struct _reent *ptr,
+fcseeker64 (__reent_ptr_t ptr,
        void *cookie,
        _fpos64_t pos,
        int whence)
@@ -176,7 +176,7 @@ fcseeker64 (struct _reent *ptr,
 #endif /* __LARGE64_FILES */
 
 static int
-fccloser (struct _reent *ptr,
+fccloser (__reent_ptr_t ptr,
        void *cookie)
 {
   int result = 0;
@@ -192,7 +192,7 @@ fccloser (struct _reent *ptr,
 }
 
 FILE *
-_fopencookie_r (struct _reent *ptr,
+_fopencookie_r (__reent_ptr_t ptr,
        void *cookie,
        const char *mode,
        cookie_io_functions_t functions)

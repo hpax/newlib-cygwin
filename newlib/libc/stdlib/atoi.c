@@ -15,8 +15,8 @@ SYNOPSIS
 	#include <stdlib.h>
         int atoi(const char *<[s]>);
 	long atol(const char *<[s]>);
-        int _atoi_r(struct _reent *<[ptr]>, const char *<[s]>);
-        long _atol_r(struct _reent *<[ptr]>, const char *<[s]>);
+        int _atoi_r(__reent_ptr_t <[ptr]>, const char *<[s]>);
+        long _atol_r(__reent_ptr_t <[ptr]>, const char *<[s]>);
 
 DESCRIPTION
    <<atoi>> converts the initial portion of a string to an <<int>>.
@@ -54,7 +54,7 @@ atoi (const char *s)
 #endif /* !_REENT_ONLY */
 
 int
-_atoi_r (struct _reent *ptr,
+_atoi_r (__reent_ptr_t ptr,
 	const char *s)
 {
   return (int) _strtol_r (ptr, s, NULL, 10);

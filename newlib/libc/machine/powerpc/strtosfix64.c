@@ -13,7 +13,7 @@
  * Ignores `locale' stuff.
  */
 __int64_t
-_strtosfix64_r (struct _reent *rptr,
+_strtosfix64_r (__reent_ptr_t rptr,
 	const char *nptr,
 	char **endptr)
 {

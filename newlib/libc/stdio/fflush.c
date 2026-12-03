@@ -37,11 +37,11 @@ SYNOPSIS
 	int fflush_unlocked(FILE *<[fp]>);
 
 	#include <stdio.h>
-	int _fflush_r(struct _reent *<[reent]>, FILE *<[fp]>);
+	int _fflush_r(__reent_ptr_t <[reent]>, FILE *<[fp]>);
 
 	#define _BSD_SOURCE
 	#include <stdio.h>
-	int _fflush_unlocked_r(struct _reent *<[reent]>, FILE *<[fp]>);
+	int _fflush_unlocked_r(__reent_ptr_t <[reent]>, FILE *<[fp]>);
 
 DESCRIPTION
 The <<stdio>> output functions can buffer output before delivering it
@@ -100,7 +100,7 @@ No supporting OS subroutines are required.
 /* Core function which does not lock file pointer.  This gets called
    directly from __srefill. */
 int
-__sflush_r (struct _reent *ptr,
+__sflush_r (__reent_ptr_t ptr,
        register FILE * fp)
 {
   register unsigned char *p;
@@ -238,7 +238,7 @@ __sflush_r (struct _reent *ptr,
    and we don't want to move the underlying file pointer unless we're
    writing. */
 int
-__sflushw_r (struct _reent *ptr,
+__sflushw_r (__reent_ptr_t ptr,
        register FILE *fp)
 {
   return (fp->_flags & __SWR) ?  __sflush_r (ptr, fp) : 0;
@@ -248,7 +248,7 @@ __sflushw_r (struct _reent *ptr,
 #endif /* __IMPL_UNLOCKED__ */
 
 int
-_fflush_r (struct _reent *ptr,
+_fflush_r (__reent_ptr_t ptr,
        register FILE * fp)
 {
   int ret;

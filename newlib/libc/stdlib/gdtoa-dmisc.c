@@ -41,9 +41,9 @@ THIS SOFTWARE.
 
  char *
 #ifdef KR_headers
-rv_alloc(ptr, i) struct _reent *ptr, int i;
+rv_alloc(ptr, i) __reent_ptr_t ptr, int i;
 #else
-rv_alloc(struct _reent *ptr, int i)
+rv_alloc(__reent_ptr_t ptr, int i)
 #endif
 {
 	int j;
@@ -72,9 +72,9 @@ rv_alloc(struct _reent *ptr, int i)
 
  char *
 #ifdef KR_headers
-nrv_alloc(ptr, s, rve, n) struct _reent *ptr, char *s, **rve; int n;
+nrv_alloc(ptr, s, rve, n) __reent_ptr_t ptr, char *s, **rve; int n;
 #else
-nrv_alloc(struct _reent *ptr, char *s, char **rve, int n)
+nrv_alloc(__reent_ptr_t ptr, char *s, char **rve, int n)
 #endif
 {
 	char *rv, *t;
@@ -97,9 +97,9 @@ nrv_alloc(struct _reent *ptr, char *s, char **rve, int n)
 
  void
 #ifdef KR_headers
-freedtoa(ptr, s) struct _reent *ptr, char *s;
+freedtoa(ptr, s) __reent_ptr_t ptr, char *s;
 #else
-freedtoa(struct _reent *ptr, char *s)
+freedtoa(__reent_ptr_t ptr, char *s)
 #endif
 {
 	/* Free buffer allocated in a compatible way with legacy _ldtoa_r(). */

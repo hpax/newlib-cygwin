@@ -29,7 +29,7 @@ SYNOPSIS
 	int putc_unlocked(int <[ch]>, FILE *<[fp]>);
 
 	#include <stdio.h>
-	int _putc_unlocked_r(struct _reent *<[ptr]>, int <[ch]>, FILE *<[fp]>);
+	int _putc_unlocked_r(__reent_ptr_t <[ptr]>, int <[ch]>, FILE *<[fp]>);
 
 DESCRIPTION
 <<putc_unlocked>> is a non-thread-safe version of <<putc>> declared in
@@ -70,7 +70,7 @@ static char sccsid[] = "%W% (Berkeley) %G%";
 #undef putc_unlocked
 
 int
-_putc_unlocked_r (struct _reent *ptr,
+_putc_unlocked_r (__reent_ptr_t ptr,
        int c,
        register FILE *fp)
 {

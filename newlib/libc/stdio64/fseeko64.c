@@ -27,7 +27,7 @@ INDEX
 SYNOPSIS
 	#include <stdio.h>
 	int fseeko64(FILE *<[fp]>, _off64_t <[offset]>, int <[whence]>);
-	int _fseeko64_r (struct _reent *<[ptr]>, FILE *<[fp]>,
+	int _fseeko64_r (__reent_ptr_t <[ptr]>, FILE *<[fp]>,
                          _off64_t <[offset]>, int <[whence]>);
 
 DESCRIPTION
@@ -85,12 +85,12 @@ Supporting OS subroutines required: <<close>>, <<fstat64>>, <<isatty>>,
  */
 
 _off64_t
-_fseeko64_r (struct _reent *ptr,
+_fseeko64_r (__reent_ptr_t ptr,
      register FILE *fp,
      _off64_t offset,
      int whence)
 {
-  _fpos64_t (*seekfn) (struct _reent *, void *, _fpos64_t, int);
+  _fpos64_t (*seekfn) (__reent_ptr_t, void *, _fpos64_t, int);
   _fpos64_t target, curoff;
   size_t n;
 

@@ -28,7 +28,7 @@ SYNOPSIS
 	#include <stdio.h>
 	int putchar(int <[ch]>);
 
-	int _putchar_r(struct _reent *<[reent]>, int <[ch]>);
+	int _putchar_r(__reent_ptr_t <[reent]>, int <[ch]>);
 
 DESCRIPTION
 <<putchar>> is a macro, defined in <<stdio.h>>.  <<putchar>>
@@ -67,7 +67,7 @@ static char sccsid[] = "%W% (Berkeley) %G%";
 #undef putchar
 
 int
-_putchar_r (struct _reent *ptr,
+_putchar_r (__reent_ptr_t ptr,
        int c)
 {
   _REENT_SMALL_CHECK_INIT (ptr);
@@ -79,7 +79,7 @@ _putchar_r (struct _reent *ptr,
 int
 putchar (int c)
 {
-  struct _reent *reent = _REENT;
+  __reent_ptr_t reent = _REENT;
 
   _REENT_SMALL_CHECK_INIT (reent);
   return _putc_r (reent, c, _stdout_r (reent));

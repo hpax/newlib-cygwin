@@ -8,7 +8,7 @@
 #include <_ansi.h>
 
 __uint64_t
-_atoufix64_r (struct _reent *reent,
+_atoufix64_r (__reent_ptr_t reent,
 	const char *s)
 {
   return _strtoufix64_r (reent, s, NULL);

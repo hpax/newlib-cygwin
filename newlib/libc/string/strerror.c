@@ -385,7 +385,7 @@ QUICKREF
 #include <string.h>
 
 char *
-_strerror_r (struct _reent *ptr,
+_strerror_r (__reent_ptr_t ptr,
 	int errnum,
 	int internal,
 	int *errptr)

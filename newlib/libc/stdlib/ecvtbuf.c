@@ -63,7 +63,7 @@ _Thread_local int _tls_cvtlen;
 #endif
 
 static void
-print_f (struct _reent *ptr,
+print_f (__reent_ptr_t ptr,
 	char *buf,
 	double invalue,
 	int ndigit,
@@ -131,7 +131,7 @@ print_f (struct _reent *ptr,
    WIDTH is the number of digits of precision after the decimal point.  */
 
 static void
-print_e (struct _reent *ptr,
+print_e (__reent_ptr_t ptr,
 	char *buf,
 	double invalue,
 	int width,
@@ -227,7 +227,7 @@ fcvtbuf (double invalue,
 	int *sign,
 	char *fcvt_buf)
 {
-  struct _reent *reent = _REENT;
+  __reent_ptr_t reent = _REENT;
   char *save;
   char *p;
   char *end;
@@ -276,7 +276,7 @@ ecvtbuf (double invalue,
 	int *sign,
 	char *fcvt_buf)
 {
-  struct _reent *reent = _REENT;
+  __reent_ptr_t reent = _REENT;
   char *save;
   char *p;
   char *end;
@@ -320,7 +320,7 @@ ecvtbuf (double invalue,
 #endif
 
 char *
-_gcvt (struct _reent *ptr,
+_gcvt (__reent_ptr_t ptr,
 	double invalue,
 	int ndigit,
 	char *buf,
@@ -423,7 +423,7 @@ _gcvt (struct _reent *ptr,
 }
 
 char *
-_dcvt (struct _reent *ptr,
+_dcvt (__reent_ptr_t ptr,
 	char *buffer,
 	double invalue,
 	int precision,

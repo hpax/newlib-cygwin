@@ -197,10 +197,10 @@ THIS SOFTWARE.
 #define trailz __trailz_D2A
 
 extern char *dtoa_result;
-extern char *nrv_alloc ANSI((struct _reent *, char*, char **, int));
+extern char *nrv_alloc ANSI((__reent_ptr_t, char*, char **, int));
 extern int quorem ANSI((Bigint*, Bigint*));
 extern void rshift ANSI((Bigint*, int));
-extern char *rv_alloc ANSI((struct _reent *, int));
+extern char *rv_alloc ANSI((__reent_ptr_t, int));
 extern int trailz ANSI((Bigint*));
 
 #endif /* GDTOAIMP_H_INCLUDED */

@@ -67,14 +67,14 @@ find_code_speed_8bit (ucs2_t code, const unsigned char *tblp);
 
 #ifdef _ICONV_ENABLE_EXTERNAL_CCS
 static const iconv_ccs_desc_t *
-load_file (struct _reent *rptr, const char *name, int direction);
+load_file (__reent_ptr_t rptr, const char *name, int direction);
 #endif
 
 /*
  * Interface data and functions implementation.
  */
 static size_t
-table_close (struct _reent *rptr,
+table_close (__reent_ptr_t rptr,
                     void *data)
 {
   const iconv_ccs_desc_t *ccsp = (iconv_ccs_desc_t *)data;
@@ -88,7 +88,7 @@ table_close (struct _reent *rptr,
 
 #if defined (ICONV_FROM_UCS_CES_TABLE)
 static void *
-table_init_from_ucs (struct _reent *rptr,
+table_init_from_ucs (__reent_ptr_t rptr,
                             const char *encoding)
 {
   int i;
@@ -169,7 +169,7 @@ table_convert_from_ucs (void *data,
 
 #if defined (ICONV_TO_UCS_CES_TABLE)
 static void *
-table_init_to_ucs (struct _reent *rptr,
+table_init_to_ucs (__reent_ptr_t rptr,
                           const char *encoding)
 {
   int i;
@@ -437,7 +437,7 @@ find_code_size (ucs2_t code,
  *             iconv_ccs_desc_t object.
  *
  * PARAMETERS:
- *    struct _reent *rptr - reent structure of current thread/process.
+ *    __reent_ptr_t rptr - reent structure of current thread/process.
  *    const char *name - encoding name.
  *    int direction - conversion direction.
  *
@@ -451,7 +451,7 @@ find_code_size (ucs2_t code,
  *    iconv_ccs_desc_t * pointer is success, NULL if failure.
  */
 static const iconv_ccs_desc_t *
-load_file (struct _reent *rptr,
+load_file (__reent_ptr_t rptr,
                   const char *name,
                   int direction)
 {

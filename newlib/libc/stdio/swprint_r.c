@@ -12,7 +12,7 @@
  * then reset it so that it can be reused.
  */
 int
-__swprint_r (struct _reent *ptr,
+__swprint_r (__reent_ptr_t ptr,
        FILE *fp,
        register struct __suio *uio)
 {

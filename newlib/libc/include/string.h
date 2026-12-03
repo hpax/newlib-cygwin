@@ -85,11 +85,11 @@ char 	*strchrnul (const char *, int);
 #if __MISC_VISIBLE || __POSIX_VISIBLE >= 200809 || __XSI_VISIBLE >= 4
 char 	*strdup (const char *) __malloc_like __result_use_check;
 #endif
-char 	*_strdup_r (struct _reent *, const char *);
+char 	*_strdup_r (__reent_ptr_t, const char *);
 #if __POSIX_VISIBLE >= 200809
 char 	*strndup (const char *, size_t) __malloc_like __result_use_check;
 #endif
-char 	*_strndup_r (struct _reent *, const char *, size_t);
+char 	*_strndup_r (__reent_ptr_t, const char *, size_t);
 
 /* There are two common strerror_r variants.  If you request
    _GNU_SOURCE, you get the GNU version; otherwise you get the POSIX
@@ -111,7 +111,7 @@ int	__xpg_strerror_r (int, char *, size_t);
 #endif
 
 /* Reentrant version of strerror.  */
-char *	_strerror_r (struct _reent *, int, int, int *);
+char *	_strerror_r (__reent_ptr_t, int, int, int *);
 
 #if __BSD_VISIBLE || __POSIX_VISIBLE >= 202405L
 size_t	strlcat (char *, const char *, size_t);

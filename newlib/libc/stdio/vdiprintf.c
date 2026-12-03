@@ -13,7 +13,7 @@
 #include "local.h"
 
 int
-_vdiprintf_r (struct _reent *ptr,
+_vdiprintf_r (__reent_ptr_t ptr,
        int fd,
        const char *format,
        va_list ap)

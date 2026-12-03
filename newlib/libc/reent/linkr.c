@@ -33,7 +33,7 @@ INDEX
 
 SYNOPSIS
 	#include <reent.h>
-	int _link_r(struct _reent *<[ptr]>,
+	int _link_r(__reent_ptr_t <[ptr]>,
 		    const char *<[old]>, const char *<[new]>);
 
 DESCRIPTION
@@ -43,7 +43,7 @@ DESCRIPTION
 */
 
 int
-_link_r (struct _reent *ptr,
+_link_r (__reent_ptr_t ptr,
      const char *old,
      const char *new)
 {

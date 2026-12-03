@@ -39,11 +39,11 @@ SYNOPSIS
 		     FILE *restrict <[fp]>);
 
 	#include <stdio.h>
-	size_t _fread_r(struct _reent *<[ptr]>, void *restrict <[buf]>,
+	size_t _fread_r(__reent_ptr_t <[ptr]>, void *restrict <[buf]>,
 	                size_t <[size]>, size_t <[count]>, FILE *restrict <[fp]>);
 
 	#include <stdio.h>
-	size_t _fread_unlocked_r(struct _reent *<[ptr]>, void *restrict <[buf]>,
+	size_t _fread_unlocked_r(__reent_ptr_t <[ptr]>, void *restrict <[buf]>,
 	                size_t <[size]>, size_t <[count]>, FILE *restrict <[fp]>);
 
 DESCRIPTION
@@ -93,7 +93,7 @@ Supporting OS subroutines required: <<close>>, <<fstat>>, <<isatty>>,
 
 #ifdef __SCLE
 static size_t
-crlf_r (struct _reent * ptr,
+crlf_r (__reent_ptr_t ptr,
        FILE * fp,
        char * buf,
        size_t count,
@@ -141,7 +141,7 @@ crlf_r (struct _reent * ptr,
 #endif
 
 size_t
-_fread_r (struct _reent * ptr,
+_fread_r (__reent_ptr_t ptr,
        void *__restrict buf,
        size_t size,
        size_t count,

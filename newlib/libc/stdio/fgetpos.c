@@ -27,7 +27,7 @@ INDEX
 SYNOPSIS
 	#include <stdio.h>
 	int fgetpos(FILE *restrict <[fp]>, fpos_t *restrict <[pos]>);
-	int _fgetpos_r(struct _reent *<[ptr]>, FILE *restrict <[fp]>, fpos_t *restrict <[pos]>);
+	int _fgetpos_r(__reent_ptr_t <[ptr]>, FILE *restrict <[fp]>, fpos_t *restrict <[pos]>);
 
 DESCRIPTION
 Objects of type <<FILE>> can have a ``position'' that records how much
@@ -65,7 +65,7 @@ No supporting OS subroutines are required.
 #include <stdio.h>
 
 int
-_fgetpos_r (struct _reent * ptr,
+_fgetpos_r (__reent_ptr_t ptr,
        FILE *__restrict fp,
        _fpos_t *__restrict pos)
 {

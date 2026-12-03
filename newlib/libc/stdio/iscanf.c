@@ -39,7 +39,7 @@ iscanf(const char *fmt, ...)
 #endif /* !_REENT_ONLY */
 
 int
-_iscanf_r(struct _reent *ptr, const char *fmt, ...)
+_iscanf_r(__reent_ptr_t ptr, const char *fmt, ...)
 {
   int ret;
   va_list ap;

@@ -41,10 +41,10 @@ SYNOPSIS
         int swscanf(const wchar_t *__restrict <[str]>, 
                     const wchar_t *__restrict <[format]>, ...);
 
-        int _wscanf_r(struct _reent *<[ptr]>, const wchar_t *<[format]>, ...);
-        int _fwscanf_r(struct _reent *<[ptr]>, FILE *<[fd]>, 
+        int _wscanf_r(__reent_ptr_t <[ptr]>, const wchar_t *<[format]>, ...);
+        int _fwscanf_r(__reent_ptr_t <[ptr]>, FILE *<[fd]>,
                       const wchar_t *<[format]>, ...);
-        int _swscanf_r(struct _reent *<[ptr]>, const wchar_t *<[str]>,
+        int _swscanf_r(__reent_ptr_t <[ptr]>, const wchar_t *<[str]>,
                       const wchar_t *<[format]>, ...);
 
 DESCRIPTION
@@ -440,7 +440,7 @@ swscanf (const wchar_t *__restrict str, const wchar_t *__restrict fmt, ...)
 #endif /* !_REENT_ONLY */
 
 int 
-_swscanf_r (struct _reent *ptr, const wchar_t *str, const wchar_t *fmt, ...)
+_swscanf_r (__reent_ptr_t ptr, const wchar_t *str, const wchar_t *fmt, ...)
 {
   int ret;
   va_list ap;

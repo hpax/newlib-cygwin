@@ -12,7 +12,7 @@ SYNOPSIS
 	#include <unistd.h>
 	ssize_t pwrite(int <[fd]>, const void *<[buf]>, 
                        size_t <[n]>, off_t <[off]>);
-	ssize_t _pwrite_r(struct _reent *<[rptr]>, int <[fd]>, 
+	ssize_t _pwrite_r(__reent_ptr_t <[rptr]>, int <[fd]>,
                           const void *<[buf]>, size_t <[n]>, off_t <[off]>);
 
 DESCRIPTION
@@ -39,7 +39,7 @@ Supporting OS subroutine required: <<write>>, <<lseek>>.
 #include <reent.h>
 
 ssize_t
-_pwrite_r (struct _reent *rptr,
+_pwrite_r (__reent_ptr_t rptr,
      int fd,
      const void *buf,
      size_t n,

@@ -60,13 +60,13 @@ SYNOPSIS
 	int mkostemp(char *<[path]>, int <[flags]>);
 	int mkostemps(char *<[path]>, int <[suffixlen]>, int <[flags]>);
 
-	char *_mktemp_r(struct _reent *<[reent]>, char *<[path]>);
-	char *_mkdtemp_r(struct _reent *<[reent]>, char *<[path]>);
-	int *_mkstemp_r(struct _reent *<[reent]>, char *<[path]>);
-	int *_mkstemps_r(struct _reent *<[reent]>, char *<[path]>, int <[len]>);
-	int *_mkostemp_r(struct _reent *<[reent]>, char *<[path]>,
+	char *_mktemp_r(__reent_ptr_t <[reent]>, char *<[path]>);
+	char *_mkdtemp_r(__reent_ptr_t <[reent]>, char *<[path]>);
+	int *_mkstemp_r(__reent_ptr_t <[reent]>, char *<[path]>);
+	int *_mkstemps_r(__reent_ptr_t <[reent]>, char *<[path]>, int <[len]>);
+	int *_mkostemp_r(__reent_ptr_t <[reent]>, char *<[path]>,
 			 int <[flags]>);
-	int *_mkostemps_r(struct _reent *<[reent]>, char *<[path]>, int <[len]>,
+	int *_mkostemps_r(__reent_ptr_t <[reent]>, char *<[path]>, int <[len]>,
 			  int <[flags]>);
 
 DESCRIPTION
@@ -138,7 +138,7 @@ Supporting OS subroutines required: <<getpid>>, <<mkdir>>, <<open>>, <<stat>>.
 #include <ctype.h>
 
 static int
-_gettemp (struct _reent *ptr,
+_gettemp (__reent_ptr_t ptr,
        char *path,
        register int *doopen,
        int domkdir,
@@ -261,7 +261,7 @@ _gettemp (struct _reent *ptr,
 #endif
 
 int
-_mkstemp_r (struct _reent *ptr,
+_mkstemp_r (__reent_ptr_t ptr,
        char *path)
 {
   int fd;
@@ -271,14 +271,14 @@ _mkstemp_r (struct _reent *ptr,
 
 #if !defined _ELIX_LEVEL || _ELIX_LEVEL >= 4
 char *
-_mkdtemp_r (struct _reent *ptr,
+_mkdtemp_r (__reent_ptr_t ptr,
        char *path)
 {
   return (_gettemp (ptr, path, (int *) NULL, 1, 0, 0) ? path : NULL);
 }
 
 int
-_mkstemps_r (struct _reent *ptr,
+_mkstemps_r (__reent_ptr_t ptr,
        char *path,
        int len)
 {
@@ -288,7 +288,7 @@ _mkstemps_r (struct _reent *ptr,
 }
 
 int
-_mkostemp_r (struct _reent *ptr,
+_mkostemp_r (__reent_ptr_t ptr,
        char *path,
        int flags)
 {
@@ -298,7 +298,7 @@ _mkostemp_r (struct _reent *ptr,
 }
 
 int
-_mkostemps_r (struct _reent *ptr,
+_mkostemps_r (__reent_ptr_t ptr,
        char *path,
        int len,
        int flags)
@@ -310,7 +310,7 @@ _mkostemps_r (struct _reent *ptr,
 #endif /* _ELIX_LEVEL */
 
 char *
-_mktemp_r (struct _reent *ptr,
+_mktemp_r (__reent_ptr_t ptr,
        char *path)
 {
   return (_gettemp (ptr, path, (int *) NULL, 0, 0, 0) ? path : (char *) NULL);

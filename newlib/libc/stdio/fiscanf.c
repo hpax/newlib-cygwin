@@ -38,7 +38,7 @@ fiscanf(FILE *fp, const char *fmt, ...)
 #endif /* !_REENT_ONLY */
 
 int
-_fiscanf_r(struct _reent *ptr, FILE *fp, const char *fmt, ...)
+_fiscanf_r(__reent_ptr_t ptr, FILE *fp, const char *fmt, ...)
 {
   int ret;
   va_list ap;

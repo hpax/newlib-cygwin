@@ -46,11 +46,11 @@ SYNOPSIS
 	int fputws_unlocked(const wchar_t *__restrict <[ws]>, FILE *__restrict <[fp]>);
 
 	#include <wchar.h>
-	int _fputws_r(struct _reent *<[ptr]>, const wchar_t *<[ws]>,
+	int _fputws_r(__reent_ptr_t <[ptr]>, const wchar_t *<[ws]>,
                       FILE *<[fp]>);
 
 	#include <wchar.h>
-	int _fputws_unlocked_r(struct _reent *<[ptr]>, const wchar_t *<[ws]>,
+	int _fputws_unlocked_r(__reent_ptr_t <[ptr]>, const wchar_t *<[ws]>,
                                FILE *<[fp]>);
 
 DESCRIPTION
@@ -94,7 +94,7 @@ PORTABILITY
 #endif
 
 int
-_fputws_r (struct _reent *ptr,
+_fputws_r (__reent_ptr_t ptr,
 	const wchar_t *ws,
 	FILE *fp)
 {
@@ -160,7 +160,7 @@ int
 fputws (const wchar_t *__restrict ws,
 	FILE *__restrict fp)
 {
-  struct _reent *reent = _REENT;
+  __reent_ptr_t reent = _REENT;
 
   CHECK_INIT (reent, fp);
   return _fputws_r (reent, ws, fp);

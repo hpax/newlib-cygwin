@@ -7,7 +7,7 @@
 #include <wchar.h>
 
 int
-__sfputws_r (struct _reent *ptr,
+__sfputws_r (__reent_ptr_t ptr,
        FILE *fp,
        const wchar_t *buf,
        size_t len)

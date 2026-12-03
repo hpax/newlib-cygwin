@@ -28,7 +28,7 @@ SYNOPSIS
 	#include <stdio.h>
 	void perror(char *<[prefix]>);
 
-	void _perror_r(struct _reent *<[reent]>, char *<[prefix]>);
+	void _perror_r(__reent_ptr_t <[reent]>, char *<[prefix]>);
 
 DESCRIPTION
 Use <<perror>> to print (on standard error) an error message
@@ -73,7 +73,7 @@ Supporting OS subroutines required: <<close>>, <<fstat>>, <<isatty>>,
 }
 
 void
-_perror_r (struct _reent *ptr,
+_perror_r (__reent_ptr_t ptr,
        const char *s)
 {
   char *error;

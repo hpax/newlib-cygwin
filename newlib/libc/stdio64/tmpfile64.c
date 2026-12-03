@@ -53,7 +53,7 @@ Supporting OS subroutines required: <<close>>, <<fstat>>, <<getpid>>,
 #ifdef __LARGE64_FILES
 
 FILE *
-_tmpfile64_r (struct _reent *ptr)
+_tmpfile64_r (__reent_ptr_t ptr)
 {
   FILE *fp;
   int e;

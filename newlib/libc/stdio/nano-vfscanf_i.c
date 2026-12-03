@@ -45,7 +45,7 @@
 #include "nano-vfscanf_local.h"
 
 int
-_scanf_chars (struct _reent *rptr,
+_scanf_chars (__reent_ptr_t rptr,
 	      struct _scan_data_t *pdata,
 	      FILE *fp, va_list *ap)
 {
@@ -91,11 +91,11 @@ _scanf_chars (struct _reent *rptr,
   return 0;
 }
 int
-_scanf_i (struct _reent *rptr,
+_scanf_i (__reent_ptr_t rptr,
 	  struct _scan_data_t *pdata,
 	  FILE *fp, va_list *ap)
 {
-#define CCFN_PARAMS	(struct _reent *, const char *, char **, int)
+#define CCFN_PARAMS	(__reent_ptr_t, const char *, char **, int)
   /* Conversion function (strtol/strtoul).  */
   u_long (*ccfn)CCFN_PARAMS=0;
   char *p;

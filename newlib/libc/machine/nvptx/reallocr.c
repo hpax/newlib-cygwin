@@ -15,7 +15,7 @@
 
 #include <stdlib.h>
 
-void *_realloc_r (struct _reent *r, void *p, size_t n) _NOTHROW
+void *_realloc_r (__reent_ptr_t r, void *p, size_t n) _NOTHROW
 {
   return realloc (p, n);
 }

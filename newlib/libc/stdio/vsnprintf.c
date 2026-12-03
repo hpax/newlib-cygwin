@@ -49,7 +49,7 @@ vsniprintf (char *, size_t, const char *, __VALIST)
 #endif /* !_REENT_ONLY */
 
 int
-_vsnprintf_r (struct _reent *ptr,
+_vsnprintf_r (__reent_ptr_t ptr,
        char *__restrict str,
        size_t size,
        const char *__restrict fmt,
@@ -78,6 +78,6 @@ _vsnprintf_r (struct _reent *ptr,
 
 #ifdef _NANO_FORMATTED_IO
 int
-_vsniprintf_r (struct _reent *, char *, size_t, const char *, __VALIST)
+_vsniprintf_r (__reent_ptr_t, char *, size_t, const char *, __VALIST)
        _ATTRIBUTE ((__alias__("_vsnprintf_r")));
 #endif

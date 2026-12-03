@@ -56,7 +56,7 @@ _Thread_local struct __tm _tls_localtime_buf;
 struct tm *
 gmtime (const time_t * tim_p)
 {
-  struct _reent *reent = _REENT;
+  __reent_ptr_t reent = _REENT;
 
   _REENT_CHECK_TM(reent);
   return gmtime_r (tim_p, (struct tm *)_REENT_TM(reent));

@@ -25,7 +25,7 @@
 #include "local.h"
 
 int
-_asprintf_r (struct _reent *ptr,
+_asprintf_r (__reent_ptr_t ptr,
        char **__restrict strp,
        const char *__restrict fmt, ...)
 {
@@ -52,7 +52,7 @@ _asprintf_r (struct _reent *ptr,
 
 #ifdef _NANO_FORMATTED_IO
 int
-_asiprintf_r (struct _reent *, char **, const char *, ...)
+_asiprintf_r (__reent_ptr_t, char **, const char *, ...)
        _ATTRIBUTE ((__alias__("_asprintf_r")));
 #endif
 

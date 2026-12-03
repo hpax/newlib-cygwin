@@ -27,7 +27,7 @@ INDEX
 SYNOPSIS
 	#include <stdio.h>
 	int fsetpos(FILE *<[fp]>, const fpos_t *<[pos]>);
-	int _fsetpos_r(struct _reent *<[ptr]>, FILE *<[fp]>,
+	int _fsetpos_r(__reent_ptr_t <[ptr]>, FILE *<[fp]>,
 	               const fpos_t *<[pos]>);
 
 DESCRIPTION
@@ -59,7 +59,7 @@ Supporting OS subroutines required: <<close>>, <<fstat>>, <<isatty>>,
 #include <stdio.h>
 
 int
-_fsetpos_r (struct _reent * ptr,
+_fsetpos_r (__reent_ptr_t ptr,
        FILE * iop,
        const _fpos_t * pos)
 {

@@ -33,7 +33,7 @@
 #undef putwc
 
 wint_t
-_putwc_r (struct _reent *ptr,
+_putwc_r (__reent_ptr_t ptr,
 	wchar_t wc,
 	FILE *fp)
 {

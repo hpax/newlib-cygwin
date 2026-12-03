@@ -48,7 +48,7 @@
  * use INT_MAX in ldtoa() instead.
  */
 char *
-_ldtoa_r(struct _reent *ptr,
+_ldtoa_r(__reent_ptr_t ptr,
     long double ld, int mode, int ndigits, int *decpt, int *sign, char **rve)
 {
 	FPI fpi = {
@@ -121,7 +121,7 @@ DEF_STRONG(_ldtoa_r);
 #else   /* (LDBL_MANT_DIG == DBL_MANT_DIG) */
 
 char *
-_ldtoa_r(struct _reent *ptr,
+_ldtoa_r(__reent_ptr_t ptr,
     long double ld, int mode, int ndigits, int *decpt, int *sign,
     char **rve)
 {

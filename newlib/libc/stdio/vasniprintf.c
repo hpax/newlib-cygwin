@@ -14,7 +14,7 @@
 #include "local.h"
 
 char *
-_vasniprintf_r (struct _reent *ptr,
+_vasniprintf_r (__reent_ptr_t ptr,
        char *buf,
        size_t *lenp,
        const char *fmt,

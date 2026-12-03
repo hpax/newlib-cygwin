@@ -51,7 +51,7 @@ fopen (const char *__restrict file,
   int ret;
   c99_fopen_t args;
   FILE *fp;
-  struct _reent *ptr = _REENT;
+  __reent_ptr_t ptr = _REENT;
 
   CHECK_INIT(ptr);
 

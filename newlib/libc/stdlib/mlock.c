@@ -10,8 +10,8 @@ INDEX
 
 SYNOPSIS
 	#include <malloc.h>
-	void __malloc_lock (struct _reent *<[reent]>);
-	void __malloc_unlock (struct _reent *<[reent]>);
+	void __malloc_lock (__reent_ptr_t <[reent]>);
+	void __malloc_unlock (__reent_ptr_t <[reent]>);
 
 DESCRIPTION
 The <<malloc>> family of routines call these functions when they need to lock
@@ -37,7 +37,7 @@ __LOCK_INIT_RECURSIVE(static, __malloc_recursive_mutex);
 #endif
 
 void
-__malloc_lock (struct _reent *ptr)
+__malloc_lock (__reent_ptr_t ptr)
 {
 #ifndef __SINGLE_THREAD__
   __lock_acquire_recursive (__malloc_recursive_mutex);
@@ -45,7 +45,7 @@ __malloc_lock (struct _reent *ptr)
 }
 
 void
-__malloc_unlock (struct _reent *ptr)
+__malloc_unlock (__reent_ptr_t ptr)
 {
 #ifndef __SINGLE_THREAD__
   __lock_release_recursive (__malloc_recursive_mutex);

@@ -105,7 +105,7 @@ char *strptime_l (const char *__restrict, const char *__restrict,
 #if __POSIX_VISIBLE
 void      tzset 	(void);
 #endif
-void      _tzset_r 	(struct _reent *);
+void      _tzset_r 	(__reent_ptr_t);
 
 /* getdate functions */
 

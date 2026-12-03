@@ -32,7 +32,7 @@ static char sccsid[] = "%W% (Berkeley) %G%";
  */
 
 int
-__srget_r (struct _reent *ptr,
+__srget_r (__reent_ptr_t ptr,
        register FILE *fp)
 {
   /* Ensure that any fake std stream is resolved before

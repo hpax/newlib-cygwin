@@ -14,7 +14,7 @@ atol (const char *s)
 #endif /* !_REENT_ONLY */
 
 long
-_atol_r (struct _reent *ptr, const char *s)
+_atol_r (__reent_ptr_t ptr, const char *s)
 {
   return _strtol_r (ptr, s, NULL, 10);
 }

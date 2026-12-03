@@ -29,7 +29,7 @@ SYNOPSIS
 	int getchar_unlocked(void);
 
 	#include <stdio.h>
-	int _getchar_unlocked_r(struct _reent *<[ptr]>);
+	int _getchar_unlocked_r(__reent_ptr_t <[ptr]>);
 
 DESCRIPTION
 <<getchar_unlocked>> is a non-thread-safe version of <<getchar>>
@@ -70,7 +70,7 @@ static char sccsid[] = "%W% (Berkeley) %G%";
 #undef getchar_unlocked
 
 int
-_getchar_unlocked_r (struct _reent *ptr)
+_getchar_unlocked_r (__reent_ptr_t ptr)
 {
   return _getc_unlocked_r (ptr, _stdin_r (ptr));
 }

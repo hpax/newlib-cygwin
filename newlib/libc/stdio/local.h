@@ -140,53 +140,53 @@
 
 #endif /* __SINGLE_THREAD__ || __IMPL_UNLOCKED__ */
 
-extern wint_t __fgetwc (struct _reent *, FILE *);
-extern wint_t __fputwc (struct _reent *, wchar_t, FILE *);
+extern wint_t __fgetwc (__reent_ptr_t, FILE *);
+extern wint_t __fputwc (__reent_ptr_t, wchar_t, FILE *);
 extern u_char *__sccl (char *, u_char *fmt);
-extern int    __svfscanf_r (struct _reent *,FILE *, const char *,va_list);
-extern int    __ssvfscanf_r (struct _reent *,FILE *, const char *,va_list);
-extern int    __svfiscanf_r (struct _reent *,FILE *, const char *,va_list);
-extern int    __ssvfiscanf_r (struct _reent *,FILE *, const char *,va_list);
-extern int    __svfwscanf_r (struct _reent *,FILE *, const wchar_t *,va_list);
-extern int    __ssvfwscanf_r (struct _reent *,FILE *, const wchar_t *,va_list);
-extern int    __svfiwscanf_r (struct _reent *,FILE *, const wchar_t *,va_list);
-extern int    __ssvfiwscanf_r (struct _reent *,FILE *, const wchar_t *,va_list);
-int	      _svfprintf_r (struct _reent *, FILE *, const char *, 
+extern int    __svfscanf_r (__reent_ptr_t,FILE *, const char *,va_list);
+extern int    __ssvfscanf_r (__reent_ptr_t,FILE *, const char *,va_list);
+extern int    __svfiscanf_r (__reent_ptr_t,FILE *, const char *,va_list);
+extern int    __ssvfiscanf_r (__reent_ptr_t,FILE *, const char *,va_list);
+extern int    __svfwscanf_r (__reent_ptr_t,FILE *, const wchar_t *,va_list);
+extern int    __ssvfwscanf_r (__reent_ptr_t,FILE *, const wchar_t *,va_list);
+extern int    __svfiwscanf_r (__reent_ptr_t,FILE *, const wchar_t *,va_list);
+extern int    __ssvfiwscanf_r (__reent_ptr_t,FILE *, const wchar_t *,va_list);
+int	      _svfprintf_r (__reent_ptr_t, FILE *, const char *,
 				  va_list)
                			_ATTRIBUTE ((__format__ (__printf__, 3, 0)));
-int	      _svfiprintf_r (struct _reent *, FILE *, const char *, 
+int	      _svfiprintf_r (__reent_ptr_t, FILE *, const char *,
 				  va_list)
                			_ATTRIBUTE ((__format__ (__printf__, 3, 0)));
-int	      _svfwprintf_r (struct _reent *, FILE *, const wchar_t *, 
+int	      _svfwprintf_r (__reent_ptr_t, FILE *, const wchar_t *,
 				  va_list);
-int	      _svfiwprintf_r (struct _reent *, FILE *, const wchar_t *, 
+int	      _svfiwprintf_r (__reent_ptr_t, FILE *, const wchar_t *,
 				  va_list);
-extern FILE  *__sfp (struct _reent *);
-extern int    __sflags (struct _reent *,const char*, int*);
-extern int    __sflush_r (struct _reent *,FILE *);
+extern FILE  *__sfp (__reent_ptr_t);
+extern int    __sflags (__reent_ptr_t,const char*, int*);
+extern int    __sflush_r (__reent_ptr_t,FILE *);
 #ifdef _STDIO_BSD_SEMANTICS
-extern int    __sflushw_r (struct _reent *,FILE *);
+extern int    __sflushw_r (__reent_ptr_t,FILE *);
 #endif
-extern int    __srefill_r (struct _reent *,FILE *);
-extern _READ_WRITE_RETURN_TYPE __sread (struct _reent *, void *, char *,
+extern int    __srefill_r (__reent_ptr_t,FILE *);
+extern _READ_WRITE_RETURN_TYPE __sread (__reent_ptr_t, void *, char *,
 					       _READ_WRITE_BUFSIZE_TYPE);
-extern _READ_WRITE_RETURN_TYPE __seofread (struct _reent *, void *,
+extern _READ_WRITE_RETURN_TYPE __seofread (__reent_ptr_t, void *,
 						  char *,
 						  _READ_WRITE_BUFSIZE_TYPE);
-extern _READ_WRITE_RETURN_TYPE __swrite (struct _reent *, void *,
+extern _READ_WRITE_RETURN_TYPE __swrite (__reent_ptr_t, void *,
 						const char *,
 						_READ_WRITE_BUFSIZE_TYPE);
-extern _fpos_t __sseek (struct _reent *, void *, _fpos_t, int);
-extern int    __sclose (struct _reent *, void *);
+extern _fpos_t __sseek (__reent_ptr_t, void *, _fpos_t, int);
+extern int    __sclose (__reent_ptr_t, void *);
 extern int    __stextmode (int);
-extern void   __sinit (struct _reent *);
-extern void   __smakebuf_r (struct _reent *, FILE *);
-extern int    __swhatbuf_r (struct _reent *, FILE *, size_t *, int *);
-extern int __submore (struct _reent *, FILE *);
+extern void   __sinit (__reent_ptr_t);
+extern void   __smakebuf_r (__reent_ptr_t, FILE *);
+extern int    __swhatbuf_r (__reent_ptr_t, FILE *, size_t *, int *);
+extern int __submore (__reent_ptr_t, FILE *);
 
 #ifdef __LARGE64_FILES
-extern _fpos64_t __sseek64 (struct _reent *, void *, _fpos64_t, int);
-extern _READ_WRITE_RETURN_TYPE __swrite64 (struct _reent *, void *,
+extern _fpos64_t __sseek64 (__reent_ptr_t, void *, _fpos64_t, int);
+extern _READ_WRITE_RETURN_TYPE __swrite64 (__reent_ptr_t, void *,
 						  const char *,
 						  _READ_WRITE_BUFSIZE_TYPE);
 #endif
@@ -196,7 +196,7 @@ extern _READ_WRITE_RETURN_TYPE __swrite64 (struct _reent *, void *,
 #define CHECK_INIT(ptr, fp) \
   do								\
     {								\
-      struct _reent *_check_init_ptr = (ptr);			\
+      __reent_ptr_t _check_init_ptr = (ptr);			\
       if (!_REENT_IS_NULL(_check_init_ptr) &&			\
 	  !_REENT_CLEANUP(_check_init_ptr))			\
 	__sinit (_check_init_ptr);				\
@@ -253,9 +253,9 @@ extern _READ_WRITE_RETURN_TYPE __swrite64 (struct _reent *, void *,
 
 /* Same thing as the functions in stdio.h, but these are to be called
    from inside the wide-char functions. */
-int	__swbufw_r (struct _reent *, int, FILE *);
+int	__swbufw_r (__reent_ptr_t, int, FILE *);
 #ifdef __GNUC__
-_ELIDABLE_INLINE int __swputc_r(struct _reent *_ptr, int _c, FILE *_p) {
+_ELIDABLE_INLINE int __swputc_r(__reent_ptr_t _ptr, int _c, FILE *_p) {
 #ifdef __SCLE
 	if ((_p->_flags & __SCLE) && _c == '\n')
 	  __swputc_r (_ptr, '\r', _p);
@@ -286,7 +286,7 @@ _ELIDABLE_INLINE int __swputc_r(struct _reent *_ptr, int _c, FILE *_p) {
 
 /* WARNING: _dcvt is defined in the stdlib directory, not here!  */
 
-char *_dcvt (struct _reent *, char *, double, int, int, char, int);
+char *_dcvt (__reent_ptr_t, char *, double, int, int, char, int);
 char *_sicvt (char *, short, char);
 char *_icvt (char *, int, char);
 char *_licvt (char *, long, char);

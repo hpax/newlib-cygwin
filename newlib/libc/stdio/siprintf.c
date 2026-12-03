@@ -56,16 +56,16 @@ SYNOPSIS
         char *asniprintf(char *<[str]>, size_t *<[size]>, 
 			const char *<[format]>, ...);
 
-        int _iprintf_r(struct _reent *<[ptr]>, const char *<[format]>, ...);
-        int _fiprintf_r(struct _reent *<[ptr]>, FILE *<[fd]>,
+        int _iprintf_r(__reent_ptr_t <[ptr]>, const char *<[format]>, ...);
+        int _fiprintf_r(__reent_ptr_t <[ptr]>, FILE *<[fd]>,
                         const char *<[format]>, ...);
-        int _siprintf_r(struct _reent *<[ptr]>, char *<[str]>,
+        int _siprintf_r(__reent_ptr_t <[ptr]>, char *<[str]>,
                         const char *<[format]>, ...);
-        int _sniprintf_r(struct _reent *<[ptr]>, char *<[str]>, size_t <[size]>,
+        int _sniprintf_r(__reent_ptr_t <[ptr]>, char *<[str]>, size_t <[size]>,
                          const char *<[format]>, ...);
-        int _asiprintf_r(struct _reent *<[ptr]>, char **<[strp]>,
+        int _asiprintf_r(__reent_ptr_t <[ptr]>, char **<[strp]>,
                          const char *<[format]>, ...);
-        char *_asniprintf_r(struct _reent *<[ptr]>, char *<[str]>,
+        char *_asniprintf_r(__reent_ptr_t <[ptr]>, char *<[str]>,
                             size_t *<[size]>, const char *<[format]>, ...);
 
 DESCRIPTION
@@ -99,7 +99,7 @@ Supporting OS subroutines required: <<close>>, <<fstat>>, <<isatty>>,
 #include "local.h"
 
 int
-_siprintf_r (struct _reent *ptr,
+_siprintf_r (__reent_ptr_t ptr,
        char *str,
        const char *fmt, ...)
 {

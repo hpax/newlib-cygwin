@@ -57,11 +57,11 @@ SYNOPSIS
 	int vswprintf(wchar_t * __restrict <[str]>, size_t <[size]>,
 		const wchar_t *__ restrict <[fmt]>, va_list <[list]>);
 
-	int _vwprintf_r(struct _reent *<[reent]>, const wchar_t *<[fmt]>,
+	int _vwprintf_r(__reent_ptr_t <[reent]>, const wchar_t *<[fmt]>,
 		va_list <[list]>);
-	int _vfwprintf_r(struct _reent *<[reent]>, FILE *<[fp]>,
+	int _vfwprintf_r(__reent_ptr_t <[reent]>, FILE *<[fp]>,
 		const wchar_t *<[fmt]>, va_list <[list]>);
-	int _vswprintf_r(struct _reent *<[reent]>, wchar_t *<[str]>,
+	int _vswprintf_r(__reent_ptr_t <[reent]>, wchar_t *<[str]>,
 		size_t <[size]>, const wchar_t *<[fmt]>, va_list <[list]>);
 
 DESCRIPTION
@@ -149,7 +149,7 @@ SEEALSO
 # undef _NO_LONGLONG
 #endif
 
-int _VFWPRINTF_R (struct _reent *, FILE *, const wchar_t *, va_list);
+int _VFWPRINTF_R (__reent_ptr_t, FILE *, const wchar_t *, va_list);
 /* Defined in vfprintf.c. */
 #ifdef _FVWRITE_IN_STREAMIO
 # ifdef STRING_ONLY
@@ -157,14 +157,14 @@ int _VFWPRINTF_R (struct _reent *, FILE *, const wchar_t *, va_list);
 # else
 #  define __SPRINT __swprint_r
 # endif
-int __SPRINT (struct _reent *, FILE *, register struct __suio *);
+int __SPRINT (__reent_ptr_t, FILE *, register struct __suio *);
 #else
 # ifdef STRING_ONLY
 #  define __SPRINT __ssputws_r
 # else
 #  define __SPRINT __sfputws_r
 # endif
-int __SPRINT (struct _reent *, FILE *, const wchar_t *, size_t);
+int __SPRINT (__reent_ptr_t, FILE *, const wchar_t *, size_t);
 #endif
 #ifndef STRING_ONLY
 #ifdef _UNBUF_STREAM_OPT
@@ -174,7 +174,7 @@ int __SPRINT (struct _reent *, FILE *, const wchar_t *, size_t);
  * worries about ungetc buffers and so forth.
  */
 static int
-__sbwprintf (struct _reent *rptr,
+__sbwprintf (__reent_ptr_t rptr,
        register FILE *fp,
        const wchar_t *fmt,
        va_list ap)
@@ -227,7 +227,7 @@ __sbwprintf (struct _reent *rptr,
 
 # ifdef _NO_LONGDBL
 
-extern char *_dtoa_r (struct _reent *, double, int,
+extern char *_dtoa_r (__reent_ptr_t, double, int,
 			      int, int *, int *, char **);
 
 #  define _PRINTF_FLOAT_TYPE double
@@ -236,7 +236,7 @@ extern char *_dtoa_r (struct _reent *, double, int,
 
 # else /* !_NO_LONGDBL */
 
-extern char *_ldtoa_r (struct _reent *, _LONG_DOUBLE, int,
+extern char *_ldtoa_r (__reent_ptr_t, _LONG_DOUBLE, int,
 			      int, int *, int *, char **);
 
 extern int _ldcheck (_LONG_DOUBLE *);
@@ -246,7 +246,7 @@ extern int _ldcheck (_LONG_DOUBLE *);
 #  define FREXP frexpl
 # endif /* !_NO_LONGDBL */
 
-static wchar_t *wcvt(struct _reent *, _PRINTF_FLOAT_TYPE, int, int, wchar_t *,
+static wchar_t *wcvt(__reent_ptr_t, _PRINTF_FLOAT_TYPE, int, int, wchar_t *,
 		    int *, int, int *, wchar_t *, int);
 
 static int wexponent(wchar_t *, int, int);
@@ -321,7 +321,7 @@ union arg_val
 };
 
 static union arg_val *
-get_arg (struct _reent *data, int n, wchar_t *fmt,
+get_arg (__reent_ptr_t data, int n, wchar_t *fmt,
                  va_list *ap, int *numargs, union arg_val *args,
                  int *arg_type, wchar_t **last_fmt);
 #endif /* !_NO_POS_ARGS */
@@ -373,7 +373,7 @@ VFWPRINTF (FILE *__restrict fp,
 #endif /* STRING_ONLY */
 
 int
-_VFWPRINTF_R (struct _reent *data,
+_VFWPRINTF_R (__reent_ptr_t data,
        FILE * fp,
        const wchar_t *fmt0,
        va_list ap)
@@ -1551,7 +1551,7 @@ error:
    of characters will be returned in BUF, but *LENGTH will be set to
    the full length of the string before the truncation.  */
 static wchar_t *
-wcvt(struct _reent *data, _PRINTF_FLOAT_TYPE value, int ndigits, int flags,
+wcvt(__reent_ptr_t data, _PRINTF_FLOAT_TYPE value, int ndigits, int flags,
      wchar_t *sign, int *decpt, int ch, int *length, wchar_t *buf, int len)
 {
 	int mode, dsgn;
@@ -1731,7 +1731,7 @@ wexponent(wchar_t *p0, int exp, int fmtch)
 
 /* function to get positional parameter N where n = N - 1 */
 static union arg_val *
-get_arg (struct _reent *data,
+get_arg (__reent_ptr_t data,
        int n,
        wchar_t *fmt,
        va_list *ap,

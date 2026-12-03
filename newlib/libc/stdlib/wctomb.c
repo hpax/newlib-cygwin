@@ -54,7 +54,7 @@ wctomb (char *s,
         wchar_t wchar)
 {
 #ifdef _MB_CAPABLE
-	struct _reent *reent = _REENT;
+	__reent_ptr_t reent = _REENT;
 
         _REENT_CHECK_MISC(reent);
 

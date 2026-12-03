@@ -55,11 +55,11 @@ Supporting OS subroutines required: <<_exit>>, <<_execve>>, <<_fork_r>>,
 int _system(const char *s);
 
 #if defined (unix) || defined (__CYGWIN__)
-static int do_system (struct _reent *ptr, const char *s);
+static int do_system (__reent_ptr_t ptr, const char *s);
 #endif
 
 int
-_system_r (struct _reent *ptr,
+_system_r (__reent_ptr_t ptr,
      const char *s)
 {
 #if defined(HAVE_SYSTEM)
@@ -110,7 +110,7 @@ extern char **environ;
 static char ***p_environ = &environ;
 
 static int
-do_system (struct _reent *ptr,
+do_system (__reent_ptr_t ptr,
      const char *s)
 {
   char *argv[4];
@@ -141,7 +141,7 @@ do_system (struct _reent *ptr,
 
 #if defined (__CYGWIN__)
 static int
-do_system (struct _reent *ptr,
+do_system (__reent_ptr_t ptr,
      const char *s)
 {
   char *argv[4];

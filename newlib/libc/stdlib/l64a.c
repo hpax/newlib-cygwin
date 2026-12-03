@@ -37,7 +37,7 @@ l64a (long value)
 }
 
 char *
-_l64a_r (struct _reent *rptr,
+_l64a_r (__reent_ptr_t rptr,
      long value)
 {
   char *ptr;

@@ -38,7 +38,7 @@ PORTABILITY
 #include "setlocale.h"
 
 void
-_freelocale_r (struct _reent *p, struct __locale_t *locobj)
+_freelocale_r (__reent_ptr_t p, struct __locale_t *locobj)
 {
   /* Nothing to do on !_MB_CAPABLE targets. */
 #ifdef _MB_CAPABLE

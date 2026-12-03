@@ -36,7 +36,7 @@ struct _glue __sglue = {NULL, 3, &__sf[0]};
 _Thread_local __FILE *_tls_stdin = &__sf[0];
 _Thread_local __FILE *_tls_stdout = &__sf[1];
 _Thread_local __FILE *_tls_stderr = &__sf[2];
-_Thread_local void (*_tls_cleanup)(struct _reent *);
+_Thread_local void (*_tls_cleanup)(__reent_ptr_t);
 #endif
 
 #ifdef _STDIO_BSD_SEMANTICS
@@ -134,7 +134,7 @@ struct glue_with_file {
 };
 
 static struct _glue *
-sfmoreglue (struct _reent *d, int n)
+sfmoreglue (__reent_ptr_t d, int n)
 {
   struct glue_with_file *g;
 
@@ -171,7 +171,7 @@ global_stdio_init (void)
  */
 
 FILE *
-__sfp (struct _reent *d)
+__sfp (__reent_ptr_t d)
 {
   FILE *fp;
   int n;
@@ -227,7 +227,7 @@ found:
  */
 
 static void
-cleanup_stdio (struct _reent *ptr)
+cleanup_stdio (__reent_ptr_t ptr)
 {
   if (_REENT_STDIN(ptr) != &__sf[0])
     CLEANUP_FILE (ptr, _REENT_STDIN(ptr));
@@ -242,7 +242,7 @@ cleanup_stdio (struct _reent *ptr)
  */
 
 void
-__sinit (struct _reent *s)
+__sinit (__reent_ptr_t s)
 {
   __sfp_lock_acquire ();
 
@@ -277,7 +277,7 @@ __sfp_lock_release (void)
 
 /* Walkable file locking routine.  */
 static int
-__fp_lock (struct _reent * ptr __unused, FILE * fp)
+__fp_lock (__reent_ptr_t ptr __unused, FILE * fp)
 {
   if (!(fp->_flags2 & __SNLK))
     _flockfile (fp);
@@ -287,7 +287,7 @@ __fp_lock (struct _reent * ptr __unused, FILE * fp)
 
 /* Walkable file unlocking routine.  */
 static int
-__fp_unlock (struct _reent * ptr __unused, FILE * fp)
+__fp_unlock (__reent_ptr_t ptr __unused, FILE * fp)
 {
   if (!(fp->_flags2 & __SNLK))
     _funlockfile (fp);

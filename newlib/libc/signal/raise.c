@@ -60,7 +60,7 @@ raise (int sig)
 #endif
 
 int
-_raise_r (struct _reent *reent,
+_raise_r (__reent_ptr_t reent,
 	int sig)
 {
   return _kill_r (reent, _getpid_r (reent), sig);

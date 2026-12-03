@@ -35,7 +35,7 @@ INDEX
 SYNOPSIS
 	#include <reent.h>
 	#include <sys/times.h>
-	clock_t _times_r(struct _reent *<[ptr]>, struct tms *<[ptms]>);
+	clock_t _times_r(__reent_ptr_t <[ptr]>, struct tms *<[ptms]>);
 
 DESCRIPTION
 	This is a reentrant version of <<times>>.  It
@@ -44,7 +44,7 @@ DESCRIPTION
 */
 
 clock_t
-_times_r (struct _reent *ptr,
+_times_r (__reent_ptr_t ptr,
      struct tms *ptms)
 {
   clock_t ret;

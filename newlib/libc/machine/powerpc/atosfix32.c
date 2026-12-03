@@ -8,7 +8,7 @@
 #include <_ansi.h>
 
 __int32_t
-_atosfix32_r (struct _reent *reent,
+_atosfix32_r (__reent_ptr_t reent,
 	const char *s)
 {
   return _strtosfix32_r (reent, s, NULL);

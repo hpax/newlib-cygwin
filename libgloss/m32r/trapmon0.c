@@ -6,7 +6,7 @@
 #include <reent.h>
 #include "syscall.h"
 
-int __trap0 (int function, int p1, int p2, int p3, struct _reent *r)
+int __trap0 (int function, int p1, int p2, int p3, __reent_ptr_t r)
 {
   int rc = 0;
 

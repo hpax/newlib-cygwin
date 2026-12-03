@@ -30,7 +30,7 @@
 int
 vwscanf (const wchar_t *__restrict fmt, va_list ap)
 {
-  struct _reent *reent = _REENT;
+  __reent_ptr_t reent = _REENT;
 
   _REENT_SMALL_CHECK_INIT (reent);
   return __svfwscanf_r (reent, _stdin_r (reent), fmt, ap);
@@ -39,7 +39,7 @@ vwscanf (const wchar_t *__restrict fmt, va_list ap)
 #endif /* !_REENT_ONLY */
 
 int
-_vwscanf_r (struct _reent *ptr, const wchar_t *fmt, va_list ap)
+_vwscanf_r (__reent_ptr_t ptr, const wchar_t *fmt, va_list ap)
 {
   _REENT_SMALL_CHECK_INIT (ptr);
   return __svfwscanf_r (ptr, _stdin_r (ptr), fmt, ap);

@@ -19,7 +19,7 @@ SYNOPSIS
 			 mbstate_t *__restrict <[ps]>);
 
 	#include <wchar.h>
-	size_t _mbsrtowcs_r(struct _reent *<[ptr]>, wchar_t *<[dst]>,
+	size_t _mbsrtowcs_r(__reent_ptr_t <[ptr]>, wchar_t *<[dst]>,
 			    const char **<[src]>, size_t <[len]>,
 			    mbstate_t *<[ps]>);
 
@@ -29,7 +29,7 @@ SYNOPSIS
 			  size_t <[len]>, mbstate_t *__restrict <[ps]>);
 
 	#include <wchar.h>
-	size_t _mbsnrtowcs_r(struct _reent *<[ptr]>, wchar_t *<[dst]>,
+	size_t _mbsnrtowcs_r(__reent_ptr_t <[ptr]>, wchar_t *<[dst]>,
 			     const char **<[src]>, size_t <[nms]>,
 			     size_t <[len]>, mbstate_t *<[ps]>);
 
@@ -75,7 +75,7 @@ _Thread_local _mbstate_t _tls_mbsrtowcs_state;
 #endif
 
 size_t
-_mbsnrtowcs_r (struct _reent *r,
+_mbsnrtowcs_r (__reent_ptr_t r,
 	wchar_t *dst,
 	const char **src,
 	size_t nms,

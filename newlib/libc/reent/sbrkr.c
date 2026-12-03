@@ -32,7 +32,7 @@ INDEX
 
 SYNOPSIS
 	#include <reent.h>
-	void *_sbrk_r(struct _reent *<[ptr]>, ptrdiff_t <[incr]>);
+	void *_sbrk_r(__reent_ptr_t <[ptr]>, ptrdiff_t <[incr]>);
 
 DESCRIPTION
 	This is a reentrant version of <<sbrk>>.  It
@@ -41,7 +41,7 @@ DESCRIPTION
 */
 
 void *
-_sbrk_r (struct _reent *ptr,
+_sbrk_r (__reent_ptr_t ptr,
      ptrdiff_t incr)
 {
   char *ret;

@@ -51,7 +51,7 @@
 #define UCS_4LE "ucs_4le"
 
 static void *
-ucs_4_init (struct _reent *rptr,
+ucs_4_init (__reent_ptr_t rptr,
                    const char *encoding)
 {
   int *data;
@@ -68,7 +68,7 @@ ucs_4_init (struct _reent *rptr,
 }
 
 static size_t
-ucs_4_close (struct _reent *rptr,
+ucs_4_close (__reent_ptr_t rptr,
                     void *data)
 {
   _free_r(rptr, data);

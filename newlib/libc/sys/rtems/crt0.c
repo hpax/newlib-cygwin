@@ -134,48 +134,48 @@ RTEMS_STUB(_ssize_t, write (int fd, const void *buf, size_t nbytes), { return -1
 RTEMS_STUB(ssize_t, writev (int fd, const struct iovec *iov, int iovcnt), { return -1; })
 
 /* stubs for functions from reent.h */
-RTEMS_STUB(int, _close_r (struct _reent *r, int fd), { return -1; })
+RTEMS_STUB(int, _close_r (__reent_ptr_t r, int fd), { return -1; })
 #if defined(_NO_EXECVE)
-RTEMS_STUB(int, _execve_r (struct _reent *r, char *, char **, char **), { return -1; })
+RTEMS_STUB(int, _execve_r (__reent_ptr_t r, char *, char **, char **), { return -1; })
 #endif
-RTEMS_STUB(int, _fcntl_r (struct _reent *ptr, int fd, int cmd, int arg ), { return -1; })
+RTEMS_STUB(int, _fcntl_r (__reent_ptr_t ptr, int fd, int cmd, int arg ), { return -1; })
 #if !(defined (REENTRANT_SYSCALLS_PROVIDED) || defined (NO_EXEC))
 #ifndef NO_FORK
 /* cf. newlib/libc/reent/execr.c */
-RTEMS_STUB(int, _fork_r (struct _reent *r), { return -1; })
+RTEMS_STUB(int, _fork_r (__reent_ptr_t r), { return -1; })
 #endif
 #endif
-RTEMS_STUB(int, _fstat_r (struct _reent *r, int fd, struct stat *buf), { return -1; })
+RTEMS_STUB(int, _fstat_r (__reent_ptr_t r, int fd, struct stat *buf), { return -1; })
 RTEMS_STUB(uid_t, geteuid (), { return -1; })
 RTEMS_STUB(gid_t, getgid (), { return -1; })
-RTEMS_STUB(gid_t, _getgid_r (struct _reent *r), { return -1; })
+RTEMS_STUB(gid_t, _getgid_r (__reent_ptr_t r), { return -1; })
 RTEMS_STUB(struct _reent *, __getreent (void), { return 0; })
 RTEMS_STUB(pid_t, getpid (), { return -1; })
 RTEMS_STUB(pid_t, getppid (), { return -1; })
-RTEMS_STUB(pid_t, _getpid_r (struct _reent *r), { return -1; })
-RTEMS_STUB(int, _gettimeofday_r(struct _reent *r, struct timeval *tp, void *tzp), { return 0; })
-RTEMS_STUB(int, _isatty_r (struct _reent *r, int fd), { return isatty( fd ); })
-RTEMS_STUB(int, _kill_r (struct _reent *r, int pid, int sig ), { return -1; })
+RTEMS_STUB(pid_t, _getpid_r (__reent_ptr_t r), { return -1; })
+RTEMS_STUB(int, _gettimeofday_r(__reent_ptr_t r, struct timeval *tp, void *tzp), { return 0; })
+RTEMS_STUB(int, _isatty_r (__reent_ptr_t r, int fd), { return isatty( fd ); })
+RTEMS_STUB(int, _kill_r (__reent_ptr_t r, int pid, int sig ), { return -1; })
 #if !defined(REENTRANT_SYSCALLS_PROVIDED)
 /* cf. newlib/libc/reent/linkr.c */
-RTEMS_STUB(int, _link_r (struct _reent *r, const char *oldpath, const char *newpath), { return -1; })
+RTEMS_STUB(int, _link_r (__reent_ptr_t r, const char *oldpath, const char *newpath), { return -1; })
 #endif
-RTEMS_STUB(_off_t, _lseek_r ( struct _reent *ptr, int fd, _off_t offset, int whence ), { return -1; })
-RTEMS_STUB(int, _open_r (struct _reent *r, const char *buf, int flags, int mode), { return -1; })
-RTEMS_STUB(_ssize_t, _read_r (struct _reent *r, int fd, void *buf, size_t nbytes), { return -1; })
-RTEMS_STUB(int, _rename_r (struct _reent *r, const char *a, const char *b), { return -1; })
+RTEMS_STUB(_off_t, _lseek_r ( __reent_ptr_t ptr, int fd, _off_t offset, int whence ), { return -1; })
+RTEMS_STUB(int, _open_r (__reent_ptr_t r, const char *buf, int flags, int mode), { return -1; })
+RTEMS_STUB(_ssize_t, _read_r (__reent_ptr_t r, int fd, void *buf, size_t nbytes), { return -1; })
+RTEMS_STUB(int, _rename_r (__reent_ptr_t r, const char *a, const char *b), { return -1; })
 #if !(defined (REENTRANT_SYSCALLS_PROVIDED) || defined (MALLOC_PROVIDED))
 /* cf. newlib/libc/reent/sbrkr.c */
-RTEMS_STUB(void *,_sbrk_r (struct _reent *r, ptrdiff_t addr), { return 0; })
+RTEMS_STUB(void *,_sbrk_r (__reent_ptr_t r, ptrdiff_t addr), { return 0; })
 #endif
-RTEMS_STUB(int, _stat_r (struct _reent *r, const char *path, struct stat *buf), { return -1; })
-RTEMS_STUB(_CLOCK_T_, _times_r (struct _reent *r, struct tms *ptms), { return -1; })
-RTEMS_STUB(int, _unlink_r (struct _reent *r, const char *path), { return -1; })
+RTEMS_STUB(int, _stat_r (__reent_ptr_t r, const char *path, struct stat *buf), { return -1; })
+RTEMS_STUB(_CLOCK_T_, _times_r (__reent_ptr_t r, struct tms *ptms), { return -1; })
+RTEMS_STUB(int, _unlink_r (__reent_ptr_t r, const char *path), { return -1; })
 #if !(defined (REENTRANT_SYSCALLS_PROVIDED) || defined (NO_EXEC))
 /* cf. newlib/libc/reent/execr.c */
-RTEMS_STUB(int, _wait_r (struct _reent *r, int *status), { return -1; })
+RTEMS_STUB(int, _wait_r (__reent_ptr_t r, int *status), { return -1; })
 #endif
-RTEMS_STUB(_ssize_t, _write_r (struct _reent *r, int fd, const void *buf, size_t nbytes), { return -1; })
+RTEMS_STUB(_ssize_t, _write_r (__reent_ptr_t r, int fd, const void *buf, size_t nbytes), { return -1; })
 
 
 RTEMS_STUB(int, _execve(const char *path, char * const *argv, char * const *envp), { return -1; })
@@ -189,10 +189,10 @@ RTEMS_STUB(int, issetugid (void), { return 0; })
 #endif
 
 /* stdlib.h */
-RTEMS_STUB(void *, _realloc_r(struct _reent *r, void *p, size_t s), { return 0; })
-RTEMS_STUB(void *, _calloc_r(struct _reent *r, size_t s1, size_t s2), { return 0; })
-RTEMS_STUB(void *, _malloc_r(struct _reent * r, size_t s), { return 0; })
-RTEMS_STUB(void, _free_r(struct _reent *r, void *p), { })
+RTEMS_STUB(void *, _realloc_r(__reent_ptr_t r, void *p, size_t s), { return 0; })
+RTEMS_STUB(void *, _calloc_r(__reent_ptr_t r, size_t s1, size_t s2), { return 0; })
+RTEMS_STUB(void *, _malloc_r(__reent_ptr_t r, size_t s), { return 0; })
+RTEMS_STUB(void, _free_r(__reent_ptr_t r, void *p), { })
 
 /* stubs for functions required by libc/stdlib */
 RTEMS_STUB(void, __assert_func(const char *file, int line, const char *func, const char *failedexpr), { while (1) ;})

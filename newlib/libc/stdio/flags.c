@@ -30,7 +30,7 @@
  */
 
 int
-__sflags (struct _reent *ptr,
+__sflags (__reent_ptr_t ptr,
        register char *mode,
        int *optr)
 {

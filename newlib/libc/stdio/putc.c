@@ -29,7 +29,7 @@ SYNOPSIS
 	int putc(int <[ch]>, FILE *<[fp]>);
 
 	#include <stdio.h>
-	int _putc_r(struct _reent *<[ptr]>, int <[ch]>, FILE *<[fp]>);
+	int _putc_r(__reent_ptr_t <[ptr]>, int <[ch]>, FILE *<[fp]>);
 
 DESCRIPTION
 <<putc>> is a macro, defined in <<stdio.h>>.  <<putc>>
@@ -78,7 +78,7 @@ static char sccsid[] = "%W% (Berkeley) %G%";
 #undef putc
 
 int
-_putc_r (struct _reent *ptr,
+_putc_r (__reent_ptr_t ptr,
        int c,
        register FILE *fp)
 {
@@ -97,7 +97,7 @@ putc (int c,
 {
 #if !defined(PREFER_SIZE_OVER_SPEED) && !defined(__OPTIMIZE_SIZE__)
   int result;
-  struct _reent *reent = _REENT;
+  __reent_ptr_t reent = _REENT;
 
   CHECK_INIT (reent, fp);
   _newlib_flockfile_start (fp);

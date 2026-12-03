@@ -137,30 +137,30 @@ struct timezone;
 #else
 /* Reentrant versions of system calls.  */
 
-extern int _close_r (struct _reent *, int);
-extern int _execve_r (struct _reent *, const char *, char *const *, char *const *);
-extern int _fcntl_r (struct _reent *, int, int, int);
-extern int _fork_r (struct _reent *);
-extern int _fstat_r (struct _reent *, int, struct stat *);
-extern int _getpid_r (struct _reent *);
-extern int _isatty_r (struct _reent *, int);
-extern int _kill_r (struct _reent *, int, int);
-extern int _link_r (struct _reent *, const char *, const char *);
-extern _off_t _lseek_r (struct _reent *, int, _off_t, int);
-extern int _mkdir_r (struct _reent *, const char *, int);
-extern int _open_r (struct _reent *, const char *, int, int);
-extern _ssize_t _read_r (struct _reent *, int, void *, size_t);
-extern int _rename_r (struct _reent *, const char *, const char *);
-extern void *_sbrk_r (struct _reent *, ptrdiff_t);
-extern int _stat_r (struct _reent *, const char *, struct stat *);
-extern _CLOCK_T_ _times_r (struct _reent *, struct tms *);
-extern int _unlink_r (struct _reent *, const char *);
-extern int _wait_r (struct _reent *, int *);
-extern _ssize_t _write_r (struct _reent *, int, const void *, size_t);
-extern int _getentropy_r (struct _reent *, void *, size_t);
+extern int _close_r (__reent_ptr_t, int);
+extern int _execve_r (__reent_ptr_t, const char *, char *const *, char *const *);
+extern int _fcntl_r (__reent_ptr_t, int, int, int);
+extern int _fork_r (__reent_ptr_t);
+extern int _fstat_r (__reent_ptr_t, int, struct stat *);
+extern int _getpid_r (__reent_ptr_t);
+extern int _isatty_r (__reent_ptr_t, int);
+extern int _kill_r (__reent_ptr_t, int, int);
+extern int _link_r (__reent_ptr_t, const char *, const char *);
+extern _off_t _lseek_r (__reent_ptr_t, int, _off_t, int);
+extern int _mkdir_r (__reent_ptr_t, const char *, int);
+extern int _open_r (__reent_ptr_t, const char *, int, int);
+extern _ssize_t _read_r (__reent_ptr_t, int, void *, size_t);
+extern int _rename_r (__reent_ptr_t, const char *, const char *);
+extern void *_sbrk_r (__reent_ptr_t, ptrdiff_t);
+extern int _stat_r (__reent_ptr_t, const char *, struct stat *);
+extern _CLOCK_T_ _times_r (__reent_ptr_t, struct tms *);
+extern int _unlink_r (__reent_ptr_t, const char *);
+extern int _wait_r (__reent_ptr_t, int *);
+extern _ssize_t _write_r (__reent_ptr_t, int, const void *, size_t);
+extern int _getentropy_r (__reent_ptr_t, void *, size_t);
 
 /* This one is not guaranteed to be available on all targets.  */
-extern int _gettimeofday_r (struct _reent *, struct timeval *__tp, void *__tzp);
+extern int _gettimeofday_r (__reent_ptr_t, struct timeval *__tp, void *__tzp);
 
 #ifdef __LARGE64_FILES
 
@@ -170,10 +170,10 @@ extern int _gettimeofday_r (struct _reent *, struct timeval *__tp, void *__tzp);
 #endif
 struct stat64;
 
-extern _off64_t _lseek64_r (struct _reent *, int, _off64_t, int);
-extern int _fstat64_r (struct _reent *, int, struct stat64 *);
-extern int _open64_r (struct _reent *, const char *, int, int);
-extern int _stat64_r (struct _reent *, const char *, struct stat64 *);
+extern _off64_t _lseek64_r (__reent_ptr_t, int, _off64_t, int);
+extern int _fstat64_r (__reent_ptr_t, int, struct stat64 *);
+extern int _open64_r (__reent_ptr_t, const char *, int, int);
+extern int _stat64_r (__reent_ptr_t, const char *, struct stat64 *);
 
 /* Don't pollute namespace if not building newlib. */
 #if defined (__CYGWIN__) && !defined (_LIBC)

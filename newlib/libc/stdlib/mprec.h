@@ -362,32 +362,32 @@ struct _reent ;
 struct FPI;
 double 		ulp (double x);
 double		b2d (_Bigint *a , int *e);
-_Bigint *	Balloc (struct _reent *p, int k);
-void 		Bfree (struct _reent *p, _Bigint *v);
-_Bigint *	multadd (struct _reent *p, _Bigint *, int, int);
-_Bigint *	s2b (struct _reent *, const char*, int, int, __ULong);
-_Bigint	*	i2b (struct _reent *,int);
-_Bigint *	mult (struct _reent *, _Bigint *, _Bigint *);
-_Bigint *	pow5mult (struct _reent *, _Bigint *, int k);
+_Bigint *	Balloc (__reent_ptr_t p, int k);
+void 		Bfree (__reent_ptr_t p, _Bigint *v);
+_Bigint *	multadd (__reent_ptr_t p, _Bigint *, int, int);
+_Bigint *	s2b (__reent_ptr_t, const char*, int, int, __ULong);
+_Bigint	*	i2b (__reent_ptr_t,int);
+_Bigint *	mult (__reent_ptr_t, _Bigint *, _Bigint *);
+_Bigint *	pow5mult (__reent_ptr_t, _Bigint *, int k);
 int 		hi0bits (__ULong);
 int 		lo0bits (__ULong *);
-_Bigint *	d2b (struct _reent *p, double d, int *e, int *bits);
-_Bigint *	lshift (struct _reent *p, _Bigint *b, int k);
+_Bigint *	d2b (__reent_ptr_t p, double d, int *e, int *bits);
+_Bigint *	lshift (__reent_ptr_t p, _Bigint *b, int k);
 int		match (const char**, char*);
-_Bigint *	diff (struct _reent *p, _Bigint *a, _Bigint *b);
+_Bigint *	diff (__reent_ptr_t p, _Bigint *a, _Bigint *b);
 int		cmp (_Bigint *a, _Bigint *b);
-int		gethex (struct _reent *p, const char **sp, const struct FPI *fpi, Long *exp, _Bigint **bp, int sign, locale_t loc);
+int		gethex (__reent_ptr_t p, const char **sp, const struct FPI *fpi, Long *exp, _Bigint **bp, int sign, locale_t loc);
 double		ratio (_Bigint *a, _Bigint *b);
 __ULong		any_on (_Bigint *b, int k);
 void		copybits (__ULong *c, int n, _Bigint *b);
-double		_strtod_l (struct _reent *ptr, const char *__restrict s00,
+double		_strtod_l (__reent_ptr_t ptr, const char *__restrict s00,
 			   char **__restrict se, locale_t loc);
 #if defined (_HAVE_LONG_DOUBLE) && !defined (_LDBL_EQ_DBL)
-int		_strtorx_l (struct _reent *, const char *, char **, int,
+int		_strtorx_l (__reent_ptr_t, const char *, char **, int,
 			    void *, locale_t);
-int		_strtorQ_l (struct _reent *, const char *, char **, int,
+int		_strtorQ_l (__reent_ptr_t, const char *, char **, int,
 			    void *, locale_t);
-int		_strtodg_l (struct _reent *p, const char *s00, char **se,
+int		_strtodg_l (__reent_ptr_t p, const char *s00, char **se,
 			    struct FPI *fpi, Long *exp, __ULong *bits,
 			    locale_t);
 #endif /* _HAVE_LONG_DOUBLE && !_LDBL_EQ_DBL */

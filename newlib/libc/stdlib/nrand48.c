@@ -14,7 +14,7 @@
 #include "rand48.h"
 
 long
-_nrand48_r (struct _reent *r,
+_nrand48_r (__reent_ptr_t r,
        unsigned short xseed[3])
 {
   __dorand48 (r, xseed);

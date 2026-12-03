@@ -64,14 +64,14 @@ table_pcs_convert_from_ucs (void *data,
 }
 
 static void *
-table_pcs_from_ucs_init (struct _reent *rptr,
+table_pcs_from_ucs_init (__reent_ptr_t rptr,
                                 const char *encoding)
 {
   return _iconv_from_ucs_ces_handlers_table.init (rptr, encoding);
 }
 
 static size_t
-table_pcs_from_ucs_close (struct _reent *rptr,
+table_pcs_from_ucs_close (__reent_ptr_t rptr,
                                  void *data)
 {
   return _iconv_from_ucs_ces_handlers_table.close (rptr, data);
@@ -108,14 +108,14 @@ table_pcs_convert_to_ucs (void *data,
 }
 
 static void *
-table_pcs_to_ucs_init (struct _reent *rptr,
+table_pcs_to_ucs_init (__reent_ptr_t rptr,
                               const char *encoding)
 {
   return _iconv_to_ucs_ces_handlers_table.init (rptr, encoding);
 }
 
 static size_t
-table_pcs_to_ucs_close (struct _reent *rptr,
+table_pcs_to_ucs_close (__reent_ptr_t rptr,
                                void *data)
 {
   return _iconv_to_ucs_ces_handlers_table.close (rptr, data);

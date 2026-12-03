@@ -37,7 +37,7 @@
  * canonical_form - canonize 'str'.
  *
  * PARAMETERS:
- *   struct _reent *rptr - reent structure of current thread/process.
+ *   __reent_ptr_t rptr - reent structure of current thread/process.
  *   const char *str    - string to canonize. 
  *
  * DESCRIPTION:
@@ -48,7 +48,7 @@
  *   Returns canonical form of 'str' if success, NULL if failure.
  */
 static const char *
-canonical_form (struct _reent *rptr,
+canonical_form (__reent_ptr_t rptr,
                        const char *str)
 {
   char *p, *p1;
@@ -71,7 +71,7 @@ canonical_form (struct _reent *rptr,
  * find_alias - find encoding name name by it's alias. 
  *
  * PARAMETERS:
- *   struct _reent *rptr - reent structure of current thread/process.
+ *   __reent_ptr_t rptr - reent structure of current thread/process.
  *   const char *alias  - alias by which "official" name should be found.
  *   const char *table  - aliases table.
  *   int len             - aliases table length.
@@ -92,7 +92,7 @@ canonical_form (struct _reent *rptr,
  *   and sets current thread's/process's errno.
  */
 static char *
-find_alias (struct _reent *rptr,
+find_alias (__reent_ptr_t rptr,
                    const char *alias,
                    const char *table,
                    int len)
@@ -133,7 +133,7 @@ search_again:
  * _iconv_resolve_encoding_name - resolves encoding's name by given alias. 
  *
  * PARAMETERS:
- *   struct _reent *rptr - reent structure of current thread/process.
+ *   __reent_ptr_t rptr - reent structure of current thread/process.
  *   const char *ca     - encoding alias to resolve.
  *
  * DESCRIPTION: 
@@ -145,7 +145,7 @@ search_again:
  *   and sets current thread's/process's errno.
  */
 char *
-_iconv_resolve_encoding_name (struct _reent *rptr,
+_iconv_resolve_encoding_name (__reent_ptr_t rptr,
                                      const char *ca)
 {
   char *p = (char *)ca;

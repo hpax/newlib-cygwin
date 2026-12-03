@@ -22,7 +22,7 @@ __LOCK_INIT(static, __setmode_mutex);
 short setmode_fd;
 FILE* setmode_fp;
 
-int setmode_helper(struct _reent *ptr, FILE *f)
+int setmode_helper(__reent_ptr_t ptr, FILE *f)
 {
 	/*
 		We call __sfileno instead of fileno, as the latter tries to lock the filepointer.

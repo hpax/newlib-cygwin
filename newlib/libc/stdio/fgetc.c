@@ -37,11 +37,11 @@ SYNOPSIS
 	int fgetc_unlocked(FILE *<[fp]>);
 
 	#include <stdio.h>
-	int _fgetc_r(struct _reent *<[ptr]>, FILE *<[fp]>);
+	int _fgetc_r(__reent_ptr_t <[ptr]>, FILE *<[fp]>);
 
 	#define _BSD_SOURCE
 	#include <stdio.h>
-	int _fgetc_unlocked_r(struct _reent *<[ptr]>, FILE *<[fp]>);
+	int _fgetc_unlocked_r(__reent_ptr_t <[ptr]>, FILE *<[fp]>);
 
 DESCRIPTION
 Use <<fgetc>> to get the next single character from the file or stream
@@ -85,7 +85,7 @@ Supporting OS subroutines required: <<close>>, <<fstat>>, <<isatty>>,
 #include "local.h"
 
 int
-_fgetc_r (struct _reent * ptr,
+_fgetc_r (__reent_ptr_t ptr,
        FILE * fp)
 {
   int result;
@@ -103,7 +103,7 @@ fgetc (FILE * fp)
 {
 #if !defined(PREFER_SIZE_OVER_SPEED) && !defined(__OPTIMIZE_SIZE__)
   int result;
-  struct _reent *reent = _REENT;
+  __reent_ptr_t reent = _REENT;
 
   CHECK_INIT(reent, fp);
   _newlib_flockfile_start (fp);

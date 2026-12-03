@@ -310,6 +310,12 @@ One feature can be enabled by specifying `--enable-FEATURE=yes' or
      thread-local storage objects are provided for each member of the default
      struct _reent.  For statically linked executables only the objects
      required by the application are linked in.
+     Reentrant function arguments use __reent_ptr_t.  If the C compiler
+     supports zero-sized empty structures, this type is an empty structure
+     and no reentrancy pointer needs to be passed.  Otherwise it remains
+     struct _reent * and the thread-local argument is NULL.  Use _REENT
+     rather than a literal NULL when calling reentrant functions in this
+     configuration.  Libraries and callers must agree on this argument ABI.
      Disabled by default.
 
 `--disable-newlib-fvwrite-in-streamio'

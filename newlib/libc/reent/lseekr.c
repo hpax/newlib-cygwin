@@ -28,7 +28,7 @@ INDEX
 
 SYNOPSIS
 	#include <reent.h>
-	off_t _lseek_r(struct _reent *<[ptr]>,
+	off_t _lseek_r(__reent_ptr_t <[ptr]>,
 		       int <[fd]>, off_t <[pos]>, int <[whence]>);
 
 DESCRIPTION
@@ -38,7 +38,7 @@ DESCRIPTION
 */
 
 _off_t
-_lseek_r (struct _reent *ptr,
+_lseek_r (__reent_ptr_t ptr,
      int fd,
      _off_t pos,
      int whence)

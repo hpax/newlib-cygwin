@@ -56,16 +56,16 @@ SYNOPSIS
         char *asnprintf(char *restrict <[str]>, size_t *restrict <[size]>, const char *restrict <[format]>,
                         ...);
 
-        int _printf_r(struct _reent *<[ptr]>, const char *restrict <[format]>, ...);
-        int _fprintf_r(struct _reent *<[ptr]>, FILE *restrict <[fd]>,
+        int _printf_r(__reent_ptr_t <[ptr]>, const char *restrict <[format]>, ...);
+        int _fprintf_r(__reent_ptr_t <[ptr]>, FILE *restrict <[fd]>,
                        const char *restrict <[format]>, ...);
-        int _sprintf_r(struct _reent *<[ptr]>, char *restrict <[str]>,
+        int _sprintf_r(__reent_ptr_t <[ptr]>, char *restrict <[str]>,
                        const char *restrict <[format]>, ...);
-        int _snprintf_r(struct _reent *<[ptr]>, char *restrict <[str]>, size_t <[size]>,
+        int _snprintf_r(__reent_ptr_t <[ptr]>, char *restrict <[str]>, size_t <[size]>,
                         const char *restrict <[format]>, ...);
-        int _asprintf_r(struct _reent *<[ptr]>, char **restrict <[strp]>,
+        int _asprintf_r(__reent_ptr_t <[ptr]>, char **restrict <[strp]>,
                         const char *restrict <[format]>, ...);
-        char *_asnprintf_r(struct _reent *<[ptr]>, char *restrict <[str]>,
+        char *_asnprintf_r(__reent_ptr_t <[ptr]>, char *restrict <[str]>,
                            size_t *restrict <[size]>, const char *restrict <[format]>, ...);
 
 DESCRIPTION
@@ -575,7 +575,7 @@ Supporting OS subroutines required: <<close>>, <<fstat>>, <<isatty>>,
 #include "local.h"
 
 int
-_sprintf_r (struct _reent *ptr,
+_sprintf_r (__reent_ptr_t ptr,
        char *__restrict str,
        const char *__restrict fmt, ...)
 {
@@ -597,7 +597,7 @@ _sprintf_r (struct _reent *ptr,
 
 #ifdef _NANO_FORMATTED_IO
 int
-_siprintf_r (struct _reent *, char *, const char *, ...)
+_siprintf_r (__reent_ptr_t, char *, const char *, ...)
        _ATTRIBUTE ((__alias__("_sprintf_r")));
 #endif
 

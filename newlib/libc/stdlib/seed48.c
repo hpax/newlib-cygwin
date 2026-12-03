@@ -14,7 +14,7 @@
 #include "rand48.h"
 
 unsigned short *
-_seed48_r (struct _reent *r,
+_seed48_r (__reent_ptr_t r,
        unsigned short xseed[3])
 {
   static unsigned short sseed[3];

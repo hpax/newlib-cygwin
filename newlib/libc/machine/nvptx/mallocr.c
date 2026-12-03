@@ -15,12 +15,12 @@
 
 #include <stdlib.h>
 
-void *_malloc_r (struct _reent *r, size_t n)
+void *_malloc_r (__reent_ptr_t r, size_t n)
 {
   return malloc (n);
 }
 
-void _free_r (struct _reent *r, void *p)
+void _free_r (__reent_ptr_t r, void *p)
 {
   free (p);
 }

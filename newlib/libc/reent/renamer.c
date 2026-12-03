@@ -30,7 +30,7 @@ INDEX
 
 SYNOPSIS
 	#include <reent.h>
-	int _rename_r(struct _reent *<[ptr]>,
+	int _rename_r(__reent_ptr_t <[ptr]>,
 		const char *<[old]>, const char *<[new]>);
 
 DESCRIPTION
@@ -40,7 +40,7 @@ DESCRIPTION
 */
 
 int
-_rename_r (struct _reent *ptr,
+_rename_r (__reent_ptr_t ptr,
      const char *old,
      const char *new)
 {

@@ -37,10 +37,10 @@ SYNOPSIS
 	int fputs_unlocked(const char *restrict <[s]>, FILE *restrict <[fp]>);
 
 	#include <stdio.h>
-	int _fputs_r(struct _reent *<[ptr]>, const char *restrict <[s]>, FILE *restrict <[fp]>);
+	int _fputs_r(__reent_ptr_t <[ptr]>, const char *restrict <[s]>, FILE *restrict <[fp]>);
 
 	#include <stdio.h>
-	int _fputs_unlocked_r(struct _reent *<[ptr]>, const char *restrict <[s]>, FILE *restrict <[fp]>);
+	int _fputs_unlocked_r(__reent_ptr_t <[ptr]>, const char *restrict <[s]>, FILE *restrict <[fp]>);
 
 DESCRIPTION
 <<fputs>> writes the string at <[s]> (but without the trailing null)
@@ -86,7 +86,7 @@ Supporting OS subroutines required: <<close>>, <<fstat>>, <<isatty>>,
  * Write the given string to the given file.
  */
 int
-_fputs_r (struct _reent * ptr,
+_fputs_r (__reent_ptr_t ptr,
        char const *__restrict s,
        FILE *__restrict fp)
 {

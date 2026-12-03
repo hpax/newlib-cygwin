@@ -46,10 +46,10 @@ SYNOPSIS
 	wint_t getwchar_unlocked(void);
 
 	#include <wchar.h>
-	wint_t _getwchar_r(struct _reent *<[reent]>);
+	wint_t _getwchar_r(__reent_ptr_t <[reent]>);
 
 	#include <wchar.h>
-	wint_t _getwchar_unlocked_r(struct _reent *<[reent]>);
+	wint_t _getwchar_unlocked_r(__reent_ptr_t <[reent]>);
 
 DESCRIPTION
 <<getwchar>> function or macro is the wide character equivalent of
@@ -93,7 +93,7 @@ PORTABILITY
 #undef getwchar
 
 wint_t
-_getwchar_r (struct _reent *ptr)
+_getwchar_r (__reent_ptr_t ptr)
 {
   return _fgetwc_r (ptr, stdin);
 }

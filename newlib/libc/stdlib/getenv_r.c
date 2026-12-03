@@ -9,7 +9,7 @@ INDEX
 
 SYNOPSIS
 	#include <stdlib.h>
-	char *_getenv_r(struct _reent *<[reent_ptr]>, const char *<[name]>);
+	char *_getenv_r(__reent_ptr_t <[reent_ptr]>, const char *<[name]>);
 
 DESCRIPTION
 <<_getenv_r>> searches the list of environment variable names and values
@@ -73,7 +73,7 @@ static char ***p_environ = &environ;
  */
 
 char *
-_findenv_r (struct _reent *reent_ptr,
+_findenv_r (__reent_ptr_t reent_ptr,
 	register const char *name,
 	int *offset)
 {
@@ -117,7 +117,7 @@ _findenv_r (struct _reent *reent_ptr,
  */
 
 char *
-_getenv_r (struct _reent *reent_ptr,
+_getenv_r (__reent_ptr_t reent_ptr,
 	const char *name)
 {
   int offset;

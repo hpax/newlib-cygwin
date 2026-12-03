@@ -127,7 +127,7 @@ PORTABILITY
  * Convert a string to an unsigned long integer.
  */
 static unsigned long
-_strtoul_l (struct _reent *rptr, const char *__restrict nptr,
+_strtoul_l (__reent_ptr_t rptr, const char *__restrict nptr,
 	    char **__restrict endptr, int base, locale_t loc)
 {
 	register const unsigned char *s = (const unsigned char *)nptr;
@@ -188,7 +188,7 @@ _strtoul_l (struct _reent *rptr, const char *__restrict nptr,
 }
 
 unsigned long
-_strtoul_r (struct _reent *rptr,
+_strtoul_r (__reent_ptr_t rptr,
 	const char *__restrict nptr,
 	char **__restrict endptr,
 	int base)

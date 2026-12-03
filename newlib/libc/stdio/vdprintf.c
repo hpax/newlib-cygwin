@@ -13,7 +13,7 @@
 #include "local.h"
 
 int
-_vdprintf_r (struct _reent *ptr,
+_vdprintf_r (__reent_ptr_t ptr,
        int fd,
        const char *__restrict format,
        va_list ap)
@@ -34,7 +34,7 @@ _vdprintf_r (struct _reent *ptr,
 
 #ifdef _NANO_FORMATTED_IO
 int
-_vdiprintf_r (struct _reent *, int, const char *, __VALIST)
+_vdiprintf_r (__reent_ptr_t, int, const char *, __VALIST)
        _ATTRIBUTE ((__alias__("_vdprintf_r")));
 #endif
 

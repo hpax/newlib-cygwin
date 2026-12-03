@@ -54,7 +54,7 @@ _Thread_local char _tls_asctime_buf[_REENT_ASCTIME_SIZE];
 char *
 asctime (const struct tm *tim_p)
 {
-  struct _reent *reent = _REENT;
+  __reent_ptr_t reent = _REENT;
 
   _REENT_CHECK_ASCTIME_BUF(reent);
   return asctime_r (tim_p, _REENT_ASCTIME_BUF(reent));

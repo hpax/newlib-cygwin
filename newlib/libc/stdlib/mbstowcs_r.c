@@ -3,7 +3,7 @@
 #include "local.h"
 
 size_t
-_mbstowcs_r (struct _reent *r,
+_mbstowcs_r (__reent_ptr_t r,
         wchar_t       *__restrict pwcs,
         const char    *__restrict s,
         size_t         n,

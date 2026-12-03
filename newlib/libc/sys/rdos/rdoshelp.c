@@ -154,7 +154,7 @@ int __rdos_thread_mutex_unlock (int handle)
 #   Returns....: *
 #
 ##########################################################################*/
-void __init_rdos(struct _reent *reent)
+void __init_rdos(__reent_ptr_t reent)
 {
 	once_section = RdosCreateSection();
 	_REENT_INIT_PTR(reent);

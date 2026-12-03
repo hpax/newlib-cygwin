@@ -114,7 +114,7 @@ mallopt (int p,
    malloc_stats.  */
 
 void
-_mstats_r (struct _reent *ptr,
+_mstats_r (__reent_ptr_t ptr,
 	char *s)
 {
   _REENT_SMALL_CHECK_INIT(ptr);

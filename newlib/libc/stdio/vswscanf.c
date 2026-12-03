@@ -42,7 +42,7 @@ vswscanf (const wchar_t *__restrict str, const wchar_t * __restrict fmt,
 #endif /* !_REENT_ONLY */
 
 int
-_vswscanf_r (struct _reent *ptr, const wchar_t *str, const wchar_t *fmt,
+_vswscanf_r (__reent_ptr_t ptr, const wchar_t *str, const wchar_t *fmt,
 	     va_list ap)
 {
   FILE f;

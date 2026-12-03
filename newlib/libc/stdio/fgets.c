@@ -37,10 +37,10 @@ SYNOPSIS
 	char *fgets_unlocked(char *restrict <[buf]>, int <[n]>, FILE *restrict <[fp]>);
 
         #include <stdio.h>
-	char *_fgets_r(struct _reent *<[ptr]>, char *restrict <[buf]>, int <[n]>, FILE *restrict <[fp]>);
+	char *_fgets_r(__reent_ptr_t <[ptr]>, char *restrict <[buf]>, int <[n]>, FILE *restrict <[fp]>);
 
         #include <stdio.h>
-	char *_fgets_unlocked_r(struct _reent *<[ptr]>, char *restrict <[buf]>, int <[n]>, FILE *restrict <[fp]>);
+	char *_fgets_unlocked_r(__reent_ptr_t <[ptr]>, char *restrict <[buf]>, int <[n]>, FILE *restrict <[fp]>);
 
 DESCRIPTION
 	Reads at most <[n-1]> characters from <[fp]> until a newline
@@ -94,7 +94,7 @@ Supporting OS subroutines required: <<close>>, <<fstat>>, <<isatty>>,
  */
 
 char *
-_fgets_r (struct _reent * ptr,
+_fgets_r (__reent_ptr_t ptr,
        char *__restrict buf,
        int n,
        FILE *__restrict fp)

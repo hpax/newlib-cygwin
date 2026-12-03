@@ -52,7 +52,7 @@ fivesbits[] = {	 0,  3,  5,  7, 10, 12, 14, 17, 19, 21,
 		};
 
 static _Bigint *
-sum (struct _reent *p, _Bigint *a, _Bigint *b)
+sum (__reent_ptr_t p, _Bigint *a, _Bigint *b)
 {
 	_Bigint *c;
 	__ULong carry, *xc, *xa, *xb, *xe, y;
@@ -160,7 +160,7 @@ trailz (_Bigint *b)
 	}
 
 static _Bigint *
-increment (struct _reent *p, _Bigint *b)
+increment (__reent_ptr_t p, _Bigint *b)
 {
 	__ULong *x, *xe;
 	_Bigint *b1;
@@ -245,7 +245,7 @@ all_on (_Bigint *b, int n)
 	}
 
 _Bigint *
-set_ones (struct _reent *p, _Bigint *b, int n)
+set_ones (__reent_ptr_t p, _Bigint *b, int n)
 {
 	int k;
 	__ULong *x, *xe;
@@ -269,7 +269,7 @@ set_ones (struct _reent *p, _Bigint *b, int n)
 	}
 
 static int
-rvOK (struct _reent *p, double d, FPI *fpi, Long *exp, __ULong *bits, int exact,
+rvOK (__reent_ptr_t p, double d, FPI *fpi, Long *exp, __ULong *bits, int exact,
       int rd, int *irv)
 {
 	_Bigint *b;
@@ -413,7 +413,7 @@ mantbits (U d)
 	}
 
 int
-_strtodg_l (struct _reent *p, const char *s00, char **se, FPI *fpi, Long *exp,
+_strtodg_l (__reent_ptr_t p, const char *s00, char **se, FPI *fpi, Long *exp,
 	    __ULong *bits, locale_t loc)
 {
 	int abe, abits, asub;

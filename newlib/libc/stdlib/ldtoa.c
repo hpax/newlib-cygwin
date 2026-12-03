@@ -15,7 +15,7 @@
 /* These are the externally visible entries. */
 /* linux name:  long double _IO_strtold (char *, char **); */
 long double _strtold (char *, char **);
-char *_ldtoa_r (struct _reent *, long double, int, int, int *, int *,
+char *_ldtoa_r (__reent_ptr_t, long double, int, int, int *, int *,
 		char **);
 int _ldcheck (long double *);
 #if 0
@@ -2788,7 +2788,7 @@ _IO_ldtostr (x, string, ndigs, flags, fmt)
 /* This routine will not return more than NDEC+1 digits. */
 
 char *
-_ldtoa_r (struct _reent *ptr, long double d, int mode, int ndigits,
+_ldtoa_r (__reent_ptr_t ptr, long double d, int mode, int ndigits,
 	  int *decpt, int *sign, char **rve)
 {
   unsigned short e[NI];

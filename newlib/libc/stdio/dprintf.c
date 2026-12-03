@@ -22,9 +22,9 @@ SYNOPSIS
 	int dprintf(int <[fd]>, const char *restrict <[format]>, ...);
 	int vdprintf(int <[fd]>, const char *restrict <[format]>,
 			va_list <[ap]>);
-	int _dprintf_r(struct _reent *<[ptr]>, int <[fd]>,
+	int _dprintf_r(__reent_ptr_t <[ptr]>, int <[fd]>,
 			const char *restrict <[format]>, ...);
-	int _vdprintf_r(struct _reent *<[ptr]>, int <[fd]>,
+	int _vdprintf_r(__reent_ptr_t <[ptr]>, int <[fd]>,
 			const char *restrict <[format]>, va_list <[ap]>);
 
 DESCRIPTION
@@ -53,7 +53,7 @@ Supporting OS subroutines required: <<sbrk>>, <<write>>.
 #include "local.h"
 
 int
-_dprintf_r (struct _reent *ptr,
+_dprintf_r (__reent_ptr_t ptr,
        int fd,
        const char *__restrict format, ...)
 {
@@ -68,7 +68,7 @@ _dprintf_r (struct _reent *ptr,
 
 #ifdef _NANO_FORMATTED_IO
 int
-_diprintf_r (struct _reent *, int, const char *, ...)
+_diprintf_r (__reent_ptr_t, int, const char *, ...)
        _ATTRIBUTE ((__alias__("_dprintf_r")));
 #endif
 
@@ -80,7 +80,7 @@ dprintf (int fd,
 {
   va_list ap;
   int n;
-  struct _reent *ptr = _REENT;
+  __reent_ptr_t ptr = _REENT;
 
   _REENT_SMALL_CHECK_INIT (ptr);
   va_start (ap, format);

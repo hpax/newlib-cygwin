@@ -31,7 +31,7 @@ INDEX
 
 SYNOPSIS
 	#include <reent.h>
-	int _open64_r(struct _reent *<[ptr]>,
+	int _open64_r(__reent_ptr_t <[ptr]>,
   		      const char *<[file]>, int <[flags]>, int <[mode]>);
 
 DESCRIPTION
@@ -43,7 +43,7 @@ DESCRIPTION
 
 int
 _open64_r (ptr, file, flags, mode)
-     struct _reent *ptr;
+     __reent_ptr_t ptr;
      const char *file;
      int flags;
      int mode;

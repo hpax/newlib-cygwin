@@ -97,9 +97,9 @@ ULtox(__UShort *L, __ULong *bits, Long exp, int k)
 
  int
 #ifdef KR_headers
-_strtorx_l(p, s, sp, rounding, L, loc) struct _reent *p; const char *s; char **sp; int rounding; void *L; locale_t loc;
+_strtorx_l(p, s, sp, rounding, L, loc) __reent_ptr_t p; const char *s; char **sp; int rounding; void *L; locale_t loc;
 #else
-_strtorx_l(struct _reent *p, const char *s, char **sp, int rounding, void *L,
+_strtorx_l(__reent_ptr_t p, const char *s, char **sp, int rounding, void *L,
 	   locale_t loc)
 #endif
 {

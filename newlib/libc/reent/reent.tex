@@ -23,6 +23,16 @@ has a different name, normally formed by prepending @samp{_} and
 appending @samp{_r}, and takes a pointer to the particular reentrancy
 structure to use.
 
+The argument type is @code{__reent_ptr_t}, normally a typedef for
+@code{struct _reent *}.  With @code{_REENT_THREAD_LOCAL}, state is instead
+stored in dedicated thread-local objects.  If the configured C compiler
+supports zero-sized empty structures, @code{__reent_ptr_t} is such a
+structure, allowing the unused argument to be omitted by the calling
+convention.  Otherwise the type remains a pointer.  Use @code{_REENT} for
+the current context in either configuration, rather than passing a literal
+@code{NULL}.  All callers and platform implementations of reentrant
+functions must use the same configured argument type.
+
 For example, the function @code{fopen} takes two arguments, @var{file}
 and @var{mode}, and uses the global reentrancy structure.  The function
 @code{_fopen_r} takes the arguments, @var{struct_reent}, which is a

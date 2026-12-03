@@ -76,7 +76,7 @@ No supporting OS subroutines are required.
 #include "local.h"
 
 wint_t
-_towctrans_r (struct _reent *r,
+_towctrans_r (__reent_ptr_t r,
 	wint_t c,
 	wctrans_t w)
 {

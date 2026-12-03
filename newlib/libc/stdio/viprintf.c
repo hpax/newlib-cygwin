@@ -56,17 +56,17 @@ SYNOPSIS
 	char *vasniprintf(char *<[str]>, size_t *<[size]>, const char *<[fmt]>,
                           va_list <[list]>);
 
-	int _viprintf_r(struct _reent *<[reent]>, const char *<[fmt]>,
+	int _viprintf_r(__reent_ptr_t <[reent]>, const char *<[fmt]>,
                         va_list <[list]>);
-	int _vfiprintf_r(struct _reent *<[reent]>, FILE *<[fp]>,
+	int _vfiprintf_r(__reent_ptr_t <[reent]>, FILE *<[fp]>,
                         const char *<[fmt]>, va_list <[list]>);
-	int _vsiprintf_r(struct _reent *<[reent]>, char *<[str]>,
+	int _vsiprintf_r(__reent_ptr_t <[reent]>, char *<[str]>,
                         const char *<[fmt]>, va_list <[list]>);
-	int _vsniprintf_r(struct _reent *<[reent]>, char *<[str]>,
+	int _vsniprintf_r(__reent_ptr_t <[reent]>, char *<[str]>,
                           size_t <[size]>, const char *<[fmt]>, va_list <[list]>);
-	int _vasiprintf_r(struct _reent *<[reent]>, char **<[str]>,
+	int _vasiprintf_r(__reent_ptr_t <[reent]>, char **<[str]>,
                           const char *<[fmt]>, va_list <[list]>);
-	char *_vasniprintf_r(struct _reent *<[reent]>, char *<[str]>,
+	char *_vasniprintf_r(__reent_ptr_t <[reent]>, char *<[str]>,
                              size_t *<[size]>, const char *<[fmt]>, va_list <[list]>);
 
 DESCRIPTION
@@ -104,7 +104,7 @@ int
 viprintf (const char *fmt,
        va_list ap)
 {
-  struct _reent *reent = _REENT;
+  __reent_ptr_t reent = _REENT;
 
   _REENT_SMALL_CHECK_INIT (reent);
   return _vfiprintf_r (reent, _stdout_r (reent), fmt, ap);
@@ -113,7 +113,7 @@ viprintf (const char *fmt,
 #endif /* !_REENT_ONLY */
 
 int
-_viprintf_r (struct _reent *ptr,
+_viprintf_r (__reent_ptr_t ptr,
        const char *fmt,
        va_list ap)
 {

@@ -99,17 +99,17 @@ SYNOPSIS
 	char *vasnprintf(char *<[str]>, size_t *<[size]>, const char *<[fmt]>,
                          va_list <[list]>);
 
-	int _vprintf_r(struct _reent *<[reent]>, const char *<[fmt]>,
+	int _vprintf_r(__reent_ptr_t <[reent]>, const char *<[fmt]>,
                         va_list <[list]>);
-	int _vfprintf_r(struct _reent *<[reent]>, FILE *<[fp]>,
+	int _vfprintf_r(__reent_ptr_t <[reent]>, FILE *<[fp]>,
                         const char *<[fmt]>, va_list <[list]>);
-	int _vsprintf_r(struct _reent *<[reent]>, char *<[str]>,
+	int _vsprintf_r(__reent_ptr_t <[reent]>, char *<[str]>,
                         const char *<[fmt]>, va_list <[list]>);
-	int _vasprintf_r(struct _reent *<[reent]>, char **<[str]>,
+	int _vasprintf_r(__reent_ptr_t <[reent]>, char **<[str]>,
                          const char *<[fmt]>, va_list <[list]>);
-	int _vsnprintf_r(struct _reent *<[reent]>, char *<[str]>,
+	int _vsnprintf_r(__reent_ptr_t <[reent]>, char *<[str]>,
                          size_t <[size]>, const char *<[fmt]>, va_list <[list]>);
-	char *_vasnprintf_r(struct _reent *<[reent]>, char *<[str]>,
+	char *_vasnprintf_r(__reent_ptr_t <[reent]>, char *<[str]>,
                             size_t *<[size]>, const char *<[fmt]>, va_list <[list]>);
 
 DESCRIPTION
@@ -172,7 +172,7 @@ static char *rcsid = "$Id$";
    and vfwprintf.  */
 #ifdef STRING_ONLY
 int
-__ssputs_r (struct _reent *ptr,
+__ssputs_r (__reent_ptr_t ptr,
        FILE *fp,
        const char *buf,
        size_t len)
@@ -242,7 +242,7 @@ err:
    char output, but __ssprint_r cannot be discarded because it is used
    by a serial of functions like svfwprintf for wide char output.  */
 int
-__ssprint_r (struct _reent *ptr,
+__ssprint_r (__reent_ptr_t ptr,
        FILE *fp,
        register struct __suio *uio)
 {
@@ -345,7 +345,7 @@ err:
 /* Flush out all the vectors defined by the given uio,
    then reset it so that it can be reused.  */
 int
-__sprint_r (struct _reent *ptr,
+__sprint_r (__reent_ptr_t ptr,
        FILE *fp,
        register struct __suio *uio)
 {
@@ -389,7 +389,7 @@ out:
 }
 
 _NOINLINE_STATIC int
-__sfputc_r (struct _reent *ptr,
+__sfputc_r (__reent_ptr_t ptr,
        int c,
        FILE *fp)
 {
@@ -400,7 +400,7 @@ __sfputc_r (struct _reent *ptr,
 }
 
 int
-__sfputs_r (struct _reent *ptr,
+__sfputs_r (__reent_ptr_t ptr,
        FILE *fp,
        const char *buf,
        size_t len)
@@ -433,7 +433,7 @@ __sfputs_r (struct _reent *ptr,
 }
 #endif /* STRING_ONLY.  */
 
-int _VFPRINTF_R (struct _reent *, FILE *, const char *, va_list);
+int _VFPRINTF_R (__reent_ptr_t, FILE *, const char *, va_list);
 
 #ifndef STRING_ONLY
 int
@@ -465,7 +465,7 @@ vfiprintf (FILE *, const char *, __VALIST)
 #endif
 
 int
-_VFPRINTF_R (struct _reent *data,
+_VFPRINTF_R (__reent_ptr_t data,
        FILE * fp,
        const char *fmt0,
        va_list ap)
@@ -478,7 +478,7 @@ _VFPRINTF_R (struct _reent *data,
   va_list ap_copy;
 
   /* Output function pointer.  */
-  int (*pfunc)(struct _reent *, FILE *, const char *, size_t len);
+  int (*pfunc)(__reent_ptr_t, FILE *, const char *, size_t len);
 
   pfunc = __SPRINT;
 
@@ -653,10 +653,10 @@ error:
 
 #ifdef STRING_ONLY
 int
-_svfiprintf_r (struct _reent *, FILE *, const char *, __VALIST)
+_svfiprintf_r (__reent_ptr_t, FILE *, const char *, __VALIST)
        _ATTRIBUTE ((__alias__("_svfprintf_r")));
 #else
 int
-_vfiprintf_r (struct _reent *, FILE *, const char *, __VALIST)
+_vfiprintf_r (__reent_ptr_t, FILE *, const char *, __VALIST)
        _ATTRIBUTE ((__alias__("_vfprintf_r")));
 #endif

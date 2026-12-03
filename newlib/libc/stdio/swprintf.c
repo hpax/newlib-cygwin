@@ -41,10 +41,10 @@ SYNOPSIS
         int swprintf(wchar_t *__restrict <[str]>, size_t <[size]>,
                      const wchar_t *__restrict <[format]>, ...);
 
-        int _wprintf_r(struct _reent *<[ptr]>, const wchar_t *<[format]>, ...);
-        int _fwprintf_r(struct _reent *<[ptr]>, FILE *<[fd]>,
+        int _wprintf_r(__reent_ptr_t <[ptr]>, const wchar_t *<[format]>, ...);
+        int _fwprintf_r(__reent_ptr_t <[ptr]>, FILE *<[fd]>,
                         const wchar_t *<[format]>, ...);
-        int _swprintf_r(struct _reent *<[ptr]>, wchar_t *<[str]>,
+        int _swprintf_r(__reent_ptr_t <[ptr]>, wchar_t *<[str]>,
                         size_t <[size]>, const wchar_t *<[format]>, ...);
 
 DESCRIPTION
@@ -553,7 +553,7 @@ Supporting OS subroutines required: <<close>>, <<fstat>>, <<isatty>>,
  * a variable set to _REENT.  */
 
 int
-_swprintf_r (struct _reent *ptr,
+_swprintf_r (__reent_ptr_t ptr,
        wchar_t *str,
        size_t size,
        const wchar_t *fmt, ...)
@@ -601,7 +601,7 @@ swprintf (wchar_t *__restrict str,
   int ret;
   va_list ap;
   FILE f;
-  struct _reent *ptr = _REENT;
+  __reent_ptr_t ptr = _REENT;
 
   if (size > INT_MAX / sizeof (wchar_t))
     {

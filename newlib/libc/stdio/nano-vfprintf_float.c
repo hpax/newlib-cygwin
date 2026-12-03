@@ -49,7 +49,7 @@
 #include "vfieeefp.h"
 #include "nano-vfprintf_local.h"
 
-char *__cvt (struct _reent *data, _PRINTF_FLOAT_TYPE value, int ndigits,
+char *__cvt (__reent_ptr_t data, _PRINTF_FLOAT_TYPE value, int ndigits,
 	     int flags, char *sign, int *decpt, int ch, int *length,
 	     char *buf);
 
@@ -65,7 +65,7 @@ int __exponent (char *p0, int exp, int fmtch);
    [aAeEfFgG]; if it is [aA], then the return string lives in BUF,
    otherwise the return value shares the mprec reentrant storage.  */
 char *
-__cvt (struct _reent *data, _PRINTF_FLOAT_TYPE value, int ndigits, int flags,
+__cvt (__reent_ptr_t data, _PRINTF_FLOAT_TYPE value, int ndigits, int flags,
        char *sign, int *decpt, int ch, int *length, char *buf)
 {
   int mode, dsgn;
@@ -162,10 +162,10 @@ __exponent (char *p0, int exp, int fmtch)
 
 /* Decode and print floating point number specified by "eEfgG".  */
 int
-_printf_float (struct _reent *data,
+_printf_float (__reent_ptr_t data,
 	       struct _prt_data_t *pdata,
 	       FILE * fp,
-	       int (*pfunc) (struct _reent *, FILE *, const char *,
+	       int (*pfunc) (__reent_ptr_t, FILE *, const char *,
 			     size_t len), va_list * ap)
 {
 #define _fpvalue (pdata->_double_)

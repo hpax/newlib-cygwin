@@ -198,7 +198,7 @@ __svfscanf (fp, fmt0, ap)
 #endif /* !_REENT_ONLY */
 
 int
-_vfscanf_r (struct _reent *data,
+_vfscanf_r (__reent_ptr_t data,
     register FILE *__restrict fp,
     const char *__restrict fmt,
     va_list ap)
@@ -209,7 +209,7 @@ _vfscanf_r (struct _reent *data,
 
 int
 __svfscanf_r (rptr, fp, fmt0, ap)
-     struct _reent *rptr;
+     __reent_ptr_t rptr;
      register FILE *fp;
      char const *fmt0;
      va_list ap;

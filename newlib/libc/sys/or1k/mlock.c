@@ -44,7 +44,7 @@ extern void or1k_critical_end(uint32_t restore);
 /**
  * Recursive lock of the malloc
  */
-void __malloc_lock(struct _reent *ptr) {
+void __malloc_lock(__reent_ptr_t ptr) {
 	uint32_t restore;
 	uint32_t id;
 
@@ -78,7 +78,7 @@ void __malloc_lock(struct _reent *ptr) {
 	return;
 }
 
-void __malloc_unlock(struct _reent *ptr) {
+void __malloc_unlock(__reent_ptr_t ptr) {
 	// Decrement counter. The lock may be unlocked recursively
 	_or1k_malloc_lock_cnt--;
 

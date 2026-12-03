@@ -34,7 +34,7 @@
 #undef getwc_unlocked
 
 wint_t
-_getwc_unlocked_r (struct _reent *ptr,
+_getwc_unlocked_r (__reent_ptr_t ptr,
 	FILE *fp)
 {
   return _fgetwc_unlocked_r (ptr, fp);

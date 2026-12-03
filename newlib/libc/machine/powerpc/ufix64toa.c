@@ -15,7 +15,7 @@
 #include <reent.h>
 #include "fix64.h"
 
-extern char *_simdldtoa_r (struct _reent *, LONG_DOUBLE_UNION *, int,
+extern char *_simdldtoa_r (__reent_ptr_t, LONG_DOUBLE_UNION *, int,
 			       int, int *, int *, char **);
 
 /*
@@ -25,7 +25,7 @@ extern char *_simdldtoa_r (struct _reent *, LONG_DOUBLE_UNION *, int,
  */
 
 char *
-_ufix64toa_r (struct _reent *rptr,
+_ufix64toa_r (__reent_ptr_t rptr,
 	__uint64_t value,
 	int mode,
 	int ndigits,

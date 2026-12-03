@@ -29,7 +29,7 @@ SYNOPSIS
 
 	char *gets(char *<[buf]>);
 
-	char *_gets_r(struct _reent *<[reent]>, char *<[buf]>);
+	char *_gets_r(__reent_ptr_t <[reent]>, char *<[buf]>);
 
 DESCRIPTION
 	Reads characters from standard input until a newline is found.
@@ -63,7 +63,7 @@ Supporting OS subroutines required: <<close>>, <<fstat>>, <<isatty>>,
 #include "local.h"
 
 char *
-_gets_r (struct _reent *ptr,
+_gets_r (__reent_ptr_t ptr,
        char *buf)
 {
   register int c;

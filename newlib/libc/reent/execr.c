@@ -35,7 +35,7 @@ INDEX
 
 SYNOPSIS
 	#include <reent.h>
-	int _execve_r(struct _reent *<[ptr]>, const char *<[name]>,
+	int _execve_r(__reent_ptr_t <[ptr]>, const char *<[name]>,
                       char *const <[argv]>[], char *const <[env]>[]);
 
 DESCRIPTION
@@ -45,7 +45,7 @@ DESCRIPTION
 */
 
 int
-_execve_r (struct _reent *ptr,
+_execve_r (__reent_ptr_t ptr,
      const char *name,
      char *const argv[],
      char *const env[])
@@ -69,7 +69,7 @@ INDEX
 
 SYNOPSIS
 	#include <reent.h>
-	int _fork_r(struct _reent *<[ptr]>);
+	int _fork_r(__reent_ptr_t <[ptr]>);
 
 DESCRIPTION
 	This is a reentrant version of <<fork>>.  It
@@ -80,7 +80,7 @@ DESCRIPTION
 #ifndef NO_FORK
 
 int
-_fork_r (struct _reent *ptr)
+_fork_r (__reent_ptr_t ptr)
 {
   int ret;
 
@@ -102,7 +102,7 @@ INDEX
 
 SYNOPSIS
 	#include <reent.h>
-	int _wait_r(struct _reent *<[ptr]>, int *<[status]>);
+	int _wait_r(__reent_ptr_t <[ptr]>, int *<[status]>);
 
 DESCRIPTION
 	This is a reentrant version of <<wait>>.  It
@@ -111,7 +111,7 @@ DESCRIPTION
 */
 
 int
-_wait_r (struct _reent *ptr,
+_wait_r (__reent_ptr_t ptr,
      int *status)
 {
   int ret;

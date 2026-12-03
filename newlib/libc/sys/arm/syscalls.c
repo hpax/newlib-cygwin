@@ -56,7 +56,7 @@ register char * stack_ptr asm ("sp");
 
 
 /* following is copied from libc/stdio/local.h to check std streams */
-extern void   __sinit (struct _reent *);
+extern void   __sinit (__reent_ptr_t);
 #define CHECK_INIT(ptr) \
   do						\
     {						\

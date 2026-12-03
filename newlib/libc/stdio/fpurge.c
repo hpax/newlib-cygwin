@@ -18,7 +18,7 @@ SYNOPSIS
 	#include <stdio.h>
 	int fpurge(FILE *<[fp]>);
 
-	int _fpurge_r(struct _reent *<[reent]>, FILE *<[fp]>);
+	int _fpurge_r(__reent_ptr_t <[reent]>, FILE *<[fp]>);
 
 	#include <stdio.h>
 	#include <stdio_ext.h>
@@ -60,7 +60,7 @@ No supporting OS subroutines are required.
 /* Discard I/O from a single file.  */
 
 int
-_fpurge_r (struct _reent *ptr,
+_fpurge_r (__reent_ptr_t ptr,
        register FILE * fp)
 {
   int t;

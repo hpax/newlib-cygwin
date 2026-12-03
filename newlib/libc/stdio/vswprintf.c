@@ -31,7 +31,7 @@ static char sccsid[] = "%W% (Berkeley) %G%";
 #include "local.h"
 
 int
-_vswprintf_r (struct _reent *ptr,
+_vswprintf_r (__reent_ptr_t ptr,
        wchar_t *str,
        size_t size,
        const wchar_t *fmt,

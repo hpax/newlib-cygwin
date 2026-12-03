@@ -29,7 +29,7 @@
 #include "local.h"
 
 int
-_fputc_unlocked_r (struct _reent *ptr,
+_fputc_unlocked_r (__reent_ptr_t ptr,
        int ch,
        FILE * file)
 {
@@ -43,7 +43,7 @@ fputc_unlocked (int ch,
        FILE * file)
 {
 #if !defined(__OPTIMIZE_SIZE__) && !defined(PREFER_SIZE_OVER_SPEED)
-  struct _reent *reent = _REENT;
+  __reent_ptr_t reent = _REENT;
 
   CHECK_INIT(reent, file);
   return _putc_unlocked_r (reent, ch, file);

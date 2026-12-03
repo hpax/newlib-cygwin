@@ -28,7 +28,7 @@ INDEX
 
 SYNOPSIS
 	#include <reent.h>
-	int _close_r(struct _reent *<[ptr]>, int <[fd]>);
+	int _close_r(__reent_ptr_t <[ptr]>, int <[fd]>);
 
 DESCRIPTION
 	This is a reentrant version of <<close>>.  It
@@ -37,7 +37,7 @@ DESCRIPTION
 */
 
 int
-_close_r (struct _reent *ptr, int fd)
+_close_r (__reent_ptr_t ptr, int fd)
 {
   int ret;
 

@@ -97,7 +97,7 @@ _sbrk (int  incr)
 //caddr_t sbrk_loc asm ("sbrk_loc");
 //extern char  end;                    /* Defined by linker.  */
 //
-///*caddr_t _sbrk_r (struct _reent *, size_t) asm ("__sbrk_r");*/
+///*caddr_t _sbrk_r (__reent_ptr_t, size_t) asm ("__sbrk_r");*/
 //
 //
 ///* This symbol can be defined with the --defsym linker option.  */
@@ -107,7 +107,7 @@ _sbrk (int  incr)
 ///* FIXME: We need a semaphore here.  */
 //
 //caddr_t
-//_sbrk_r (struct _reent *r, size_t nbytes)
+//_sbrk_r (__reent_ptr_t r, size_t nbytes)
 //{
 //   extern char  end;			/* Defined by linker.  */
 //   static char *heap_end;		/* Previous end of heap or 0 if none */
@@ -138,7 +138,7 @@ _sbrk (int  incr)
 
 
 //caddr_t
-//_sbrk_r (struct _reent *r, size_t nbytes)
+//_sbrk_r (__reent_ptr_t r, size_t nbytes)
 //{
 //  caddr_t result;
 //

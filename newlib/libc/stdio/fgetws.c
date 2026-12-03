@@ -48,11 +48,11 @@ SYNOPSIS
                         FILE *__restrict <[fp]>);
 
 	#include <wchar.h>
-	wchar_t *_fgetws_r(struct _reent *<[ptr]>, wchar_t *<[ws]>,
+	wchar_t *_fgetws_r(__reent_ptr_t <[ptr]>, wchar_t *<[ws]>,
                            int <[n]>, FILE *<[fp]>);
 
 	#include <wchar.h>
-	wchar_t *_fgetws_unlocked_r(struct _reent *<[ptr]>, wchar_t *<[ws]>,
+	wchar_t *_fgetws_unlocked_r(__reent_ptr_t <[ptr]>, wchar_t *<[ws]>,
                            int <[n]>, FILE *<[fp]>);
 
 DESCRIPTION
@@ -99,7 +99,7 @@ PORTABILITY
 #endif
 
 wchar_t *
-_fgetws_r (struct _reent *ptr,
+_fgetws_r (__reent_ptr_t ptr,
 	wchar_t * ws,
 	int n,
 	FILE * fp)
@@ -176,7 +176,7 @@ fgetws (wchar_t *__restrict ws,
 	int n,
 	FILE *__restrict fp)
 {
-  struct _reent *reent = _REENT;
+  __reent_ptr_t reent = _REENT;
 
   CHECK_INIT (reent, fp);
   return _fgetws_r (reent, ws, n, fp);

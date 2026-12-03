@@ -29,7 +29,7 @@ iprintf (const char *fmt, ...)
 {
   int ret;
   va_list ap;
-  struct _reent *ptr = _REENT;
+  __reent_ptr_t ptr = _REENT;
 
   _REENT_SMALL_CHECK_INIT (ptr);
   va_start (ap, fmt);
@@ -41,7 +41,7 @@ iprintf (const char *fmt, ...)
 #endif /* ! _REENT_ONLY */
 
 int
-_iprintf_r (struct _reent *ptr,
+_iprintf_r (__reent_ptr_t ptr,
        const char *fmt, ...)
 {
   int ret;

@@ -166,13 +166,13 @@ struct __sFILE {
   /* operations */
   void *	_cookie;	/* cookie passed to io functions */
 
-  _READ_WRITE_RETURN_TYPE (*_read) (struct _reent *, void *,
+  _READ_WRITE_RETURN_TYPE (*_read) (__reent_ptr_t, void *,
 					   char *, _READ_WRITE_BUFSIZE_TYPE);
-  _READ_WRITE_RETURN_TYPE (*_write) (struct _reent *, void *,
+  _READ_WRITE_RETURN_TYPE (*_write) (__reent_ptr_t, void *,
 					    const char *,
 					    _READ_WRITE_BUFSIZE_TYPE);
-  _fpos_t (*_seek) (struct _reent *, void *, _fpos_t, int);
-  int (*_close) (struct _reent *, void *);
+  _fpos_t (*_seek) (__reent_ptr_t, void *, _fpos_t, int);
+  int (*_close) (__reent_ptr_t, void *);
 
   /* separate buffer for long sequences of ungetc() */
   struct __sbuf _ub;	/* ungetc buffer */
@@ -233,13 +233,13 @@ struct __sFILE64 {
   /* operations */
   void *	_cookie;	/* cookie passed to io functions */
 
-  _READ_WRITE_RETURN_TYPE (*_read) (struct _reent *, void *,
+  _READ_WRITE_RETURN_TYPE (*_read) (__reent_ptr_t, void *,
 					   char *, _READ_WRITE_BUFSIZE_TYPE);
-  _READ_WRITE_RETURN_TYPE (*_write) (struct _reent *, void *,
+  _READ_WRITE_RETURN_TYPE (*_write) (__reent_ptr_t, void *,
 					    const char *,
 					    _READ_WRITE_BUFSIZE_TYPE);
-  _fpos_t (*_seek) (struct _reent *, void *, _fpos_t, int);
-  int (*_close) (struct _reent *, void *);
+  _fpos_t (*_seek) (__reent_ptr_t, void *, _fpos_t, int);
+  int (*_close) (__reent_ptr_t, void *);
 
   /* separate buffer for long sequences of ungetc() */
   struct __sbuf _ub;	/* ungetc buffer */
@@ -258,7 +258,7 @@ struct __sFILE64 {
   int   _flags2;        /* for future use */
 
   _off64_t _offset;     /* current lseek offset */
-  _fpos64_t (*_seek64) (struct _reent *, void *, _fpos64_t, int);
+  _fpos64_t (*_seek64) (__reent_ptr_t, void *, _fpos64_t, int);
 
 #ifndef __SINGLE_THREAD__
   _flock_t _lock;	/* for thread-safety locking */
@@ -399,7 +399,7 @@ struct _reent
 
   struct _mprec *_mp;
 
-  void (*__cleanup) (struct _reent *);
+  void (*__cleanup) (__reent_ptr_t);
 
   int _gamma_signgam;
 
@@ -598,7 +598,7 @@ struct _reent
   int _reserved_0;
 #endif
 
-  void (*__cleanup) (struct _reent *);
+  void (*__cleanup) (__reent_ptr_t);
 
   /* used by mprec routines */
   struct _Bigint *_result;
@@ -850,7 +850,7 @@ extern _Thread_local char *_tls_cvtbuf;
 #define _REENT_CVTBUF(_ptr) (_tls_cvtbuf)
 extern _Thread_local int _tls_cvtlen;
 #define _REENT_CVTLEN(_ptr) (_tls_cvtlen)
-extern _Thread_local void (*_tls_cleanup)(struct _reent *);
+extern _Thread_local void (*_tls_cleanup)(__reent_ptr_t);
 #define _REENT_CLEANUP(_ptr) (_tls_cleanup)
 extern _Thread_local char _tls_emergency[_REENT_EMERGENCY_SIZE];
 #define _REENT_EMERGENCY(_ptr) (_tls_emergency)
@@ -927,9 +927,9 @@ extern struct _atexit __atexit0; /* one guaranteed table, required by ANSI */
 
 extern void (*__stdio_exit_handler) (void);
 
-void _reclaim_reent (struct _reent *);
+void _reclaim_reent (__reent_ptr_t);
 
-extern int _fwalk_sglue (struct _reent *, int (*)(struct _reent *, __FILE *),
+extern int _fwalk_sglue (__reent_ptr_t, int (*)(__reent_ptr_t, __FILE *),
 			 struct _glue *);
 
 #ifdef __cplusplus

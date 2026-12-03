@@ -17,7 +17,7 @@ static char __tzname_dst[TZNAME_MAX + 2];
 static char *prev_tzenv = NULL;
 
 void
-_tzset_unlocked_r (struct _reent *reent_ptr)
+_tzset_unlocked_r (__reent_ptr_t reent_ptr)
 {
   char *tzenv;
   unsigned short hh, mm, ss, m, w, d;
@@ -265,7 +265,7 @@ _tzset_unlocked_r (struct _reent *reent_ptr)
 }
 
 void
-_tzset_r (struct _reent *reent_ptr)
+_tzset_r (__reent_ptr_t reent_ptr)
 {
   TZ_LOCK;
   _tzset_unlocked_r (reent_ptr);

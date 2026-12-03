@@ -28,7 +28,7 @@ int errno;
 #endif
 
 void
-_reclaim_reent (struct _reent *ptr)
+_reclaim_reent (__reent_ptr_t ptr)
 {
 #ifndef _REENT_THREAD_LOCAL
   if (ptr != _impure_ptr)

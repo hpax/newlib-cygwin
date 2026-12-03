@@ -26,6 +26,9 @@
 #include <sys/config.h>
 #include <machine/_types.h>
 
+struct _reent;
+typedef struct _reent *__reent_ptr_t;
+
 #ifndef __machine_blkcnt_t_defined
 typedef long __blkcnt_t;
 #endif

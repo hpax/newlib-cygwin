@@ -57,11 +57,11 @@ SYNOPSIS
 
 	#include <stdio.h>
 	#include <wchar.h>
-	wint_t _fgetwc_r(struct _reent *<[ptr]>, FILE *<[fp]>);
+	wint_t _fgetwc_r(__reent_ptr_t <[ptr]>, FILE *<[fp]>);
 
 	#include <stdio.h>
 	#include <wchar.h>
-	wint_t _fgetwc_unlocked_r(struct _reent *<[ptr]>, FILE *<[fp]>);
+	wint_t _fgetwc_unlocked_r(__reent_ptr_t <[ptr]>, FILE *<[fp]>);
 
 	#include <stdio.h>
 	#include <wchar.h>
@@ -74,11 +74,11 @@ SYNOPSIS
 
 	#include <stdio.h>
 	#include <wchar.h>
-	wint_t _getwc_r(struct _reent *<[ptr]>, FILE *<[fp]>);
+	wint_t _getwc_r(__reent_ptr_t <[ptr]>, FILE *<[fp]>);
 
 	#include <stdio.h>
 	#include <wchar.h>
-	wint_t _getwc_unlocked_r(struct _reent *<[ptr]>, FILE *<[fp]>);
+	wint_t _getwc_unlocked_r(__reent_ptr_t <[ptr]>, FILE *<[fp]>);
 
 DESCRIPTION
 Use <<fgetwc>> to get the next wide character from the file or stream
@@ -125,7 +125,7 @@ PORTABILITY
 #include "local.h"
 
 wint_t
-__fgetwc (struct _reent *ptr,
+__fgetwc (__reent_ptr_t ptr,
 	register FILE *fp)
 {
   wchar_t wc;
@@ -171,7 +171,7 @@ __fgetwc (struct _reent *ptr,
 }
 
 wint_t
-_fgetwc_r (struct _reent *ptr,
+_fgetwc_r (__reent_ptr_t ptr,
 	register FILE *fp)
 {
   wint_t r;
@@ -188,7 +188,7 @@ _fgetwc_r (struct _reent *ptr,
 wint_t
 fgetwc (FILE *fp)
 {
-  struct _reent *reent = _REENT;
+  __reent_ptr_t reent = _REENT;
 
   CHECK_INIT(reent, fp);
   return _fgetwc_r (reent, fp);

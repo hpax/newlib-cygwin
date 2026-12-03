@@ -14,7 +14,7 @@
 #include "local.h"
 
 char *
-_asniprintf_r (struct _reent *ptr,
+_asniprintf_r (__reent_ptr_t ptr,
        char *buf,
        size_t *lenp,
        const char *fmt, ...)
@@ -69,7 +69,7 @@ asniprintf (char *buf,
   va_list ap;
   FILE f;
   size_t len = *lenp;
-  struct _reent *ptr = _REENT;
+  __reent_ptr_t ptr = _REENT;
 
   if (buf && len)
     {

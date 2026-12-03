@@ -29,7 +29,7 @@ int
 vscanf (const char *fmt,
        va_list ap)
 {
-  struct _reent *reent = _REENT;
+  __reent_ptr_t reent = _REENT;
 
   _REENT_SMALL_CHECK_INIT (reent);
   return __svfscanf_r (reent, _stdin_r (reent), fmt, ap);
@@ -43,7 +43,7 @@ viscanf (const char *, __VALIST) _ATTRIBUTE ((__alias__("vscanf")));
 #endif /* !_REENT_ONLY */
 
 int
-_vscanf_r (struct _reent *ptr,
+_vscanf_r (__reent_ptr_t ptr,
        const char *__restrict fmt,
        va_list ap)
 {
@@ -53,6 +53,6 @@ _vscanf_r (struct _reent *ptr,
 
 #ifdef _NANO_FORMATTED_IO
 int
-_viscanf_r (struct _reent *, const char *, __VALIST)
+_viscanf_r (__reent_ptr_t, const char *, __VALIST)
        _ATTRIBUTE ((__alias__("_vscanf_r")));
 #endif

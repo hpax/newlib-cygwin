@@ -88,7 +88,7 @@
 # define MAXEXPLEN		7
 # define DEFPREC		6
 
-extern char *_dtoa_r (struct _reent *, double, int,
+extern char *_dtoa_r (__reent_ptr_t, double, int,
 			      int, int *, int *, char **);
 
 # define _DTOA_R _dtoa_r
@@ -210,25 +210,25 @@ struct _prt_data_t
 };
 
 extern int
-_printf_common (struct _reent *data,
+_printf_common (__reent_ptr_t data,
 		struct _prt_data_t *pdata,
 		int *realsz,
 		FILE *fp,
-		int (*pfunc)(struct _reent *, FILE *,
+		int (*pfunc)(__reent_ptr_t, FILE *,
 			     const char *, size_t len));
 
 extern int
-_printf_i (struct _reent *data, struct _prt_data_t *pdata, FILE *fp,
-	   int (*pfunc)(struct _reent *, FILE *, const char *, size_t len),
+_printf_i (__reent_ptr_t data, struct _prt_data_t *pdata, FILE *fp,
+	   int (*pfunc)(__reent_ptr_t, FILE *, const char *, size_t len),
 	   va_list *ap);
 
 /* Make _printf_float weak symbol, so it won't be linked in if target program
    does not need it.  */
 extern int
-_printf_float (struct _reent *data,
+_printf_float (__reent_ptr_t data,
 	       struct _prt_data_t *pdata,
 	       FILE *fp,
-	       int (*pfunc)(struct _reent *, FILE *,
+	       int (*pfunc)(__reent_ptr_t, FILE *,
 			    const char *, size_t len),
 	       va_list *ap) _ATTRIBUTE((__weak__));
 #endif

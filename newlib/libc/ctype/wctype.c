@@ -76,7 +76,7 @@ No supporting OS subroutines are required.
 #include "local.h"
 
 wctype_t
-_wctype_r (struct _reent *r,
+_wctype_r (__reent_ptr_t r,
 	const char *c)
 {
   switch (*c)

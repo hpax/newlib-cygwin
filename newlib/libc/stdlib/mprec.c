@@ -99,7 +99,7 @@ _Thread_local struct _Bigint **_tls_mp_freelist;
 */
 
 _Bigint *
-Balloc (struct _reent *ptr, int k)
+Balloc (__reent_ptr_t ptr, int k)
 {
   int x;
   _Bigint *rv ;
@@ -138,7 +138,7 @@ Balloc (struct _reent *ptr, int k)
 }
 
 void
-Bfree (struct _reent *ptr, _Bigint * v)
+Bfree (__reent_ptr_t ptr, _Bigint * v)
 {
   _REENT_CHECK_MP(ptr);
   if (v)
@@ -149,7 +149,7 @@ Bfree (struct _reent *ptr, _Bigint * v)
 }
 
 _Bigint *
-multadd (struct _reent *ptr,
+multadd (__reent_ptr_t ptr,
 	_Bigint * b,
 	int m,
 	int a)
@@ -195,7 +195,7 @@ multadd (struct _reent *ptr,
 }
 
 _Bigint *
-s2b (struct _reent * ptr,
+s2b (__reent_ptr_t ptr,
 	const char *s,
 	int nd0,
 	int nd,
@@ -318,7 +318,7 @@ lo0bits (__ULong *y)
 }
 
 _Bigint *
-i2b (struct _reent * ptr, int i)
+i2b (__reent_ptr_t ptr, int i)
 {
   _Bigint *b;
 
@@ -329,7 +329,7 @@ i2b (struct _reent * ptr, int i)
 }
 
 _Bigint *
-mult (struct _reent * ptr, _Bigint * a, _Bigint * b)
+mult (__reent_ptr_t ptr, _Bigint * a, _Bigint * b)
 {
   _Bigint *c;
   int k, wa, wb, wc;
@@ -421,7 +421,7 @@ mult (struct _reent * ptr, _Bigint * a, _Bigint * b)
 }
 
 _Bigint *
-pow5mult (struct _reent * ptr, _Bigint * b, int k)
+pow5mult (__reent_ptr_t ptr, _Bigint * b, int k)
 {
   _Bigint *b1, *p5, *p51;
   int i;
@@ -460,7 +460,7 @@ pow5mult (struct _reent * ptr, _Bigint * b, int k)
 }
 
 _Bigint *
-lshift (struct _reent * ptr, _Bigint * b, int k)
+lshift (__reent_ptr_t ptr, _Bigint * b, int k)
 {
   int i, k1, n, n1;
   _Bigint *b1;
@@ -550,7 +550,7 @@ cmp (_Bigint * a, _Bigint * b)
 }
 
 _Bigint *
-diff (struct _reent * ptr,
+diff (__reent_ptr_t ptr,
 	_Bigint * a, _Bigint * b)
 {
   _Bigint *c;
@@ -756,7 +756,7 @@ ret_d:
 }
 
 _Bigint *
-d2b (struct _reent * ptr,
+d2b (__reent_ptr_t ptr,
 	double _d,
 	int *e,
 	int *bits)

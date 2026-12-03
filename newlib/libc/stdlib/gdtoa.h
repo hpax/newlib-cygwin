@@ -106,19 +106,19 @@ typedef struct _Bigint Bigint;
 extern "C" {
 #endif
 
-extern char* __dtoa  ANSI((struct _reent *ptr,
+extern char* __dtoa  ANSI((__reent_ptr_t ptr,
 			double d, int mode, int ndigits, int *decpt,
 			int *sign, char **rve));
-extern char* __gdtoa ANSI((struct _reent *ptr,
+extern char* __gdtoa ANSI((__reent_ptr_t ptr,
 			FPI *fpi, int be, ULong *bits, int *kindp,
 			int mode, int ndigits, int *decpt, char **rve));
-extern void __freedtoa ANSI((struct _reent *, char*));
+extern void __freedtoa ANSI((__reent_ptr_t, char*));
 extern float  strtof ANSI((CONST char *, char **));
 extern double strtod ANSI((CONST char *, char **));
 extern int __strtodg ANSI((CONST char*, char**, FPI*, Long*, ULong*));
 char	*__hdtoa(double, const char *, int, int *, int *, char **);
 char	*__hldtoa(long double, const char *, int, int *, int *, char **);
-char	*__ldtoa(struct _reent *ptr,
+char	*__ldtoa(__reent_ptr_t ptr,
 		 long double *, int, int, int *, int *, char **);
 
 PROTO_NORMAL(__dtoa);

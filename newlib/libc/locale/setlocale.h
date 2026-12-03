@@ -47,7 +47,7 @@ __BEGIN_DECLS
 struct lc_collate_T
 {
   wchar_t	 win_locale[ENCODING_LEN + 1];
-  int	       (*mbtowc) (struct _reent *, wchar_t *, const char *, size_t,
+  int	       (*mbtowc) (__reent_ptr_t, wchar_t *, const char *, size_t,
 			  mbstate_t *);
   char		 codeset[ENCODING_LEN + 1];
 };
@@ -187,9 +187,9 @@ struct __locale_t
   char			 locale_string[_LC_LAST
 				       * (ENCODING_LEN + 1/*"/"*/ + 1)];
 #endif
-  int			(*wctomb) (struct _reent *, char *, wchar_t,
+  int			(*wctomb) (__reent_ptr_t, char *, wchar_t,
 				   mbstate_t *);
-  int			(*mbtowc) (struct _reent *, wchar_t *,
+  int			(*mbtowc) (__reent_ptr_t, wchar_t *,
 				   const char *, size_t, mbstate_t *);
   int			 cjk_lang;
   char			*ctype_ptr;
@@ -206,12 +206,12 @@ struct __locale_t
 #ifdef _MB_CAPABLE
 char *__currentlocale (struct __locale_t *, char *);
 extern char *__loadlocale (struct __locale_t *, int, char *);
-extern const char *__get_locale_env(struct _reent *, int);
+extern const char *__get_locale_env(__reent_ptr_t, int);
 #endif /* _MB_CAPABLE */
 
 extern struct lconv *__localeconv_l (struct __locale_t *locale);
 
-extern size_t _wcsnrtombs_l (struct _reent *, char *, const wchar_t **,
+extern size_t _wcsnrtombs_l (__reent_ptr_t, char *, const wchar_t **,
 			     size_t, size_t, mbstate_t *, struct __locale_t *);
 
 /* In POSIX terms the global locale is the process-wide locale.  Use this
@@ -225,7 +225,7 @@ __get_global_locale ()
 
 /* Per REENT locale.  This is newlib-internal. */
 _ELIDABLE_INLINE struct __locale_t *
-__get_locale_r (struct _reent *r)
+__get_locale_r (__reent_ptr_t r)
 {
 #ifdef __HAVE_LOCALE_INFO__
   return _REENT_LOCALE(r);

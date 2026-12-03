@@ -38,7 +38,7 @@ INDEX
 SYNOPSIS
 	#include <reent.h>
 	#include <time.h>
-	int _gettimeofday_r(struct _reent *<[ptr]>,
+	int _gettimeofday_r(__reent_ptr_t <[ptr]>,
 		struct timeval *<[ptimeval]>,
 		void *<[ptimezone]>);
 
@@ -52,7 +52,7 @@ DESCRIPTION
 */
 
 int
-_gettimeofday_r (struct _reent *ptr,
+_gettimeofday_r (__reent_ptr_t ptr,
      struct timeval *ptimeval,
      void *ptimezone)
 {

@@ -10,7 +10,7 @@ INDEX
 SYNOPSIS
 	#include <stdio.h>
 	int fsetpos64(FILE *<[fp]>, const _fpos64_t *<[pos]>);
-	int _fsetpos64_r(struct _reent *<[ptr]>, FILE *<[fp]>, 
+	int _fsetpos64_r(__reent_ptr_t <[ptr]>, FILE *<[fp]>,
 	                 const _fpos64_t *<[pos]>);
 
 DESCRIPTION
@@ -41,7 +41,7 @@ Supporting OS subroutines required: <<close>>, <<fstat>>, <<isatty>>,
 #ifdef __LARGE64_FILES
 
 int
-_fsetpos64_r (struct _reent *ptr,
+_fsetpos64_r (__reent_ptr_t ptr,
 	FILE * iop,
 	const _fpos64_t * pos)
 {

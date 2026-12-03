@@ -62,7 +62,7 @@ PORTABILITY
 #include <_ansi.h>
 
 __int16_t
-_atosfix16_r (struct _reent *reent,
+_atosfix16_r (__reent_ptr_t reent,
 	const char *s)
 {
   return _strtosfix16_r (reent, s, NULL);

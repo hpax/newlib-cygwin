@@ -101,7 +101,7 @@ static euc_cs_desc_t euc_kr_cs_desc [] =
 
 #if defined (ICONV_FROM_UCS_CES_EUC)
 static void *
-euc_from_ucs_init (struct _reent *rptr,
+euc_from_ucs_init (__reent_ptr_t rptr,
                           const char *encoding)
 {
   int i;
@@ -164,7 +164,7 @@ error1:
 }
 
 static size_t
-euc_from_ucs_close (struct _reent *rptr,
+euc_from_ucs_close (__reent_ptr_t rptr,
                            void *data)
 {
   int i;
@@ -258,7 +258,7 @@ euc_convert_from_ucs (void *data,
 
 #if defined (ICONV_TO_UCS_CES_EUC)
 static void *
-euc_to_ucs_init (struct _reent *rptr,
+euc_to_ucs_init (__reent_ptr_t rptr,
                         const char *encoding)
 {
   int i;
@@ -321,7 +321,7 @@ error1:
 }
 
 static size_t
-euc_to_ucs_close (struct _reent *rptr,
+euc_to_ucs_close (__reent_ptr_t rptr,
                          void *data)
 {
   int i;

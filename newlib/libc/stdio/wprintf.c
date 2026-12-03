@@ -24,7 +24,7 @@
 #include "local.h"
 
 int
-_wprintf_r (struct _reent *ptr,
+_wprintf_r (__reent_ptr_t ptr,
        const wchar_t *fmt, ...)
 {
   int ret;
@@ -44,7 +44,7 @@ wprintf (const wchar_t *__restrict fmt, ...)
 {
   int ret;
   va_list ap;
-  struct _reent *ptr = _REENT;
+  __reent_ptr_t ptr = _REENT;
 
   _REENT_SMALL_CHECK_INIT (ptr);
   va_start (ap, fmt);

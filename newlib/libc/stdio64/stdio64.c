@@ -26,7 +26,7 @@
 
 #ifdef __LARGE64_FILES
 _fpos64_t
-__sseek64 (struct _reent *ptr,
+__sseek64 (__reent_ptr_t ptr,
        void *cookie,
        _fpos64_t offset,
        int whence)
@@ -46,7 +46,7 @@ __sseek64 (struct _reent *ptr,
 }
 
 _READ_WRITE_RETURN_TYPE
-__swrite64 (struct _reent *ptr,
+__swrite64 (__reent_ptr_t ptr,
        void *cookie,
        char const *buf,
        _READ_WRITE_BUFSIZE_TYPE n)

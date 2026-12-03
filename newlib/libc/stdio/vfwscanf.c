@@ -41,11 +41,11 @@ SYNOPSIS
 	int vswscanf(const wchar_t *__restrict <[str]>,
                      const wchar_t *__restrict <[fmt]>, va_list <[list]>);
 
-	int _vwscanf(struct _reent *<[reent]>, const wchar_t *<[fmt]>,
+	int _vwscanf(__reent_ptr_t <[reent]>, const wchar_t *<[fmt]>,
                        va_list <[list]>);
-	int _vfwscanf(struct _reent *<[reent]>, FILE *<[fp]>,
+	int _vfwscanf(__reent_ptr_t <[reent]>, FILE *<[fp]>,
                       const wchar_t *<[fmt]>, va_list <[list]>);
-	int _vswscanf(struct _reent *<[reent]>, const wchar_t *<[str]>,
+	int _vswscanf(__reent_ptr_t <[reent]>, const wchar_t *<[str]>,
                        const wchar_t *<[fmt]>, va_list <[list]>);
 
 DESCRIPTION
@@ -230,7 +230,7 @@ VFWSCANF (register FILE *__restrict fp,
        const wchar_t *__restrict fmt,
        va_list ap)
 {
-  struct _reent *reent = _REENT;
+  __reent_ptr_t reent = _REENT;
 
   CHECK_INIT(reent, fp);
   return __SVFWSCANF_R (reent, fp, fmt, ap);
@@ -247,7 +247,7 @@ __SVFWSCANF (register FILE *fp,
 #endif /* !_REENT_ONLY */
 
 int
-_VFWSCANF_R (struct _reent *data,
+_VFWSCANF_R (__reent_ptr_t data,
        register FILE *fp,
        const wchar_t *fmt,
        va_list ap)
@@ -262,7 +262,7 @@ _VFWSCANF_R (struct _reent *data,
  * regular ungetwc which will drag in file I/O items we don't need.
  * So, we create our own trimmed-down version.  */
 static wint_t
-_sungetwc_r (struct _reent *data,
+_sungetwc_r (__reent_ptr_t data,
 	wint_t wc,
 	register FILE *fp)
 {
@@ -284,10 +284,10 @@ _sungetwc_r (struct _reent *data,
   return wc;
 }
 
-extern int __ssrefill_r (struct _reent *ptr, register FILE * fp);
+extern int __ssrefill_r (__reent_ptr_t ptr, register FILE * fp);
 
 static size_t
-_sfgetwc_r (struct _reent * ptr,
+_sfgetwc_r (__reent_ptr_t ptr,
        FILE * fp)
 {
   wchar_t wc;
@@ -302,7 +302,7 @@ _sfgetwc_r (struct _reent * ptr,
 #endif /* STRING_ONLY */
 
 int
-__SVFWSCANF_R (struct _reent *rptr,
+__SVFWSCANF_R (__reent_ptr_t rptr,
        register FILE *fp,
        wchar_t const *fmt0,
        va_list ap)
@@ -327,7 +327,7 @@ __SVFWSCANF_R (struct _reent *rptr,
 
   mbstate_t mbs;                /* value to keep track of multibyte state */
 
-  #define CCFN_PARAMS	(struct _reent *, const wchar_t *, wchar_t **, int)
+  #define CCFN_PARAMS	(__reent_ptr_t, const wchar_t *, wchar_t **, int)
   unsigned long (*ccfn)CCFN_PARAMS=0;	/* conversion function (wcstol/wcstoul) */
   wchar_t buf[BUF];		/* buffer for numeric conversions */
   const wchar_t *ccls;          /* character class start */

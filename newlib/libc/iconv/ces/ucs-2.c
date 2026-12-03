@@ -50,7 +50,7 @@
 #define UCS_2LE "ucs_2le"
 
 static void *
-ucs_2_init (struct _reent *rptr,
+ucs_2_init (__reent_ptr_t rptr,
                    const char *encoding)
 {
   int *data;
@@ -67,7 +67,7 @@ ucs_2_init (struct _reent *rptr,
 }
 
 static size_t
-ucs_2_close (struct _reent *rptr,
+ucs_2_close (__reent_ptr_t rptr,
                     void *data)
 {
   _free_r (rptr, data);

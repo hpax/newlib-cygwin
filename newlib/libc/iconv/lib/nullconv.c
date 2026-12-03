@@ -36,7 +36,7 @@ static int null_conversion_dummy_data;
 
 
 static void *
-null_conversion_open (struct _reent *rptr,
+null_conversion_open (__reent_ptr_t rptr,
                              const char *to,
                              const char *from)
 {
@@ -45,7 +45,7 @@ null_conversion_open (struct _reent *rptr,
 
 
 static size_t
-null_conversion_close (struct _reent *rptr,
+null_conversion_close (__reent_ptr_t rptr,
                               void *data)
 {
   return 0;
@@ -53,7 +53,7 @@ null_conversion_close (struct _reent *rptr,
 
 
 static size_t
-null_conversion_convert (struct _reent *rptr,
+null_conversion_convert (__reent_ptr_t rptr,
                      void *data,
                      const unsigned char **inbuf,
                      size_t *inbytesleft,

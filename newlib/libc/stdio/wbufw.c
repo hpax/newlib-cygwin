@@ -34,7 +34,7 @@ static char sccsid[] = "%W% (Berkeley) %G%";
  */
 
 int
-__swbufw_r (struct _reent *ptr,
+__swbufw_r (__reent_ptr_t ptr,
        register int c,
        register FILE *fp)
 {

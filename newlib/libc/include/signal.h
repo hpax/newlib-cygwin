@@ -3,6 +3,7 @@
 
 #include "_ansi.h"
 #include <sys/cdefs.h>
+#include <sys/_types.h>
 #include <sys/signal.h>
 
 _BEGIN_STD_C
@@ -19,10 +20,8 @@ typedef _sig_func_ptr sighandler_t;	/* glibc naming */
 #define SIG_IGN ((_sig_func_ptr)1)	/* Ignore action */
 #define SIG_ERR ((_sig_func_ptr)-1)	/* Error return */
 
-struct _reent;
-
-_sig_func_ptr _signal_r (struct _reent *, int, _sig_func_ptr);
-int	_raise_r (struct _reent *, int);
+_sig_func_ptr _signal_r (__reent_ptr_t, int, _sig_func_ptr);
+int	_raise_r (__reent_ptr_t, int);
 
 #ifndef _REENT_ONLY
 _sig_func_ptr signal (int, _sig_func_ptr);

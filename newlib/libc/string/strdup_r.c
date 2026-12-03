@@ -3,7 +3,7 @@
 #include <string.h>
 
 char *
-_strdup_r (struct _reent *reent_ptr,
+_strdup_r (__reent_ptr_t reent_ptr,
         const char   *str)
 {
   size_t len = strlen (str) + 1;

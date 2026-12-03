@@ -28,7 +28,7 @@ INDEX
 
 SYNOPSIS
 	#include <reent.h>
-	int _getentropy_r(struct _reent *<[ptr]>,
+	int _getentropy_r(__reent_ptr_t <[ptr]>,
 		          void *<[buf]>, size_t <[buflen]>);
 
 DESCRIPTION
@@ -38,7 +38,7 @@ DESCRIPTION
 */
 
 int
-_getentropy_r (struct _reent *ptr,
+_getentropy_r (__reent_ptr_t ptr,
      void *buf,
      size_t buflen)
 {

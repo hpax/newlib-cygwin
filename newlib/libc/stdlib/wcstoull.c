@@ -140,7 +140,7 @@ PORTABILITY
  * Convert a wide string to an unsigned long long integer.
  */
 unsigned long long
-_wcstoull_l (struct _reent *rptr, const wchar_t *nptr, wchar_t **endptr,
+_wcstoull_l (__reent_ptr_t rptr, const wchar_t *nptr, wchar_t **endptr,
 	     int base, locale_t loc)
 {
 	register const wchar_t *s = nptr;
@@ -205,7 +205,7 @@ _wcstoull_l (struct _reent *rptr, const wchar_t *nptr, wchar_t **endptr,
 }
 
 unsigned long long
-_wcstoull_r (struct _reent *rptr,
+_wcstoull_r (__reent_ptr_t rptr,
 	const wchar_t *nptr,
 	wchar_t **endptr,
 	int base)

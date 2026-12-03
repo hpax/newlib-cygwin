@@ -40,7 +40,7 @@ THIS SOFTWARE.
 bitstob(ptr, bits, nbits, bbits) ULong *bits;
 struct _reent ptr, int nbits; int *bbits;
 #else
-bitstob(struct _reent *ptr, ULong *bits, int nbits, int *bbits)
+bitstob(__reent_ptr_t ptr, ULong *bits, int nbits, int *bbits)
 #endif
 {
 	int i, k;
@@ -119,10 +119,10 @@ bitstob(struct _reent *ptr, ULong *bits, int nbits, int *bbits)
 gdtoa
 #ifdef KR_headers
 	(ptr, fpi, be, bits, kindp, mode, ndigits, decpt, rve)
-	struct _reent *ptr, FPI *fpi; int be; ULong *bits;
+	__reent_ptr_t ptr, FPI *fpi; int be; ULong *bits;
 	int *kindp, mode, ndigits, *decpt; char **rve;
 #else
-	(struct _reent *ptr, FPI *fpi, int be, ULong *bits, int *kindp,
+	(__reent_ptr_t ptr, FPI *fpi, int be, ULong *bits, int *kindp,
 	 int mode, int ndigits, int *decpt, char **rve)
 #endif
 {

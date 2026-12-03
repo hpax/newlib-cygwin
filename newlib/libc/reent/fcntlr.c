@@ -30,7 +30,7 @@ INDEX
 
 SYNOPSIS
 	#include <reent.h>
-	int _fcntl_r(struct _reent *<[ptr]>,
+	int _fcntl_r(__reent_ptr_t <[ptr]>,
 		     int <[fd]>, int <[cmd]>, <[arg]>);
 
 DESCRIPTION
@@ -40,7 +40,7 @@ DESCRIPTION
 */
 
 int
-_fcntl_r (struct _reent *ptr,
+_fcntl_r (__reent_ptr_t ptr,
      int fd,
      int cmd,
      int arg)

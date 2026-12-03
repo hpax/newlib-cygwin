@@ -35,7 +35,7 @@ File pointer or <<NULL>>, as for <<fopen>>.
 extern int __sflags ();
 
 FILE *
-_fdopen64_r (struct _reent *ptr,
+_fdopen64_r (__reent_ptr_t ptr,
 	int fd,
 	const char *mode)
 {

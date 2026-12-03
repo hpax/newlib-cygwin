@@ -27,7 +27,7 @@ INDEX
 SYNOPSIS
 	#include <stdio.h>
 	FILE *fdopen(int <[fd]>, const char *<[mode]>);
-	FILE *_fdopen_r(struct _reent *<[reent]>,
+	FILE *_fdopen_r(__reent_ptr_t <[reent]>,
                         int <[fd]>, const char *<[mode]>);
 
 DESCRIPTION
@@ -53,7 +53,7 @@ PORTABILITY
 #include <_syslist.h>
 
 FILE *
-_fdopen_r (struct _reent *ptr,
+_fdopen_r (__reent_ptr_t ptr,
        int fd,
        const char *mode)
 {

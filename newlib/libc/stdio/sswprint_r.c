@@ -7,11 +7,11 @@
 #include <wchar.h>
 #include "fvwrite.h"
 
-extern int __ssputs_r (struct _reent *ptr, FILE *fp, const char *buf,
+extern int __ssputs_r (__reent_ptr_t ptr, FILE *fp, const char *buf,
 		       size_t len);
 
 int
-__sswprint_r (struct _reent *ptr,
+__sswprint_r (__reent_ptr_t ptr,
 	FILE *fp,
 	register struct __suio *uio)
 {

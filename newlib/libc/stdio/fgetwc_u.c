@@ -30,7 +30,7 @@
 #include "local.h"
 
 wint_t
-_fgetwc_unlocked_r (struct _reent *ptr,
+_fgetwc_unlocked_r (__reent_ptr_t ptr,
 	register FILE *fp)
 {
   if (ORIENT(fp, 1) != 1)
@@ -41,7 +41,7 @@ _fgetwc_unlocked_r (struct _reent *ptr,
 wint_t
 fgetwc_unlocked (FILE *fp)
 {
-  struct _reent *reent = _REENT;
+  __reent_ptr_t reent = _REENT;
 
   CHECK_INIT(reent, fp);
   return _fgetwc_unlocked_r (reent, fp);

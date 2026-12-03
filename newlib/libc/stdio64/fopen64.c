@@ -62,7 +62,7 @@ static char sccsid[] = "%W% (Berkeley) %G%";
 #ifdef __LARGE64_FILES
 
 FILE *
-_fopen64_r (struct _reent *ptr,
+_fopen64_r (__reent_ptr_t ptr,
 	const char *file,
 	const char *mode)
 {

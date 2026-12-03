@@ -14,7 +14,7 @@
 #include "rand48.h"
 
 void
-_srand48_r (struct _reent *r,
+_srand48_r (__reent_ptr_t r,
        long seed)
 {
   _REENT_CHECK_RAND48(r);

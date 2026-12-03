@@ -69,7 +69,7 @@ sbrk (ptrdiff_t nbytes)
 }
 
 void
-__malloc_lock (struct _reent *reent)
+__malloc_lock (__reent_ptr_t reent)
 {
   void *id = reent;
 
@@ -104,7 +104,7 @@ __malloc_lock (struct _reent *reent)
 }
 
 void
-__malloc_unlock (struct _reent *reent)
+__malloc_unlock (__reent_ptr_t reent)
 {
   void *id = reent;
 

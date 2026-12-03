@@ -45,7 +45,7 @@ ANSI C requires <<localtime>>.
 struct tm *
 localtime (const time_t * tim_p)
 {
-  struct _reent *reent = _REENT;
+  __reent_ptr_t reent = _REENT;
 
   _REENT_CHECK_TM(reent);
   return localtime_r (tim_p, (struct tm *)_REENT_TM(reent));

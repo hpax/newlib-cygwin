@@ -28,7 +28,7 @@ SYNOPSIS
 	#include <stdio.h>
 	int remove(char *<[filename]>);
 
-	int _remove_r(struct _reent *<[reent]>, char *<[filename]>);
+	int _remove_r(__reent_ptr_t <[reent]>, char *<[filename]>);
 
 DESCRIPTION
 Use <<remove>> to dissolve the association between a particular
@@ -59,7 +59,7 @@ Supporting OS subroutine required: <<unlink>>.
 #include <stdio.h>
 
 int
-_remove_r (struct _reent *ptr,
+_remove_r (__reent_ptr_t ptr,
        const char *filename)
 {
   if (_unlink_r (ptr, filename) == -1)

@@ -32,7 +32,7 @@ INDEX
 
 SYNOPSIS
 	#include <reent.h>
-	int _isatty_r(struct _reent *<[ptr]>,
+	int _isatty_r(__reent_ptr_t <[ptr]>,
 		     int <[fd]>);
 
 DESCRIPTION
@@ -42,7 +42,7 @@ DESCRIPTION
 */
 
 int
-_isatty_r (struct _reent *ptr, int fd)
+_isatty_r (__reent_ptr_t ptr, int fd)
 {
   int ret;
 

@@ -21,9 +21,9 @@ SYNOPSIS
 	#include <stdarg.h>
 	int diprintf(int <[fd]>, const char *<[format]>, ...);
 	int vdiprintf(int <[fd]>, const char *<[format]>, va_list <[ap]>);
-	int _diprintf_r(struct _reent *<[ptr]>, int <[fd]>,
+	int _diprintf_r(__reent_ptr_t <[ptr]>, int <[fd]>,
 			const char *<[format]>, ...);
-	int _vdiprintf_r(struct _reent *<[ptr]>, int <[fd]>,
+	int _vdiprintf_r(__reent_ptr_t <[ptr]>, int <[fd]>,
 			const char *<[format]>, va_list <[ap]>);
 
 DESCRIPTION
@@ -49,7 +49,7 @@ Supporting OS subroutines required: <<sbrk>>, <<write>>.
 #include <stdarg.h>
 
 int
-_diprintf_r (struct _reent *ptr,
+_diprintf_r (__reent_ptr_t ptr,
        int fd,
        const char *format, ...)
 {

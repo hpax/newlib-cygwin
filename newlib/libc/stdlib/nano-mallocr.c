@@ -56,8 +56,8 @@
 #include <sys/config.h>
 #include <reent.h>
 
-#define RARG struct _reent *reent_ptr,
-#define RONEARG struct _reent *reent_ptr
+#define RARG __reent_ptr_t reent_ptr,
+#define RONEARG __reent_ptr_t reent_ptr
 #define RCALL reent_ptr,
 #define RONECALL reent_ptr
 

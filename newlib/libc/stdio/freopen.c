@@ -28,7 +28,7 @@ SYNOPSIS
 	#include <stdio.h>
 	FILE *freopen(const char *restrict <[file]>, const char *restrict <[mode]>,
 		      FILE *restrict <[fp]>);
-	FILE *_freopen_r(struct _reent *<[ptr]>, const char *restrict <[file]>,
+	FILE *_freopen_r(__reent_ptr_t <[ptr]>, const char *restrict <[file]>,
 		      const char *restrict <[mode]>, FILE *restrict <[fp]>);
 
 DESCRIPTION
@@ -75,7 +75,7 @@ Supporting OS subroutines required: <<close>>, <<fstat>>, <<isatty>>,
  */
 
 FILE *
-_freopen_r (struct _reent *ptr,
+_freopen_r (__reent_ptr_t ptr,
        const char *__restrict file,
        const char *__restrict mode,
        register FILE *__restrict fp)

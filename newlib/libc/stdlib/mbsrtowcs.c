@@ -8,7 +8,7 @@
 #include <errno.h>
 
 size_t
-_mbsrtowcs_r (struct _reent *r,
+_mbsrtowcs_r (__reent_ptr_t r,
 	wchar_t *dst,
 	const char **src,
 	size_t len,

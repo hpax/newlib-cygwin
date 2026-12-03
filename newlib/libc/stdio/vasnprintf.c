@@ -14,7 +14,7 @@
 #include "local.h"
 
 char *
-_vasnprintf_r (struct _reent *ptr,
+_vasnprintf_r (__reent_ptr_t ptr,
        char *buf,
        size_t *lenp,
        const char *fmt,
@@ -58,7 +58,7 @@ _vasnprintf_r (struct _reent *ptr,
 
 #ifdef _NANO_FORMATTED_IO
 char *
-_vasniprintf_r (struct _reent*, char *, size_t *,
+_vasniprintf_r (__reent_ptr_t, char *, size_t *,
 			const char *, __VALIST)
        _ATTRIBUTE ((__alias__("_vasnprintf_r")));
 #endif

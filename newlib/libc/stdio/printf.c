@@ -23,7 +23,7 @@
 #include "local.h"
 
 int
-_printf_r (struct _reent *ptr,
+_printf_r (__reent_ptr_t ptr,
        const char *__restrict fmt, ...)
 {
   int ret;
@@ -38,7 +38,7 @@ _printf_r (struct _reent *ptr,
 
 #ifdef _NANO_FORMATTED_IO
 int
-_iprintf_r (struct _reent *, const char *, ...)
+_iprintf_r (__reent_ptr_t, const char *, ...)
        _ATTRIBUTE ((__alias__("_printf_r")));
 #endif
 
@@ -49,7 +49,7 @@ printf (const char *__restrict fmt, ...)
 {
   int ret;
   va_list ap;
-  struct _reent *ptr = _REENT;
+  __reent_ptr_t ptr = _REENT;
 
   _REENT_SMALL_CHECK_INIT (ptr);
   va_start (ap, fmt);

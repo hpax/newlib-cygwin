@@ -33,7 +33,7 @@
 #undef getwc
 
 wint_t
-_getwc_r (struct _reent *ptr,
+_getwc_r (__reent_ptr_t ptr,
 	FILE *fp)
 {
   return _fgetwc_r (ptr, fp);

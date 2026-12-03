@@ -26,7 +26,7 @@ typedef struct hsa_kernel_dispatch_packet_s {
   hsa_signal_t completion_signal;
 } hsa_kernel_dispatch_packet_t;
 
-struct _reent *
+__reent_ptr_t
 __getreent (void)
 {
   /* Place the reent data at the top of the stack allocation.  */

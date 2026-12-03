@@ -25,7 +25,7 @@
 #include "local.h"
 
 int
-_asiprintf_r (struct _reent *ptr,
+_asiprintf_r (__reent_ptr_t ptr,
        char **strp,
        const char *fmt, ...)
 {

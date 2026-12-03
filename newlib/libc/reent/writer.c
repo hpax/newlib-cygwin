@@ -28,7 +28,7 @@ INDEX
 
 SYNOPSIS
 	#include <reent.h>
-	_ssize_t _write_r(struct _reent *<[ptr]>,
+	_ssize_t _write_r(__reent_ptr_t <[ptr]>,
 		          int <[fd]>, const void *<[buf]>, size_t <[cnt]>);
 
 DESCRIPTION
@@ -38,7 +38,7 @@ DESCRIPTION
 */
 
 _ssize_t
-_write_r (struct _reent *ptr,
+_write_r (__reent_ptr_t ptr,
      int fd,
      const void *buf,
      size_t cnt)

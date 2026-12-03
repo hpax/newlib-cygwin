@@ -49,14 +49,14 @@ iconv_close (iconv_t);
 #endif
 
 iconv_t
-_iconv_open_r (struct _reent *, const char *, const char *);
+_iconv_open_r (__reent_ptr_t, const char *, const char *);
 
 size_t
-_iconv_r (struct _reent *, iconv_t, const char **,
+_iconv_r (__reent_ptr_t, iconv_t, const char **,
                   size_t *, char **, size_t *);
 
 int
-_iconv_close_r (struct _reent *, iconv_t);
+_iconv_close_r (__reent_ptr_t, iconv_t);
 
 _END_STD_C
 

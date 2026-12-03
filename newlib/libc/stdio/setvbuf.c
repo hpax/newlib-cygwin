@@ -94,7 +94,7 @@ setvbuf (register FILE * fp,
        register size_t size)
 {
   int ret = 0;
-  struct _reent *reent = _REENT;
+  __reent_ptr_t reent = _REENT;
   size_t iosize;
   int ttyflag;
 

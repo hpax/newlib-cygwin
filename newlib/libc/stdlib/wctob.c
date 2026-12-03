@@ -8,7 +8,7 @@
 int
 wctob (wint_t wc)
 {
-  struct _reent *reent;
+  __reent_ptr_t reent;
   mbstate_t mbs;
   unsigned char pmb[MB_LEN_MAX];
 

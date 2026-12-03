@@ -28,7 +28,7 @@ scanf(const char *__restrict fmt, ...)
 {
   int ret;
   va_list ap;
-  struct _reent *reent = _REENT;
+  __reent_ptr_t reent = _REENT;
 
   _REENT_SMALL_CHECK_INIT (reent);
   va_start (ap, fmt);
@@ -46,7 +46,7 @@ iscanf (const char *, ...)
 #endif /* !_REENT_ONLY */
 
 int
-_scanf_r(struct _reent *ptr, const char *__restrict fmt, ...)
+_scanf_r(__reent_ptr_t ptr, const char *__restrict fmt, ...)
 {
   int ret;
   va_list ap;
@@ -60,6 +60,6 @@ _scanf_r(struct _reent *ptr, const char *__restrict fmt, ...)
 
 #ifdef _NANO_FORMATTED_IO
 int
-_iscanf_r (struct _reent *, const char *, ...)
+_iscanf_r (__reent_ptr_t, const char *, ...)
        _ATTRIBUTE ((__alias__("_scanf_r")));
 #endif

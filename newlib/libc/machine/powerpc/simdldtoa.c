@@ -15,7 +15,7 @@
 /* These are the externally visible entries. */
 /* linux name:  long double _IO_strtold (char *, char **); */
 void _simdstrtold (char *, char **, LONG_DOUBLE_UNION *);
-char * _simdldtoa_r (struct _reent *, LONG_DOUBLE_UNION *, int, int, int *, int *, char **);
+char * _simdldtoa_r (__reent_ptr_t, LONG_DOUBLE_UNION *, int, int, int *, int *, char **);
 
  /* Number of 16 bit words in external x type format */
  #define NE 10
@@ -2700,7 +2700,7 @@ if (fmt == 'E')
 /* This routine will not return more than NDEC+1 digits. */
 
 char *
-_simdldtoa_r (struct _reent *ptr, LONG_DOUBLE_UNION *d, int mode, int ndigits, int *decpt, 
+_simdldtoa_r (__reent_ptr_t ptr, LONG_DOUBLE_UNION *d, int mode, int ndigits, int *decpt,
           int *sign, char **rve)
 {
 unsigned short e[NI];

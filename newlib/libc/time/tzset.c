@@ -10,7 +10,7 @@ INDEX
 SYNOPSIS
 	#include <time.h>
 	void tzset(void);
-	void _tzset_r (struct _reent *<[reent_ptr]>);
+	void _tzset_r (__reent_ptr_t <[reent_ptr]>);
 
 DESCRIPTION
 <<tzset>> examines the <[TZ]> environment variable and sets up the three

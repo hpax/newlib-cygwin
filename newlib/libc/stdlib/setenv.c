@@ -22,7 +22,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-extern int _unsetenv_r (struct _reent *, const char *);
+extern int _unsetenv_r (__reent_ptr_t, const char *);
 
 /*
  * setenv --

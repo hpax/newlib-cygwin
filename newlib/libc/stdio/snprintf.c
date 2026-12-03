@@ -26,7 +26,7 @@
 #include "local.h"
 
 int
-_snprintf_r (struct _reent *ptr,
+_snprintf_r (__reent_ptr_t ptr,
        char *__restrict str,
        size_t size,
        const char *__restrict fmt, ...)
@@ -57,7 +57,7 @@ _snprintf_r (struct _reent *ptr,
 
 #ifdef _NANO_FORMATTED_IO
 int
-_sniprintf_r (struct _reent *, char *, size_t, const char *, ...)
+_sniprintf_r (__reent_ptr_t, char *, size_t, const char *, ...)
        _ATTRIBUTE ((__alias__("_snprintf_r")));
 #endif
 
@@ -71,7 +71,7 @@ snprintf (char *__restrict str,
   int ret;
   va_list ap;
   FILE f;
-  struct _reent *ptr = _REENT;
+  __reent_ptr_t ptr = _REENT;
 
   if (size > INT_MAX)
     {

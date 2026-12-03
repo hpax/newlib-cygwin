@@ -60,7 +60,7 @@ char *
 strsignal (int signal)
 {
   char *buffer;
-  struct _reent *ptr;
+  __reent_ptr_t ptr;
 
   ptr = _REENT;
 

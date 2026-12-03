@@ -11,7 +11,7 @@
  * then reset it so that it can be reused.
  */
 int
-__sprint_r (struct _reent *ptr,
+__sprint_r (__reent_ptr_t ptr,
        FILE *fp,
        register struct __suio *uio)
 {

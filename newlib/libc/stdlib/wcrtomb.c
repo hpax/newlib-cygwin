@@ -11,7 +11,7 @@ _Thread_local _mbstate_t _tls_wcrtomb_state;
 #endif
 
 size_t
-_wcrtomb_r (struct _reent *ptr,
+_wcrtomb_r (__reent_ptr_t ptr,
 	char *s,
 	wchar_t wc,
 	mbstate_t *ps)
@@ -52,7 +52,7 @@ wcrtomb (char *__restrict s,
   return _wcrtomb_r (_REENT, s, wc, ps);
 #else
   int retval = 0;
-  struct _reent *reent = _REENT;
+  __reent_ptr_t reent = _REENT;
   char buf[10];
 
 #ifdef _MB_CAPABLE

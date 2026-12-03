@@ -41,7 +41,7 @@ tmpfile (void)
 {
   int ret;
   FILE* fp;
-  struct _reent *ptr = _REENT;
+  __reent_ptr_t ptr = _REENT;
 
   CHECK_INIT(ptr);
 

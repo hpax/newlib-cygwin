@@ -47,7 +47,7 @@ vasiprintf (char **, const char *, __VALIST)
 #endif /* !_REENT_ONLY */
 
 int
-_vasprintf_r (struct _reent *ptr,
+_vasprintf_r (__reent_ptr_t ptr,
        char **strp,
        const char *fmt,
        va_list ap)
@@ -71,6 +71,6 @@ _vasprintf_r (struct _reent *ptr,
 
 #ifdef _NANO_FORMATTED_IO
 int
-_vasiprintf_r (struct _reent *, char **, const char *, __VALIST)
+_vasiprintf_r (__reent_ptr_t, char **, const char *, __VALIST)
        _ATTRIBUTE ((__alias__("_vasprintf_r")));
 #endif

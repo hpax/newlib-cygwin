@@ -37,7 +37,7 @@ extern char **environ;
 static char ***p_environ = &environ;
 
 /* _findenv_r is defined in getenv_r.c.  */
-extern char *_findenv_r (struct _reent *, const char *, int *);
+extern char *_findenv_r (__reent_ptr_t, const char *, int *);
 
 /*
  * _setenv_r --
@@ -48,7 +48,7 @@ extern char *_findenv_r (struct _reent *, const char *, int *);
  */
 
 int
-_setenv_r (struct _reent *reent_ptr,
+_setenv_r (__reent_ptr_t reent_ptr,
 	const char *name,
 	const char *value,
 	int rewrite)
@@ -131,7 +131,7 @@ _setenv_r (struct _reent *reent_ptr,
  *	Delete environmental variable "name".
  */
 int
-_unsetenv_r (struct _reent *reent_ptr,
+_unsetenv_r (__reent_ptr_t reent_ptr,
         const char *name)
 {
   register char **P;

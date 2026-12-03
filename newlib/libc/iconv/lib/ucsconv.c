@@ -45,7 +45,7 @@ find_encoding_name (const char *searchee,
  */
 
 static void *
-ucs_based_conversion_open (struct _reent *rptr,
+ucs_based_conversion_open (__reent_ptr_t rptr,
                                   const char *to,
                                   const char *from)
 {
@@ -122,7 +122,7 @@ error:
 
 
 static size_t
-ucs_based_conversion_close (struct _reent *rptr,
+ucs_based_conversion_close (__reent_ptr_t rptr,
                                    void *data)
 {
   iconv_ucs_conversion_t *uc;
@@ -142,7 +142,7 @@ ucs_based_conversion_close (struct _reent *rptr,
 
 
 static size_t
-ucs_based_conversion_convert (struct _reent *rptr,
+ucs_based_conversion_convert (__reent_ptr_t rptr,
                  void *data,
                  const unsigned char **inbuf,
                  size_t *inbytesleft,

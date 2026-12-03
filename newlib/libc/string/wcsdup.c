@@ -12,7 +12,7 @@ SYNOPSIS
 	wchar_t *wcsdup(const wchar_t *<[str]>);
 
 	#include <wchar.h>
-	wchar_t *_wcsdup_r(struct _reent *<[ptr]>, const wchar_t *<[str]>);
+	wchar_t *_wcsdup_r(__reent_ptr_t <[ptr]>, const wchar_t *<[str]>);
 
 DESCRIPTION
 	<<wcsdup>> allocates a new wide character string using <<malloc>>,
@@ -36,7 +36,7 @@ QUICKREF
 #include <wchar.h>
 
 wchar_t *
-_wcsdup_r (struct _reent *p, const wchar_t *str)
+_wcsdup_r (__reent_ptr_t p, const wchar_t *str)
 {
   size_t len = wcslen (str) + 1;
   wchar_t *copy = _malloc_r (p, len * sizeof (wchar_t));

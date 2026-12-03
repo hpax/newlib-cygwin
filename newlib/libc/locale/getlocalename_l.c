@@ -51,7 +51,7 @@ PORTABILITY
 #include "setlocale.h"
 
 const char *
-_getlocalename_l_r (struct _reent *ptr, int category, struct __locale_t *locobj)
+_getlocalename_l_r (__reent_ptr_t ptr, int category, struct __locale_t *locobj)
 {
   if (category < LC_ALL || category > LC_MESSAGES)
     return NULL;

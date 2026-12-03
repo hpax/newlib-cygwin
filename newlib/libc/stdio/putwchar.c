@@ -45,10 +45,10 @@ SYNOPSIS
 	wint_t putwchar_unlocked(wchar_t <[wc]>);
 
 	#include <wchar.h>
-	wint_t _putwchar_r(struct _reent *<[reent]>, wchar_t <[wc]>);
+	wint_t _putwchar_r(__reent_ptr_t <[reent]>, wchar_t <[wc]>);
 
 	#include <wchar.h>
-	wint_t _putwchar_unlocked_r(struct _reent *<[reent]>, wchar_t <[wc]>);
+	wint_t _putwchar_unlocked_r(__reent_ptr_t <[reent]>, wchar_t <[wc]>);
 
 DESCRIPTION
 The <<putwchar>> function or macro is the wide-character equivalent of
@@ -87,7 +87,7 @@ PORTABILITY
 #undef putwchar
 
 wint_t
-_putwchar_r (struct _reent *ptr,
+_putwchar_r (__reent_ptr_t ptr,
 	wchar_t wc)
 {
   return _fputwc_r (ptr, wc, stdout);

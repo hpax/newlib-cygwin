@@ -24,7 +24,7 @@ uint32_t _or1k_heap_start = (uint32_t) &end;
 uint32_t _or1k_heap_end;
 
 void *
-_sbrk_r (struct _reent * reent, ptrdiff_t incr)
+_sbrk_r (__reent_ptr_t reent, ptrdiff_t incr)
 {
 	uint32_t	prev_heap_end;
 

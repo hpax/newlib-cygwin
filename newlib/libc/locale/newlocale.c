@@ -83,7 +83,7 @@ PORTABILITY
 			 | LC_NUMERIC_MASK | LC_TIME_MASK | LC_MESSAGES_MASK)
 
 struct __locale_t *
-_newlocale_r (struct _reent *p, int category_mask, const char *locale,
+_newlocale_r (__reent_ptr_t p, int category_mask, const char *locale,
 	      struct __locale_t *base)
 {
 #ifndef _MB_CAPABLE

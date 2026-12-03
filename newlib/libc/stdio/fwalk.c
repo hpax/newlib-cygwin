@@ -27,7 +27,7 @@ static char sccsid[] = "%W% (Berkeley) %G%";
 #include <errno.h>
 
 int
-_fwalk_sglue (struct _reent *ptr, int (*func) (struct _reent *, FILE *),
+_fwalk_sglue (__reent_ptr_t ptr, int (*func) (__reent_ptr_t, FILE *),
     struct _glue *g)
 {
   FILE *fp;

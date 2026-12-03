@@ -45,7 +45,7 @@
  * _iconv_nls_construct_filename -- constructs full file name. 
  *
  * PARAMETERS:
- *   struct _reent *rptr - reent structure of current thread/process.  
+ *   __reent_ptr_t rptr - reent structure of current thread/process.
  *   const char *file   - the name of file.
  *   const char *dir    - the name of subdirectory;
  *   const char *ext    - file extension.
@@ -59,7 +59,7 @@
  *   and sets current thread's/process's errno.
  */
 const char *
-_iconv_nls_construct_filename (struct _reent *rptr,
+_iconv_nls_construct_filename (__reent_ptr_t rptr,
                                       const char *file,
                                       const char *dir,
                                       const char *ext)
@@ -163,7 +163,7 @@ _iconv_nls_is_stateful (iconv_t cd,
  *    Same as _iconv_r.
  */
 size_t
-_iconv_nls_conv (struct _reent *rptr,
+_iconv_nls_conv (__reent_ptr_t rptr,
                         iconv_t cd,
                         const char **inbuf,
                         size_t *inbytesleft,
@@ -253,7 +253,7 @@ _iconv_nls_set_state (iconv_t cd,
 
 /* Same as iconv_open() but don't perform name resolving */
 static iconv_t
-iconv_open1 (struct _reent *rptr,
+iconv_open1 (__reent_ptr_t rptr,
                      const char *to,
                      const char *from)
 {
@@ -293,7 +293,7 @@ iconv_open1 (struct _reent *rptr,
  * _iconv_nls_open - open iconv descriptors for NLS.
  *
  * PARAMETERS:
- *     struct _reent *rptr - process's reent structure;
+ *     __reent_ptr_t rptr - process's reent structure;
  *     const char *encoding - encoding name;
  *     iconv_t *tomb - wchar -> encoding iconv descriptor pointer;
  *     iconv_t *towc - encoding -> wchar iconv descriptor pointer;
@@ -309,7 +309,7 @@ iconv_open1 (struct _reent *rptr,
  *     If successful - return 0, else set errno and return -1.
  */
 int
-_iconv_nls_open (struct _reent *rptr,
+_iconv_nls_open (__reent_ptr_t rptr,
                         const char *encoding,
                         iconv_t *tomb,
                         iconv_t *towc,

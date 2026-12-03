@@ -91,29 +91,29 @@ int	wctob (wint_t);
 size_t	mbrlen (const char *__restrict, size_t, mbstate_t *__restrict);
 size_t	mbrtowc (wchar_t *__restrict, const char *__restrict, size_t,
 						mbstate_t *__restrict);
-size_t	_mbrtowc_r (struct _reent *, wchar_t * , const char * , 
+size_t	_mbrtowc_r (__reent_ptr_t, wchar_t * , const char * ,
 			size_t, mbstate_t *);
 int	mbsinit (const mbstate_t *);
 #if __POSIX_VISIBLE >= 200809
 size_t	mbsnrtowcs (wchar_t *__restrict, const char **__restrict,
 				size_t, size_t, mbstate_t *__restrict);
 #endif
-size_t	_mbsnrtowcs_r (struct _reent *, wchar_t * , const char ** ,
+size_t	_mbsnrtowcs_r (__reent_ptr_t, wchar_t * , const char ** ,
 			size_t, size_t, mbstate_t *);
 size_t	mbsrtowcs (wchar_t *__restrict, const char **__restrict, size_t,
 				mbstate_t *__restrict);
-size_t	_mbsrtowcs_r (struct _reent *, wchar_t * , const char ** , size_t, mbstate_t *);
+size_t	_mbsrtowcs_r (__reent_ptr_t, wchar_t * , const char ** , size_t, mbstate_t *);
 size_t	wcrtomb (char *__restrict, wchar_t, mbstate_t *__restrict);
-size_t	_wcrtomb_r (struct _reent *, char * , wchar_t, mbstate_t *);
+size_t	_wcrtomb_r (__reent_ptr_t, char * , wchar_t, mbstate_t *);
 #if __POSIX_VISIBLE >= 200809
 size_t	wcsnrtombs (char *__restrict, const wchar_t **__restrict,
 				size_t, size_t, mbstate_t *__restrict);
 #endif
-size_t	_wcsnrtombs_r (struct _reent *, char * , const wchar_t ** , 
+size_t	_wcsnrtombs_r (__reent_ptr_t, char * , const wchar_t ** ,
 			size_t, size_t, mbstate_t *);
 size_t	wcsrtombs (char *__restrict, const wchar_t **__restrict,
 				size_t, mbstate_t *__restrict);
-size_t	_wcsrtombs_r (struct _reent *, char * , const wchar_t ** , 
+size_t	_wcsrtombs_r (__reent_ptr_t, char * , const wchar_t ** ,
 			size_t, mbstate_t *);
 #if __POSIX_VISIBLE >= 200809
 int	wcscasecmp (const wchar_t *, const wchar_t *);
@@ -128,7 +128,7 @@ wchar_t	*wcpcpy (wchar_t *__restrict,
 				 const wchar_t *__restrict);
 wchar_t	*wcsdup (const wchar_t *) __malloc_like __result_use_check;
 #endif
-wchar_t	*_wcsdup_r (struct _reent *, const wchar_t * );
+wchar_t	*_wcsdup_r (__reent_ptr_t, const wchar_t * );
 size_t	wcscspn (const wchar_t *, const wchar_t *);
 size_t  wcsftime (wchar_t *__restrict, size_t,
 				const wchar_t *__restrict, const struct tm *__restrict);
@@ -160,11 +160,11 @@ wchar_t	*wcsstr (const wchar_t *__restrict,
 wchar_t	*wcstok (wchar_t *__restrict, const wchar_t *__restrict,
 				 wchar_t **__restrict);
 double wcstod (const wchar_t *__restrict, wchar_t **__restrict);
-double _wcstod_r (struct _reent *, const wchar_t *, wchar_t **);
+double _wcstod_r (__reent_ptr_t, const wchar_t *, wchar_t **);
 #if __ISO_C_VISIBLE >= 1999
 float wcstof (const wchar_t *__restrict, wchar_t **__restrict);
 #endif
-float _wcstof_r (struct _reent *, const wchar_t *, wchar_t **);
+float _wcstof_r (__reent_ptr_t, const wchar_t *, wchar_t **);
 #if __XSI_VISIBLE
 int	wcswidth (const wchar_t *, size_t);
 #endif
@@ -203,10 +203,10 @@ unsigned long wcstoul (const wchar_t *__restrict, wchar_t **__restrict,
 unsigned long long wcstoull (const wchar_t *__restrict,
 						   wchar_t **__restrict, int);
 #endif
-long    _wcstol_r (struct _reent *, const wchar_t *, wchar_t **, int);
-long long _wcstoll_r (struct _reent *, const wchar_t *, wchar_t **, int);
-unsigned long _wcstoul_r (struct _reent *, const wchar_t *, wchar_t **, int);
-unsigned long long _wcstoull_r (struct _reent *, const wchar_t *, wchar_t **, int);
+long    _wcstol_r (__reent_ptr_t, const wchar_t *, wchar_t **, int);
+long long _wcstoll_r (__reent_ptr_t, const wchar_t *, wchar_t **, int);
+unsigned long _wcstoul_r (__reent_ptr_t, const wchar_t *, wchar_t **, int);
+unsigned long long _wcstoull_r (__reent_ptr_t, const wchar_t *, wchar_t **, int);
 #if __ISO_C_VISIBLE >= 1999
 long double wcstold (const wchar_t *, wchar_t **);
 #endif
@@ -237,24 +237,24 @@ wint_t putwc (wchar_t, __FILE *);
 wint_t putwchar (wchar_t);
 wint_t ungetwc (wint_t wc, __FILE *);
 
-wint_t _fgetwc_r (struct _reent *, __FILE *);
-wint_t _fgetwc_unlocked_r (struct _reent *, __FILE *);
-wchar_t *_fgetws_r (struct _reent *, wchar_t *, int, __FILE *);
-wchar_t *_fgetws_unlocked_r (struct _reent *, wchar_t *, int, __FILE *);
-wint_t _fputwc_r (struct _reent *, wchar_t, __FILE *);
-wint_t _fputwc_unlocked_r (struct _reent *, wchar_t, __FILE *);
-int _fputws_r (struct _reent *, const wchar_t *, __FILE *);
-int _fputws_unlocked_r (struct _reent *, const wchar_t *, __FILE *);
-int _fwide_r (struct _reent *, __FILE *, int);
-wint_t _getwc_r (struct _reent *, __FILE *);
-wint_t _getwc_unlocked_r (struct _reent *, __FILE *);
-wint_t _getwchar_r (struct _reent *);
-wint_t _getwchar_unlocked_r (struct _reent *);
-wint_t _putwc_r (struct _reent *, wchar_t, __FILE *);
-wint_t _putwc_unlocked_r (struct _reent *, wchar_t, __FILE *);
-wint_t _putwchar_r (struct _reent *, wchar_t);
-wint_t _putwchar_unlocked_r (struct _reent *, wchar_t);
-wint_t _ungetwc_r (struct _reent *, wint_t wc, __FILE *);
+wint_t _fgetwc_r (__reent_ptr_t, __FILE *);
+wint_t _fgetwc_unlocked_r (__reent_ptr_t, __FILE *);
+wchar_t *_fgetws_r (__reent_ptr_t, wchar_t *, int, __FILE *);
+wchar_t *_fgetws_unlocked_r (__reent_ptr_t, wchar_t *, int, __FILE *);
+wint_t _fputwc_r (__reent_ptr_t, wchar_t, __FILE *);
+wint_t _fputwc_unlocked_r (__reent_ptr_t, wchar_t, __FILE *);
+int _fputws_r (__reent_ptr_t, const wchar_t *, __FILE *);
+int _fputws_unlocked_r (__reent_ptr_t, const wchar_t *, __FILE *);
+int _fwide_r (__reent_ptr_t, __FILE *, int);
+wint_t _getwc_r (__reent_ptr_t, __FILE *);
+wint_t _getwc_unlocked_r (__reent_ptr_t, __FILE *);
+wint_t _getwchar_r (__reent_ptr_t);
+wint_t _getwchar_unlocked_r (__reent_ptr_t);
+wint_t _putwc_r (__reent_ptr_t, wchar_t, __FILE *);
+wint_t _putwc_unlocked_r (__reent_ptr_t, wchar_t, __FILE *);
+wint_t _putwchar_r (__reent_ptr_t, wchar_t);
+wint_t _putwchar_unlocked_r (__reent_ptr_t, wchar_t);
+wint_t _ungetwc_r (__reent_ptr_t, wint_t wc, __FILE *);
 
 #if __GNU_VISIBLE
 wint_t fgetwc_unlocked (__FILE *);
@@ -270,7 +270,7 @@ wint_t putwchar_unlocked (wchar_t);
 #if __POSIX_VISIBLE >= 200809
 __FILE *open_wmemstream (wchar_t **, size_t *);
 #endif
-__FILE *_open_wmemstream_r (struct _reent *, wchar_t **, size_t *);
+__FILE *_open_wmemstream_r (__reent_ptr_t, wchar_t **, size_t *);
 
 #ifndef __VALIST
 #ifdef __GNUC__
@@ -292,12 +292,12 @@ int	vwprintf (const wchar_t *__restrict, __VALIST);
 int	wprintf (const wchar_t *__restrict, ...);
 #endif
 
-int	_fwprintf_r (struct _reent *, __FILE *, const wchar_t *, ...);
-int	_swprintf_r (struct _reent *, wchar_t *, size_t, const wchar_t *, ...);
-int	_vfwprintf_r (struct _reent *, __FILE *, const wchar_t *, __VALIST);
-int	_vswprintf_r (struct _reent *, wchar_t *, size_t, const wchar_t *, __VALIST);
-int	_vwprintf_r (struct _reent *, const wchar_t *, __VALIST);
-int	_wprintf_r (struct _reent *, const wchar_t *, ...);
+int	_fwprintf_r (__reent_ptr_t, __FILE *, const wchar_t *, ...);
+int	_swprintf_r (__reent_ptr_t, wchar_t *, size_t, const wchar_t *, ...);
+int	_vfwprintf_r (__reent_ptr_t, __FILE *, const wchar_t *, __VALIST);
+int	_vswprintf_r (__reent_ptr_t, wchar_t *, size_t, const wchar_t *, __VALIST);
+int	_vwprintf_r (__reent_ptr_t, const wchar_t *, __VALIST);
+int	_wprintf_r (__reent_ptr_t, const wchar_t *, ...);
 
 #if __ISO_C_VISIBLE >= 1999 || __XSI_VISIBLE >= 500
 int	fwscanf (__FILE *__restrict, const wchar_t *__restrict, ...);
@@ -311,12 +311,12 @@ int	vwscanf (const wchar_t *__restrict, __VALIST);
 int	wscanf (const wchar_t *__restrict, ...);
 #endif
 
-int	_fwscanf_r (struct _reent *, __FILE *, const wchar_t *, ...);
-int	_swscanf_r (struct _reent *, const wchar_t *, const wchar_t *, ...);
-int	_vfwscanf_r (struct _reent *, __FILE *, const wchar_t *, __VALIST);
-int	_vswscanf_r (struct _reent *, const wchar_t *, const wchar_t *, __VALIST);
-int	_vwscanf_r (struct _reent *, const wchar_t *, __VALIST);
-int	_wscanf_r (struct _reent *, const wchar_t *, ...);
+int	_fwscanf_r (__reent_ptr_t, __FILE *, const wchar_t *, ...);
+int	_swscanf_r (__reent_ptr_t, const wchar_t *, const wchar_t *, ...);
+int	_vfwscanf_r (__reent_ptr_t, __FILE *, const wchar_t *, __VALIST);
+int	_vswscanf_r (__reent_ptr_t, const wchar_t *, const wchar_t *, __VALIST);
+int	_vwscanf_r (__reent_ptr_t, const wchar_t *, __VALIST);
+int	_wscanf_r (__reent_ptr_t, const wchar_t *, ...);
 
 #define getwc(fp)	fgetwc(fp)
 #define putwc(wc,fp)	fputwc((wc), (fp))

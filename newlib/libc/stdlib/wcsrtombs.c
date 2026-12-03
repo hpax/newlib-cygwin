@@ -5,7 +5,7 @@
 #include <wchar.h>
 
 size_t
-_wcsrtombs_r (struct _reent *r,
+_wcsrtombs_r (__reent_ptr_t r,
 	char *dst,
 	const wchar_t **src,
 	size_t len,

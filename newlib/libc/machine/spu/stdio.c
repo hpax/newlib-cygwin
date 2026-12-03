@@ -39,7 +39,7 @@ Author: Kazunori Asayama <asayama@sm.sony.co.jp>
 static FILE __fp[SPE_FOPEN_MAX];
 
 FILE *
-__sfp (struct _reent *d)
+__sfp (__reent_ptr_t d)
 {
   int i;
   for (i = 0; i < SPE_FOPEN_MAX; i++) {
@@ -52,7 +52,7 @@ __sfp (struct _reent *d)
 }
 
 static void
-__cleanup (struct _reent *s)
+__cleanup (__reent_ptr_t s)
 {
   int i;
   for (i = 0; i < SPE_FOPEN_MAX; i++) {
@@ -63,7 +63,7 @@ __cleanup (struct _reent *s)
 }
 
 void
-__sinit (struct _reent *s)
+__sinit (__reent_ptr_t s)
 {
   _REENT_CLEANUP(s) = __cleanup;
 

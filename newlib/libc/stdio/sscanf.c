@@ -39,10 +39,10 @@ SYNOPSIS
         int fscanf(FILE *restrict <[fd]>, const char *restrict <[format]>, ...);
         int sscanf(const char *restrict <[str]>, const char *restrict <[format]>, ...);
 
-        int _scanf_r(struct _reent *<[ptr]>, const char *restrict <[format]>, ...);
-        int _fscanf_r(struct _reent *<[ptr]>, FILE *restrict <[fd]>, 
+        int _scanf_r(__reent_ptr_t <[ptr]>, const char *restrict <[format]>, ...);
+        int _fscanf_r(__reent_ptr_t <[ptr]>, FILE *restrict <[fd]>,
                       const char *restrict <[format]>, ...);
-        int _sscanf_r(struct _reent *<[ptr]>, const char *restrict <[str]>,
+        int _sscanf_r(__reent_ptr_t <[ptr]>, const char *restrict <[str]>,
                       const char *restrict <[format]>, ...);
 
 DESCRIPTION
@@ -451,7 +451,7 @@ siscanf (const char *, const char *, ...)
 #endif /* !_REENT_ONLY */
 
 int 
-_sscanf_r (struct _reent *ptr,
+_sscanf_r (__reent_ptr_t ptr,
        const char *__restrict str,
        const char *__restrict fmt, ...)
 {
@@ -475,6 +475,6 @@ _sscanf_r (struct _reent *ptr,
 
 #ifdef _NANO_FORMATTED_IO
 int
-_siscanf_r (struct _reent *, const char *, const char *, ...)
+_siscanf_r (__reent_ptr_t, const char *, const char *, ...)
        _ATTRIBUTE ((__alias__("_sscanf_r")));
 #endif

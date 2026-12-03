@@ -30,7 +30,7 @@
  */
 
 int
-__swsetup_r (struct _reent *ptr,
+__swsetup_r (__reent_ptr_t ptr,
        register FILE * fp)
 {
   /* Make sure stdio is set up.  */

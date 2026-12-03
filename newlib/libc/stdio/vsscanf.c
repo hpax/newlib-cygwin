@@ -47,7 +47,7 @@ vsiscanf (const char *, const char *, __VALIST)
 #endif /* !_REENT_ONLY */
 
 int
-_vsscanf_r (struct _reent *ptr,
+_vsscanf_r (__reent_ptr_t ptr,
        const char *__restrict str,
        const char *__restrict fmt,
        va_list ap)
@@ -67,6 +67,6 @@ _vsscanf_r (struct _reent *ptr,
 
 #ifdef _NANO_FORMATTED_IO
 int
-_vsiscanf_r (struct _reent *, const char *, const char *, __VALIST)
+_vsiscanf_r (__reent_ptr_t, const char *, const char *, __VALIST)
        _ATTRIBUTE ((__alias__("_vsscanf_r")));
 #endif
