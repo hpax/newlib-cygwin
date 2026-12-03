@@ -166,8 +166,12 @@ _tempnam_r (__reent_ptr_t p,
   filename = _malloc_r (p, length);
   if (filename)
     {
+      int pid = _getpid_r (p);
+#ifndef _REENT_THREAD_LOCAL
+      pid ^= (int) (_POINTER_INT) p;
+#endif
       if (! worker (p, filename, dir, prefix,
-		    _getpid_r (p) ^ (int) (_POINTER_INT) p, &_REENT_INC(p)))
+		    pid, &_REENT_INC(p)))
 	return NULL;
     }
   return filename;

@@ -43,8 +43,8 @@ void _or1k_init() {
 	uint32_t c;
 
 	// Initialize stacks
-	_or1k_stack_core = _sbrk_r(0, sizeof(uint8_t*) * or1k_numcores());
-	_or1k_exception_stack_core = _sbrk_r(0, sizeof(uint8_t*) * or1k_numcores());
+	_or1k_stack_core = _sbrk_r(__NULL_REENT_PTR, sizeof(uint8_t*) * or1k_numcores());
+	_or1k_exception_stack_core = _sbrk_r(__NULL_REENT_PTR, sizeof(uint8_t*) * or1k_numcores());
 
 	_or1k_stack_core[0] = _or1k_stack_top;
 	_or1k_exception_stack_core[0] = _or1k_exception_stack_top;
@@ -56,12 +56,12 @@ void _or1k_init() {
 	}
 
 	size_t exc_size = sizeof(void*) * or1k_numcores() * OR1K_NUM_EXCEPTIONS;
-	_or1k_exception_handler_table = _sbrk_r(0, exc_size);
+	_or1k_exception_handler_table = _sbrk_r(__NULL_REENT_PTR, exc_size);
 
 	size_t int_size = sizeof(void*) * or1k_numcores() * 32;
 	size_t intdata_size = sizeof(void*) * or1k_numcores() * 32;
-	_or1k_interrupt_handler_table = _sbrk_r(0, int_size);
-	_or1k_interrupt_handler_data_ptr_table = _sbrk_r(0, intdata_size);
+	_or1k_interrupt_handler_table = _sbrk_r(__NULL_REENT_PTR, int_size);
+	_or1k_interrupt_handler_data_ptr_table = _sbrk_r(__NULL_REENT_PTR, intdata_size);
 #endif
 
 	_or1k_reent_init();
@@ -75,7 +75,7 @@ void _or1k_init() {
 #endif
 
 #ifdef __OR1K_MULTICORE__
-	_or1k_exception_level = _sbrk_r(0, 4 * or1k_numcores());
+	_or1k_exception_level = _sbrk_r(__NULL_REENT_PTR, 4 * or1k_numcores());
 	for (c = 0; c < or1k_numcores(); c++) {
 		_or1k_exception_level[c] = 0;
 	}

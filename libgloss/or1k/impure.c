@@ -70,19 +70,19 @@ _or1k_libc_impure_init (void)
 #ifdef __OR1K_MULTICORE__
 	uint32_t c;
 
-	_or1k_impure_ptr = _sbrk_r(0, sizeof(struct _reent*) * or1k_numcores());
-	_or1k_exception_impure_ptr = _sbrk_r(0, sizeof(struct _reent*) * or1k_numcores());
-	_or1k_current_impure_ptr = _sbrk_r(0, sizeof(struct _reent*) * or1k_numcores());
+	_or1k_impure_ptr = _sbrk_r(__NULL_REENT_PTR, sizeof(struct _reent*) * or1k_numcores());
+	_or1k_exception_impure_ptr = _sbrk_r(__NULL_REENT_PTR, sizeof(struct _reent*) * or1k_numcores());
+	_or1k_current_impure_ptr = _sbrk_r(__NULL_REENT_PTR, sizeof(struct _reent*) * or1k_numcores());
 
 	_or1k_impure_ptr[0] = _impure_ptr;
 	_REENT_INIT_PTR(_impure_ptr);
 	for (c = 1; c < or1k_numcores(); c++) {
-		_or1k_impure_ptr[c] = _sbrk_r(0, sizeof(struct _reent));
+		_or1k_impure_ptr[c] = _sbrk_r(__NULL_REENT_PTR, sizeof(struct _reent));
 		_REENT_INIT_PTR(_or1k_impure_ptr[c]);
 	}
 
 	for (c = 0; c < or1k_numcores(); c++) {
-		_or1k_exception_impure_ptr[c] = _sbrk_r(0, sizeof(struct _reent));
+		_or1k_exception_impure_ptr[c] = _sbrk_r(__NULL_REENT_PTR, sizeof(struct _reent));
 		_REENT_INIT_PTR(_or1k_exception_impure_ptr[c]);
 	}
 
@@ -118,6 +118,6 @@ _or1k_reent_init(void)
 {
 #ifdef __OR1K_MULTICORE__
 	size_t memsize = sizeof(struct _or1k_reent) * or1k_numcores();
-	_or1k_reent = (struct _or1k_reent*) _sbrk_r(0, memsize);
+	_or1k_reent = (struct _or1k_reent*) _sbrk_r(__NULL_REENT_PTR, memsize);
 #endif
 }

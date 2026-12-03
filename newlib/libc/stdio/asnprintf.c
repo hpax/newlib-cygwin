@@ -14,7 +14,7 @@
 #include "local.h"
 
 char *
-_asnprintf_r (__reent_ptr_t __restrict ptr,
+_asnprintf_r (__reent_ptr_t ptr,
        char *buf,
        size_t *lenp,
        const char *__restrict fmt, ...)

@@ -43,6 +43,8 @@ typedef __uint32_t __ULong;
 
 struct _reent;
 
+#define __NULL_REENT_PTR NULL
+
 struct __locale_t;
 
 /*
@@ -827,12 +829,12 @@ extern struct _reent _impure_data __ATTRIBUTE_IMPURE_DATA__;
 
 #else /* _REENT_THREAD_LOCAL */
 
-#define _REENT NULL
-#define _GLOBAL_REENT NULL
+#define _REENT __NULL_REENT_PTR
+#define _GLOBAL_REENT __NULL_REENT_PTR
 
 /*
- * Since _REENT is defined as NULL, this macro ensures that calls to
- * CHECK_INIT() do not automatically fail.
+ * Thread-local state needs no reentrancy pointer, so CHECK_INIT() must
+ * not treat the placeholder argument as an uninitialized context.
  */
 #define _REENT_IS_NULL(_ptr) 0
 

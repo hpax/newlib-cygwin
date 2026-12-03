@@ -299,13 +299,13 @@ void
 __fp_lock_all (void)
 {
   __sfp_lock_acquire ();
-  (void) _fwalk_sglue (NULL, __fp_lock, &__sglue);
+  (void) _fwalk_sglue (__NULL_REENT_PTR, __fp_lock, &__sglue);
 }
 
 void
 __fp_unlock_all (void)
 {
-  (void) _fwalk_sglue (NULL, __fp_unlock, &__sglue);
+  (void) _fwalk_sglue (__NULL_REENT_PTR, __fp_unlock, &__sglue);
   __sfp_lock_release ();
 }
 #endif

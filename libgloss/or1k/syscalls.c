@@ -52,7 +52,7 @@ _exit(int rc)
 int
 _close_r(__reent_ptr_t reent, int fildes)
 {
-	reent->_errno = ENOSYS;
+	_REENT_ERRNO(reent) = ENOSYS;
 	return -1;
 }
 
@@ -60,7 +60,7 @@ int
 _execve_r(__reent_ptr_t reent, const char *name, char * const *argv,
 		char * const *env)
 {
-	reent->_errno = ENOSYS;
+	_REENT_ERRNO(reent) = ENOSYS;
 	return -1;
 }
 
@@ -74,42 +74,42 @@ _fork_r(__reent_ptr_t reent)
 int
 _fstat_r(__reent_ptr_t reent, int fildes, struct stat *st)
 {
-	reent->_errno = ENOSYS;
+	_REENT_ERRNO(reent) = ENOSYS;
 	return -1;
 }
 
 int
 _getpid_r(__reent_ptr_t reent)
 {
-	reent->_errno = ENOSYS;
+	_REENT_ERRNO(reent) = ENOSYS;
 	return -1;
 }
 
 int
 _gettimeofday(__reent_ptr_t reent, struct timeval  *ptimeval, void *ptimezone)
 {
-	reent->_errno = ENOSYS;
+	_REENT_ERRNO(reent) = ENOSYS;
 	return -1;
 }
 
 int
 _isatty_r(__reent_ptr_t reent, int file)
 {
-	reent->_errno = ENOSYS;
+	_REENT_ERRNO(reent) = ENOSYS;
 	return 0;
 }
 
 int
 _kill_r(__reent_ptr_t reent, int pid, int sig)
 {
-	reent->_errno = ENOSYS;
+	_REENT_ERRNO(reent) = ENOSYS;
 	return -1;
 }
 
 int
 _link_r(__reent_ptr_t reent, const char *existing, const char *new)
 {
-	reent->_errno = ENOSYS;
+	_REENT_ERRNO(reent) = ENOSYS;
 	return -1;
 }
 
@@ -123,35 +123,35 @@ _lseek_r(__reent_ptr_t reent, int file, _off_t ptr, int dir)
 int
 _open_r(__reent_ptr_t reent, const char *file, int flags, int mode)
 {
-	reent->_errno = ENOSYS;
+	_REENT_ERRNO(reent) = ENOSYS;
 	return -1;
 }
 
 _ssize_t
 _read_r(__reent_ptr_t reent, int file, void *ptr, size_t len)
 {
-	reent->_errno = ENOSYS;
+	_REENT_ERRNO(reent) = ENOSYS;
 	return -1;
 }
 
 int
 _readlink_r(__reent_ptr_t reent, const char *path, char *buf, size_t bufsize)
 {
-	reent->_errno = ENOSYS;
+	_REENT_ERRNO(reent) = ENOSYS;
 	return -1;
 }
 
 int
 _stat_r(__reent_ptr_t reent, const char *path, struct stat *buf)
 {
-	reent->_errno = EIO;
+	_REENT_ERRNO(reent) = EIO;
 	return -1;
 }
 
 int
 _unlink_r(__reent_ptr_t reent, const char * path)
 {
-	reent->_errno = EIO;
+	_REENT_ERRNO(reent) = EIO;
 	return (-1);
 }
 
