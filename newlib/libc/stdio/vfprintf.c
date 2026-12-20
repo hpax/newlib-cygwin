@@ -394,7 +394,7 @@ static __always_inline char *
 format_8_digits(unsigned int val, char *cp, unsigned int fill)
 {
 	unsigned int hi = fill, lo = fill;
-	unsigned int *wp;
+	unsigned int * const wp = (unsigned int *)cp;
 	unsigned int i = 3;
 	bool short_num = val < 10000U;
 
@@ -415,7 +415,15 @@ format_8_digits(unsigned int val, char *cp, unsigned int fill)
 		    : "=r" (lo) : "r" (lo), "r" (val));
 		val <<= 4;
 	}
-	if (!short_num) {
+	if (__likely(short_num)) {
+		wp[-1] = lo;
+		if (__unlikely(fill)) {
+			wp[-2] = fill;
+			return cp - 8;
+		} else {
+			return (cp - 4) + (__builtin_ctz(lo) >> 3);
+		}
+	} else {
 		for (i = 3; i < 8; i++) {
 			asm("pa.dds.d %0, %1, %2"
 			    : "=r" (hi) : "r" (hi), "r" (lo));
@@ -435,15 +443,13 @@ format_8_digits(unsigned int val, char *cp, unsigned int fill)
 			    : "=r" (lo) : "r" (lo), "r" (val));
 			val <<= 4;
 		}
-	}
 
-	wp = (unsigned int *)cp;
-	wp[-1] = lo;
-	if ((__builtin_constant_p(fill) && fill) || hi) {
 		wp[-2] = hi;
-		return (cp - 8) + (__builtin_ctz(hi) >> 3);
-	} else {
-		return (cp - 4) + (__builtin_ctz(lo) >> 3);
+		wp[-1] = lo;
+		if (__builtin_constant_p(fill) && fill)
+			return cp - 8;
+		else
+			return (cp - 8) + (__builtin_ctz(hi) >> 3);
 	}
 }
 
