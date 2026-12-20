@@ -152,6 +152,7 @@ static char *rcsid = "$Id$";
 #include <limits.h>
 #include <stdint.h>
 #include <wchar.h>
+#include <stdbool.h>
 #include <sys/lock.h>
 #include <stdarg.h>
 #include "local.h"
@@ -301,7 +302,7 @@ static int exponent(char *, int, int);
 #endif
 #if defined _MB_CAPABLE && MB_LEN_MAX > BUF
 # undef BUF
-# define BUF MB_LEN_MAX
+# define BUF ((MB_LEN_MAX + 3) & ~3)
 #endif
 
 #ifndef _NO_LONGLONG
@@ -386,6 +387,133 @@ get_arg (__reent_ptr_t data, int n, char *fmt,
 # define GROUPING	0x400		/* use grouping ("'" flag) */
 #endif
 
+#define __unlikely(_c)	__builtin_expect(!!(_c), 0)
+#define __likely(_c)	__builtin_expect(!!(_c), 1)
+
+static __always_inline char *
+format_8_digits(unsigned int val, char *cp, unsigned int fill)
+{
+	unsigned int hi = fill, lo = fill;
+	unsigned int *wp;
+	unsigned int i = 3;
+	bool short_num = val < 10000U;
+
+	if (__likely(short_num)) {
+		val <<= 16;
+		i++;
+	}
+
+	/* The first 14 bits can only affect the first 4 digits */
+	for (; i > 0; i--) {
+		asm("pa.dds.b %0, %1, %2, 0"
+		    : "=r" (lo) : "r" (lo), "r" (val));
+		asm("pa.dds.b %0, %1, %2, 1"
+		    : "=r" (lo) : "r" (lo), "r" (val));
+		asm("pa.dds.b %0, %1, %2, 2"
+		    : "=r" (lo) : "r" (lo), "r" (val));
+		asm("pa.dds.b %0, %1, %2, 3"
+		    : "=r" (lo) : "r" (lo), "r" (val));
+		val <<= 4;
+	}
+	if (!short_num) {
+		for (i = 3; i < 8; i++) {
+			asm("pa.dds.d %0, %1, %2"
+			    : "=r" (hi) : "r" (hi), "r" (lo));
+			asm("pa.dds.b %0, %1, %2, 0"
+			    : "=r" (lo) : "r" (lo), "r" (val));
+			asm("pa.dds.d %0, %1, %2"
+			    : "=r" (hi) : "r" (hi), "r" (lo));
+			asm("pa.dds.b %0, %1, %2, 1"
+			    : "=r" (lo) : "r" (lo), "r" (val));
+			asm("pa.dds.d %0, %1, %2"
+			    : "=r" (hi) : "r" (hi), "r" (lo));
+			asm("pa.dds.b %0, %1, %2, 2"
+			    : "=r" (lo) : "r" (lo), "r" (val));
+			asm("pa.dds.d %0, %1, %2"
+			    : "=r" (hi) : "r" (hi), "r" (lo));
+			asm("pa.dds.b %0, %1, %2, 3"
+			    : "=r" (lo) : "r" (lo), "r" (val));
+			val <<= 4;
+		}
+	}
+
+	wp = (unsigned int *)cp;
+	wp[-1] = lo;
+	if ((__builtin_constant_p(fill) && fill) || hi) {
+		wp[-2] = hi;
+		return (cp - 8) + (__builtin_ctz(hi) >> 3);
+	} else {
+		return (cp - 4) + (__builtin_ctz(lo) >> 3);
+	}
+}
+
+static __always_inline char *
+format_8_digits_zerofill(unsigned int val, char *cp)
+{
+	return format_8_digits(val, cp, 0x30303030);
+}
+
+static __always_inline char *
+format_8_digits_nofill(unsigned int val, char *cp)
+{
+	return format_8_digits(val, cp, 0);
+}
+
+/* cp points to the end of the available buffer; return the starting pointer */
+/* The buffer must be at least 24 bytes and should be 4-byte aligned. */
+static char *format_decimal_ungrouped(u_quad_t val, char *cp)
+{
+	unsigned int r;
+
+	/* Early out for a very common case */
+	if (val < 10) {
+		*--cp = val;
+		return cp;
+	}
+
+	while (__unlikely(val >= 100000000ULL)) {
+		r = val % 100000000ULL;
+		val /= 100000000ULL;
+		cp = format_8_digits_zerofill(r, cp);
+	}
+	r = val;
+	cp = format_8_digits_nofill(r, cp);
+	return cp;
+}
+
+#ifdef _WANT_IO_C99_FORMATS
+static char *
+format_decimal_grouped(u_quad_t val, char *cp, const char *grouping)
+{
+	char buf[24] __attribute__((aligned(4)));
+	const char *ecp, *dcp;
+	int ndig = 0;
+
+	dcp = buf + sizeof(buf);
+	ecp = format_decimal_ungrouped(val, dcp);
+
+	while (ecp < dcp) {
+		*--cp = *--dcp;
+		ndig++;
+		/* If (*grouping == CHAR_MAX) then no
+		   more grouping */
+		if (ndig == *grouping && *grouping != CHAR_MAX) {
+			cp -= thsnd_len;
+			strncpy (cp, thousands_sep, thsnd_len);
+			ndig = 0;
+			/*
+			 * If (grouping[1] == '\0') then we have to use
+			 * *grouping character (last grouping rule) for all
+			 * next cases.
+			 */
+			if (grouping[1] != '\0')
+				grouping++;
+		}
+	}
+	return cp;
+}
+#endif
+
 int _VFPRINTF_R (__reent_ptr_t, FILE *, const char *, va_list);
 
 #ifndef STRING_ONLY
@@ -431,7 +559,10 @@ _VFPRINTF_R (__reent_ptr_t data,
 	char *thousands_sep = NULL;
 	size_t thsnd_len = 0;
 	const char *grouping = NULL;
+#else
+# define grouping NULL
 #endif
+
 #ifdef FLOATING_POINT
 	char *decimal_point = _localeconv_r (data)->decimal_point;
 	size_t decp_len = strlen (decimal_point);
@@ -462,7 +593,7 @@ _VFPRINTF_R (__reent_ptr_t data,
 	struct __siov iov[NIOV];/* ... and individual io vectors */
 	register struct __siov *iovp;/* for PRINT macro */
 #endif
-	char buf[BUF];		/* space for %c, %S, %[diouxX], %[aA] */
+	char buf[BUF] __attribute__((aligned(4))); /* space for %c, %S, %[diouxX], %[aA] */
 	char ox[2];		/* space for 0x hex-prefix */
 #ifdef _MB_CAPABLE
 	wchar_t wc;
@@ -706,7 +837,9 @@ reswitch:	switch (ch) {
 			thsnd_len = strlen (thousands_sep);
 			grouping = _localeconv_r (data)->grouping;
 			if (thsnd_len > 0 && grouping && *grouping)
-			  flags |= GROUPING;
+				flags |= GROUPING;
+			else
+				grouping = NULL;
 			goto rflag;
 #endif
 		case ' ':
@@ -1336,38 +1469,12 @@ number:			if ((dprec = prec) >= 0)
 					break;
 
 				case DEC:
-					/* many numbers are 1 digit */
-					if (_uquad < 10) {
-						*--cp = to_char(_uquad);
-						break;
-					}
-#ifdef _WANT_IO_C99_FORMATS
-					ndig = 0;
+#if _WANT_IO_C99_FORMATS
+					if (flags & GROUPED)
+						cp = format_decimal_grouped (_uquad, cp, grouping);
+					else
 #endif
-					do {
-					  *--cp = to_char (_uquad % 10);
-#ifdef _WANT_IO_C99_FORMATS
-					  ndig++;
-					  /* If (*grouping == CHAR_MAX) then no
-					     more grouping */
-					  if ((flags & GROUPING)
-					      && ndig == *grouping
-					      && *grouping != CHAR_MAX
-					      && _uquad > 9) {
-					    cp -= thsnd_len;
-					    strncpy (cp, thousands_sep,
-						     thsnd_len);
-					    ndig = 0;
-					    /* If (grouping[1] == '\0') then we
-					       have to use *grouping character
-					       (last grouping rule) for all
-					       next cases. */
-					    if (grouping[1] != '\0')
-					      grouping++;
-					  }
-#endif
-					  _uquad /= 10;
-					} while (_uquad != 0);
+						cp = format_decimal_ungrouped (_uquad, cp);
 					break;
 
 				case HEX:
